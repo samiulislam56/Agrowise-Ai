@@ -3,6 +3,7 @@
 A bilingual (Bangla/English) crop-recommendation application backed by the project's existing trained Random Forest model. Enter seven soil and climate measurements to get a model prediction across the 22 crop classes.
 
 - **GitHub Pages frontend:** <https://samiulislam56.github.io/Agrowise-Ai/>
+- **Vercel website:** <https://agrowise-ai-samiul56.vercel.app>
 - **Repository:** <https://github.com/samiulislam56/Agrowise-Ai>
 - **API:** deployed on Render's free web-service plan at <https://agrowise-ai-api.onrender.com>. Its health endpoint reports the trained Random Forest model ready.
 
@@ -64,7 +65,7 @@ Example request:
 
 ### Vercel frontend
 
-The root-level [`vercel.json`](vercel.json) builds the static site with [`scripts/build-vercel.cjs`](scripts/build-vercel.cjs), copying `frontend/` and the public model metadata into `dist/`. Import this repository into Vercel with the repository root as the project root and deploy using the Hobby plan. The generated Vercel URL should be added here after deployment.
+The production site is <https://agrowise-ai-samiul56.vercel.app>. The root-level [`vercel.json`](vercel.json) builds the static site with [`scripts/build-vercel.cjs`](scripts/build-vercel.cjs), copying `frontend/` and the public model metadata into `dist/`. The project is connected to this repository and deploys from `main` on Vercel's Hobby plan.
 
 ### GitHub Pages
 
@@ -72,7 +73,7 @@ The `Publish AgroWise AI to GitHub Pages` workflow deploys on pushes to `main`. 
 
 ### Render API
 
-The Render blueprint in [`render.yaml`](render.yaml) deploys the Flask API on the free plan. The live health endpoint is <https://agrowise-ai-api.onrender.com/api/health> and reports `model_ready: true`. `API_BASE` in [`frontend/assets/app.js`](frontend/assets/app.js) uses this API for hosted sites and the same-origin API during local development. Set `ALLOWED_ORIGINS` to the exact GitHub Pages and Vercel production origins.
+The Render blueprint in [`render.yaml`](render.yaml) deploys the Flask API on the free plan. The live health endpoint is <https://agrowise-ai-api.onrender.com/api/health> and reports `model_ready: true`. `API_BASE` in [`frontend/assets/app.js`](frontend/assets/app.js) uses this API for hosted sites and the same-origin API during local development. `ALLOWED_ORIGINS` includes the GitHub Pages and Vercel production origins.
 
 The free Render instance may sleep when idle, which can delay the first request while it wakes. The frontend shows the live API status and does not fabricate successful predictions when the backend is unavailable.
 

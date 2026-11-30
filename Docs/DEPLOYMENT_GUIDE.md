@@ -7,7 +7,7 @@ The site has a static frontend and a Flask prediction API. GitHub Pages and Verc
 1. Import `samiulislam56/Agrowise-Ai` into Vercel using the repository root.
 2. Keep the Hobby (free) plan.
 3. Vercel uses [`vercel.json`](../vercel.json) and [`scripts/build-vercel.cjs`](../scripts/build-vercel.cjs) to publish `frontend/` plus the public model metadata in `dist/`.
-4. Add the generated production domain to Render's `ALLOWED_ORIGINS` value, then verify the site can reach `/api/health` and submit a prediction.
+4. The production URL is <https://agrowise-ai-samiul56.vercel.app>. Its origin is included in Render's `ALLOWED_ORIGINS`; verify the site can reach `/api/health` and submit a prediction.
 
 ## GitHub Pages frontend
 
@@ -20,7 +20,7 @@ The site has a static frontend and a Flask prediction API. GitHub Pages and Verc
 
 The free Render service is deployed at <https://agrowise-ai-api.onrender.com>. Its `/api/health` endpoint reports `"model_ready": true`; `/api/predict` has been verified from the live frontend. The free instance may sleep when inactive, delaying its first request by 50 seconds or more.
 
-`ALLOWED_ORIGINS` must contain the exact production origins for GitHub Pages and Vercel, without trailing slashes. The current Render blueprint sets the GitHub Pages origin; add the Vercel origin after the project domain is assigned.
+`ALLOWED_ORIGINS` contains the exact production origins for GitHub Pages and Vercel, without trailing slashes.
 
 ## Local development
 

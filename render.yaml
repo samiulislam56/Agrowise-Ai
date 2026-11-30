@@ -12,4 +12,4 @@ services:
       - key: PYTHON_VERSION
         value: 3.13.16
       - key: ALLOWED_ORIGINS
-        value: https://samiulislam56.github.io
+        value: https://samiulislam56.github.io,https://agrowise-ai-samiul56.vercel.app
