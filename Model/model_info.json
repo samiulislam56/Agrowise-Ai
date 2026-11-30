@@ -1,0 +1,58 @@
+{
+    "model_name": "Random Forest",
+    "features": [
+        "N",
+        "P",
+        "K",
+        "temperature",
+        "humidity",
+        "ph",
+        "rainfall"
+    ],
+    "crop_categories": [
+        "apple",
+        "banana",
+        "blackgram",
+        "chickpea",
+        "coconut",
+        "coffee",
+        "cotton",
+        "grapes",
+        "jute",
+        "kidneybeans",
+        "lentil",
+        "maize",
+        "mango",
+        "mothbeans",
+        "mungbean",
+        "muskmelon",
+        "orange",
+        "papaya",
+        "pigeonpeas",
+        "pomegranate",
+        "rice",
+        "watermelon"
+    ],
+    "dataset_size": 2200,
+    "accuracy": 0.9954545454545455,
+    "feature_min": {
+        "N": 0.0,
+        "P": 5.0,
+        "K": 5.0,
+        "temperature": 8.825674745,
+        "humidity": 14.25803981,
+        "ph": 3.504752314,
+        "rainfall": 20.21126747
+    },
+    "feature_max": {
+        "N": 140.0,
+        "P": 145.0,
+        "K": 205.0,
+        "temperature": 43.67549305,
+        "humidity": 99.98187601,
+        "ph": 9.93509073,
+        "rainfall": 298.5601175
+    },
+    "sklearn_version": "1.6.1",
+    "python_version": "3.13.18"
+}
