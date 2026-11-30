@@ -1,5 +1,5 @@
 const API_BASE = window.location.hostname.endsWith("github.io")
-  ? ""
+  ? "https://agrowise-ai-api.onrender.com"
   : window.location.origin;
 
 const translations = {
