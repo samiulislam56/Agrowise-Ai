@@ -11,7 +11,8 @@ The recommendation is an educational model prediction, not agronomic advice or a
 
 ## What is included
 
-- Responsive bilingual dashboard, dynamic crop results, input-based soil-range analysis, crop explorer, model performance, and feature-importance views in [`frontend/`](frontend/)
+- Responsive bilingual dashboard, rotating locally bundled crop-photo carousel, dynamic crop results, input-based soil-range analysis, crop explorer, model performance, and feature-importance views in [`frontend/`](frontend/)
+- A bilingual, scope-limited project assistant that uses verified local model/evaluation metadata, refuses unrelated questions, and does not send or store chat messages; it is not a generative LLM
 - Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining
 - Verified input-order metadata in [`Model/model_info.json`](Model/model_info.json) and notebook evaluation results in [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json)
 - 22 locally bundled crop images with their licenses and attributions in [`Docs/IMAGE_CREDITS.md`](Docs/IMAGE_CREDITS.md)

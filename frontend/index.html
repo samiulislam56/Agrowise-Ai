@@ -82,17 +82,21 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-photo">
-          <img src="./assets/crops/coffee.jpg" alt="সবুজ কফি গাছ ও সাদা ফুল" data-i18n-alt="heroImageAlt" fetchpriority="high">
+        <div class="hero-photo" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="ফসলের ছবি" data-i18n-aria="heroCarouselLabel">
+          <img id="hero-crop-image" src="./assets/crops/rice.jpg" alt="ধানের ফসলের ছবি" fetchpriority="high">
           <div class="photo-shade"></div>
-          <div class="hero-photo-kicker"><span class="hero-photo-kicker-dot"></span><span data-i18n="heroPhotoKicker">মাঠের ফসলের এক ঝলক</span></div>
+          <div class="hero-photo-kicker"><span class="hero-photo-kicker-dot"></span><span data-i18n="heroPhotoKicker">ফসলের ছবি</span><span class="hero-slide-count" id="hero-slide-count">01 / 06</span></div>
+          <span class="hero-crop-badge" id="hero-crop-category">শস্য</span>
           <div class="hero-image-caption">
-            <span class="caption-icon" aria-hidden="true">🌾</span>
-            <span><b data-i18n="heroPhotoTitle">তথ্য দিয়ে শুরু,</b><small data-i18n="heroPhotoCaption">স্থানীয় কৃষি-জ্ঞান দিয়ে যাচাই</small></span>
+            <span class="caption-icon" aria-hidden="true">🌱</span>
+            <span><small data-i18n="heroSlideCaption">মডেলে থাকা ফসল</small><b id="hero-crop-name">ধান</b></span>
+          </div>
+          <div class="hero-carousel-controls" role="group" aria-label="ফসলের ছবি নিয়ন্ত্রণ" data-i18n-aria="heroCarouselControls">
+            <button type="button" id="hero-carousel-prev" aria-label="আগের ছবি" data-i18n-aria="heroCarouselPrevious">‹</button>
+            <button type="button" id="hero-carousel-pause" aria-label="ছবি বদল বন্ধ করুন" aria-pressed="false" data-i18n-aria="heroCarouselPause">Ⅱ</button>
+            <button type="button" id="hero-carousel-next" aria-label="পরের ছবি" data-i18n-aria="heroCarouselNext">›</button>
           </div>
         </div>
-        <div class="floating-note floating-note-top"><span class="note-icon">✳</span><span><b>22</b><small data-i18n="cropsCount">ফসলের ধরন</small></span></div>
-        <div class="floating-note floating-note-bottom"><span class="note-icon leaf-icon">↗</span><span><b>99.55%</b><small data-i18n="accuracyLabel">পরীক্ষার নির্ভুলতা</small></span></div>
       </div>
     </section>
 
@@ -116,6 +120,11 @@
         <span class="eyebrow eyebrow-dark" data-i18n="modelOverviewLabel">নির্বাচিত মডেল</span>
         <h2>Random Forest</h2>
         <p data-i18n="modelOverviewText">সাতটি মাটি ও আবহাওয়ার বৈশিষ্ট্য থেকে ২২টি ফসলের শ্রেণি অনুমান করে।</p>
+        <div class="overview-metrics">
+          <div><b>22</b><span data-i18n="classesFact">ফসলের শ্রেণি</span></div>
+          <div><b>7</b><span data-i18n="featuresFact">ইনপুট বৈশিষ্ট্য</span></div>
+          <div><b>2,200</b><span data-i18n="datasetFact">ডেটাসেটের নমুনা</span></div>
+        </div>
         <a class="overview-link" href="#insights"><span data-i18n="modelDetails">মডেলের তথ্য</span><span aria-hidden="true">↗</span></a>
       </article>
       <article class="overview-card field-overview-card">
@@ -320,6 +329,33 @@
     <div class="footer-bottom"><span>© <span id="year"></span> AgroWise AI</span><span data-i18n="footerModel">প্রশিক্ষিত Random Forest · ২২টি শ্রেণি</span></div>
   </footer>
     </div>
+  </div>
+  <div class="assistant-widget">
+    <aside class="assistant-panel" id="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
+      <div class="assistant-header">
+        <span class="assistant-avatar" aria-hidden="true">AW</span>
+        <div><h2 id="assistant-title" data-i18n="chatTitle">AgroWise সহায়ক</h2><p data-i18n="chatSubtitle">মডেল ও সিস্টেম নিয়ে যাচাইকৃত তথ্য</p></div>
+        <button class="assistant-close" type="button" id="assistant-close" aria-label="চ্যাট বন্ধ করুন" data-i18n-aria="chatClose">×</button>
+      </div>
+      <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="assistant-message assistant-reply"><span class="message-avatar" aria-hidden="true">AW</span><p data-i18n="chatGreeting">আসসালামু আলাইকুম! আমি AgroWise AI সহায়ক। এই মডেল ও ওয়েবসাইট সিস্টেম নিয়ে প্রশ্ন করুন; অন্য বিষয়ে উত্তর দিতে পারি না।</p></div>
+        <div class="assistant-suggestions" role="group" aria-label="প্রস্তাবিত প্রশ্ন" data-i18n-aria="chatSuggestions">
+          <button type="button" data-chat-question="model" data-i18n="chatPromptModel">কোন মডেল ব্যবহার হয়েছে?</button>
+          <button type="button" data-chat-question="features" data-i18n="chatPromptFeatures">কী কী তথ্য লাগে?</button>
+          <button type="button" data-chat-question="accuracy" data-i18n="chatPromptAccuracy">মডেলের পরীক্ষার ফল কী?</button>
+        </div>
+      </div>
+      <form class="assistant-form" id="assistant-form">
+        <label class="sr-only" for="assistant-input" data-i18n="chatInputLabel">মডেল বা সিস্টেম নিয়ে প্রশ্ন</label>
+        <input id="assistant-input" name="question" type="text" maxlength="240" autocomplete="off" placeholder="মডেল বা সিস্টেম নিয়ে প্রশ্ন করুন" data-i18n-placeholder="chatPlaceholder">
+        <button type="submit" aria-label="প্রশ্ন পাঠান" data-i18n-aria="chatSend">↑</button>
+      </form>
+      <p class="assistant-disclaimer" data-i18n="chatDisclaimer">শুধু প্রজেক্টের যাচাইকৃত তথ্য। চ্যাট বাইরে পাঠানো বা সংরক্ষণ করা হয় না।</p>
+    </aside>
+    <div class="assistant-teaser" id="assistant-teaser"><span data-i18n="chatTeaser">আসসালামু আলাইকুম! মডেল নিয়ে কিছু জানতে চান?</span></div>
+    <button class="assistant-launcher" id="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel" aria-label="AgroWise সহায়ক খুলুন" data-i18n-aria="chatOpen">
+      <span class="assistant-launcher-icon" aria-hidden="true">✦</span><span data-i18n="chatButton">প্রশ্ন করুন</span>
+    </button>
   </div>
 </body>
 </html>

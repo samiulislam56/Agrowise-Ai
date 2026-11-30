@@ -17,6 +17,38 @@ const translations = {
     navInsights: "মডেল পারফরম্যান্স",
     navHow: "যেভাবে কাজ করে",
     navAbout: "প্রকল্প পরিচিতি",
+    heroCarouselLabel: "মডেলে থাকা ফসলের ছবি",
+    heroCarouselControls: "ফসলের ছবি নিয়ন্ত্রণ",
+    heroCarouselPrevious: "আগের ফসলের ছবি",
+    heroCarouselNext: "পরের ফসলের ছবি",
+    heroCarouselPause: "ছবি বদল থামান",
+    heroCarouselPlay: "ছবি বদল চালু করুন",
+    heroSlideCaption: "মডেলে থাকা ফসল",
+    chatTitle: "AgroWise সহায়ক",
+    chatSubtitle: "মডেল ও সিস্টেম নিয়ে যাচাইকৃত তথ্য",
+    chatGreeting: "আসসালামু আলাইকুম! আমি AgroWise AI সহায়ক। এই মডেল ও ওয়েবসাইট সিস্টেম নিয়ে প্রশ্ন করুন; অন্য বিষয়ে উত্তর দিতে পারি না।",
+    chatTeaser: "আসসালামু আলাইকুম! মডেল নিয়ে কিছু জানতে চান?",
+    chatButton: "প্রশ্ন করুন",
+    chatOpen: "AgroWise সহায়ক খুলুন",
+    chatClose: "চ্যাট বন্ধ করুন",
+    chatSuggestions: "প্রস্তাবিত প্রশ্ন",
+    chatPromptModel: "কোন মডেল ব্যবহার হয়েছে?",
+    chatPromptFeatures: "কী কী তথ্য লাগে?",
+    chatPromptClasses: "কোন ফসলগুলো আছে?",
+    chatPromptAccuracy: "মডেলের পরীক্ষার ফল কী?",
+    chatInputLabel: "মডেল বা সিস্টেম নিয়ে প্রশ্ন",
+    chatPlaceholder: "মডেল বা সিস্টেম নিয়ে প্রশ্ন করুন",
+    chatSend: "প্রশ্ন পাঠান",
+    chatDisclaimer: "শুধু প্রজেক্টের যাচাইকৃত তথ্য। চ্যাট বাইরে পাঠানো বা সংরক্ষণ করা হয় না।",
+    chatModelAnswer: "এই ওয়েব অ্যাপটি প্রজেক্টে সংরক্ষিত প্রশিক্ষিত {model} classifier ব্যবহার করে। ওয়েবসাইট মডেলটি retrain করে না।",
+    chatFeaturesAnswer: "মডেলটি এই সাতটি ইনপুট ব্যবহার করে: {features}।",
+    chatClassesAnswer: "প্রশিক্ষিত মডেলে {count}টি ফসলের শ্রেণি আছে। Crop Explorer-এ তালিকাটি দেখুন।",
+    chatDatasetAnswer: "নথিভুক্ত ডেটাসেটে {total}টি নমুনা; stratified 80/20 split-এ {training}টি training এবং {testing}টি test record ছিল।",
+    chatAccuracyAnswer: "নথিভুক্ত held-out test set-এ {accuracy} accuracy ({correct}/{testing})। এটি ওই ডেটাসেটের ফল—বাস্তব জমিতে ফলনের নিশ্চয়তা নয়।",
+    chatPredictionAnswer: "আমি ফসলের পূর্বাভাস তৈরি করি না। সাতটি মাটি/আবহাওয়ার মান Recommendation ফর্মে দিন—সেখানে অনুরোধটি বিদ্যমান trained model-এ যায়। ফল বিশেষজ্ঞের সঙ্গে যাচাই করুন।",
+    chatLimitsAnswer: "এটি শিক্ষামূলক ডেটাসেট-ভিত্তিক শ্রেণিবিন্যাস। অঞ্চল, জাত, মাটির পূর্ণ পরীক্ষা, বাজার বা মৌসুমের সব প্রভাব মডেলটি জানে না; ফলন বা বাস্তব উপযোগিতার নিশ্চয়তা দেয় না।",
+    chatOutOfScope: "আমি শুধু AgroWise-এর মডেল, ইনপুট, ফসলের শ্রেণি, ডেটাসেট, পরীক্ষার ফল ও prediction flow নিয়ে উত্তর দিই। এই বিষয়গুলোর বাইরে প্রশ্ন করবেন না।",
+    chatDataUnavailable: "এই উত্তর দেওয়ার যাচাইকৃত মডেল তথ্য এখনো লোড হয়নি। একটু পরে আবার জিজ্ঞেস করুন।",
     modelOverviewLabel: "নির্বাচিত মডেল",
     modelOverviewText: "সাতটি মাটি ও আবহাওয়ার বৈশিষ্ট্য থেকে ২২টি ফসলের শ্রেণি অনুমান করে।",
     modelDetails: "মডেলের তথ্য",
@@ -163,6 +195,38 @@ const translations = {
     navInsights: "Model performance",
     navHow: "How it works",
     navAbout: "About project",
+    heroCarouselLabel: "Photos of crops included in the model",
+    heroCarouselControls: "Crop photo controls",
+    heroCarouselPrevious: "Previous crop photo",
+    heroCarouselNext: "Next crop photo",
+    heroCarouselPause: "Pause photo rotation",
+    heroCarouselPlay: "Resume photo rotation",
+    heroSlideCaption: "A crop included in the model",
+    chatTitle: "AgroWise assistant",
+    chatSubtitle: "Verified facts about this model and app",
+    chatGreeting: "Assalamu alaikum! I'm the AgroWise AI assistant. Ask me about this model or website system; I can't answer unrelated topics.",
+    chatTeaser: "Assalamu alaikum! Have a question about the model?",
+    chatButton: "Ask a question",
+    chatOpen: "Open the AgroWise assistant",
+    chatClose: "Close chat",
+    chatSuggestions: "Suggested questions",
+    chatPromptModel: "Which model is used?",
+    chatPromptFeatures: "What inputs are needed?",
+    chatPromptClasses: "Which crops are included?",
+    chatPromptAccuracy: "What were the test results?",
+    chatInputLabel: "Ask about the model or system",
+    chatPlaceholder: "Ask about the model or system",
+    chatSend: "Send question",
+    chatDisclaimer: "Verified project facts only. Messages are not sent elsewhere or stored.",
+    chatModelAnswer: "This web app uses the project's saved, trained {model} classifier. The website does not retrain the model.",
+    chatFeaturesAnswer: "The model uses these seven inputs: {features}.",
+    chatClassesAnswer: "The trained model contains {count} crop classes. See the Crop Explorer for the list.",
+    chatDatasetAnswer: "The documented dataset has {total} records; the stratified 80/20 split used {training} training and {testing} test records.",
+    chatAccuracyAnswer: "The documented held-out test-set accuracy is {accuracy} ({correct}/{testing}). This is a result on that dataset, not a guarantee of field performance or yield.",
+    chatPredictionAnswer: "I don't generate crop predictions. Enter all seven soil/climate measurements in the Recommendation form; that request goes to the existing trained model. Verify the result with an agricultural expert.",
+    chatLimitsAnswer: "This is a classification model based on an educational dataset. It does not account for every region, cultivar, full soil test, market, or season, and it cannot guarantee yield or real-world suitability.",
+    chatOutOfScope: "I only answer questions about AgroWise's model, inputs, crop classes, dataset, evaluation, and prediction flow. Please keep questions within those topics.",
+    chatDataUnavailable: "Verified model information for this answer hasn't loaded yet. Please try again shortly.",
     modelOverviewLabel: "SELECTED MODEL",
     modelOverviewText: "Maps seven soil and climate features to one of 22 crop classes.",
     modelDetails: "Model details",
@@ -354,16 +418,252 @@ const exampleProfiles = {
   coffee: { N: 110, P: 45, K: 35, temperature: 26.5, humidity: 55, ph: 6.3, rainfall: 155 },
 };
 const featureNames = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"];
+const heroSlideSlugs = ["rice", "coffee", "maize", "papaya", "grapes"];
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let language = "bn";
 let activeFilter = "all";
 let modelInfo = null;
 let evaluation = null;
 let lastPrediction = null;
+let heroSlideIndex = 0;
+let heroAutoplayPaused = reducedMotionPreference.matches;
+let heroAutoplayTimer = null;
+let heroSwapTimer = null;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const t = (key) => translations[language][key];
+
+function getHeroCrop() {
+  return crops.find((crop) => crop.slug === heroSlideSlugs[heroSlideIndex]);
+}
+
+function renderHeroSlideContent() {
+  const crop = getHeroCrop();
+  if (!crop) return;
+  const image = $("#hero-crop-image");
+  image.src = `./assets/crops/${crop.image}`;
+  image.alt = language === "bn" ? `${crop.bn} ফসলের ছবি` : `${crop.en} crop photo`;
+  $("#hero-crop-name").textContent = language === "bn" ? crop.bn : crop.en;
+  $("#hero-crop-category").textContent = t(crop.type);
+  $("#hero-slide-count").textContent =
+    `${String(heroSlideIndex + 1).padStart(2, "0")} / ${String(heroSlideSlugs.length).padStart(2, "0")}`;
+}
+
+function updateHeroCarouselLabels() {
+  const pauseButton = $("#hero-carousel-pause");
+  if (!pauseButton) return;
+  pauseButton.textContent = heroAutoplayPaused ? "▶" : "Ⅱ";
+  pauseButton.setAttribute("aria-label", t(heroAutoplayPaused ? "heroCarouselPlay" : "heroCarouselPause"));
+  pauseButton.setAttribute("aria-pressed", String(heroAutoplayPaused));
+}
+
+function changeHeroSlide(index, animate = true) {
+  const nextIndex = (index + heroSlideSlugs.length) % heroSlideSlugs.length;
+  if (nextIndex === heroSlideIndex) return;
+  window.clearTimeout(heroSwapTimer);
+  heroSlideIndex = nextIndex;
+  const photo = $("#hero-carousel");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!animate || reducedMotion) {
+    photo.classList.remove("is-transitioning");
+    renderHeroSlideContent();
+    return;
+  }
+  photo.classList.add("is-transitioning");
+  heroSwapTimer = window.setTimeout(() => {
+    renderHeroSlideContent();
+    requestAnimationFrame(() => photo.classList.remove("is-transitioning"));
+  }, 220);
+}
+
+function stopHeroAutoplay() {
+  window.clearInterval(heroAutoplayTimer);
+  heroAutoplayTimer = null;
+}
+
+function startHeroAutoplay() {
+  const photo = $("#hero-carousel");
+  if (heroAutoplayPaused || document.hidden || !photo || photo.matches(":hover") || photo.contains(document.activeElement)) return;
+  stopHeroAutoplay();
+  heroAutoplayTimer = window.setInterval(() => {
+    changeHeroSlide(heroSlideIndex + 1);
+  }, 6500);
+}
+
+function setupHeroCarousel() {
+  const photo = $("#hero-carousel");
+  if (!photo) return;
+  renderHeroSlideContent();
+  heroSlideSlugs.forEach((slug) => {
+    const crop = crops.find((item) => item.slug === slug);
+    if (crop) {
+      const image = new Image();
+      image.src = `./assets/crops/${crop.image}`;
+    }
+  });
+  $("#hero-carousel-prev").addEventListener("click", () => changeHeroSlide(heroSlideIndex - 1));
+  $("#hero-carousel-next").addEventListener("click", () => changeHeroSlide(heroSlideIndex + 1));
+  $("#hero-carousel-pause").addEventListener("click", () => {
+    heroAutoplayPaused = !heroAutoplayPaused;
+    updateHeroCarouselLabels();
+    if (heroAutoplayPaused) stopHeroAutoplay();
+    else startHeroAutoplay();
+  });
+  photo.addEventListener("mouseenter", stopHeroAutoplay);
+  photo.addEventListener("mouseleave", startHeroAutoplay);
+  photo.addEventListener("focusin", stopHeroAutoplay);
+  photo.addEventListener("focusout", () => requestAnimationFrame(startHeroAutoplay));
+  const updateMotionPreference = (event) => {
+    if (event.matches) {
+      heroAutoplayPaused = true;
+      stopHeroAutoplay();
+      updateHeroCarouselLabels();
+    } else {
+      startHeroAutoplay();
+    }
+  };
+  if (typeof reducedMotionPreference.addEventListener === "function") {
+    reducedMotionPreference.addEventListener("change", updateMotionPreference);
+  } else {
+    reducedMotionPreference.addListener(updateMotionPreference);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopHeroAutoplay();
+    else startHeroAutoplay();
+  });
+  startHeroAutoplay();
+}
+
+function classifyAssistantQuestion(question) {
+  const text = question.toLocaleLowerCase();
+  const intents = [
+    ["limitations", /limitation|limits|confidence|probability|guarantee|real[- ]world|field performance|yield|সীমাবদ্ধতা|নিশ্চয়তা|নিশ্চিত|বাস্তব ফল|ফলন/],
+    ["accuracy", /accuracy|accurate|precision|recall|macro f1|\bf1\b|test score|performance|নির্ভুলতা|একুরেসি|পরীক্ষার ফল|স্কোর/],
+    ["features", /features?|inputs?|measurements?|soil values|npk|nitrogen|phosphorus|potassium|temperature|humidity|rainfall|soil ph|ফিচার|ইনপুট|কী কী তথ্য|নাইট্রোজেন|ফসফরাস|পটাশিয়াম|তাপমাত্রা|আর্দ্রতা|বৃষ্টিপাত|মাটির পিএইচ/],
+    ["classes", /crop classes|which crops|crops included|crop categories|ফসলের শ্রেণি|কোন ফসল|ফসলগুলো|কতটি ফসল|ফসলের নাম|২২টি ফসল/],
+    ["dataset", /dataset|training|trained|records|samples|ডেটাসেট|প্রশিক্ষণ|প্রশিক্ষিত|নমুনা/],
+    ["model", /random forest|classifier|algorithm|model|মডেল|অ্যালগরিদম/],
+    ["prediction", /predict|prediction|recommendation|recommend|how does it work|পূর্বাভাস|পরামর্শ|কীভাবে কাজ|কিভাবে কাজ|কীভাবে ফসল/],
+  ];
+  return intents.find(([, pattern]) => pattern.test(text))?.[0] || null;
+}
+
+function formatChatAnswer(key, values = {}) {
+  return Object.entries(values).reduce(
+    (answer, [name, value]) => answer.replace(`{${name}}`, String(value)),
+    t(key),
+  );
+}
+
+function getAssistantAnswer(intent) {
+  if (intent === "limitations") return t("chatLimitsAnswer");
+  if (intent === "model") {
+    return modelInfo?.model_name
+      ? formatChatAnswer("chatModelAnswer", { model: modelInfo.model_name })
+      : t("chatDataUnavailable");
+  }
+  if (intent === "features") {
+    if (!Array.isArray(modelInfo?.features)) return t("chatDataUnavailable");
+    const names = {
+      N: t("nitrogen"),
+      P: t("phosphorus"),
+      K: t("potassium"),
+      temperature: t("temperature"),
+      humidity: t("humidity"),
+      ph: t("soilPh"),
+      rainfall: t("rainfall"),
+    };
+    const featureList = modelInfo.features.map((feature) => `${names[feature] || feature} (${feature})`).join(language === "bn" ? "، " : ", ");
+    return formatChatAnswer("chatFeaturesAnswer", { features: featureList });
+  }
+  if (intent === "classes") {
+    const count = modelInfo?.crop_categories?.length;
+    return Number.isInteger(count)
+      ? formatChatAnswer("chatClassesAnswer", { count })
+      : t("chatDataUnavailable");
+  }
+  if (intent === "dataset") {
+    const dataset = evaluation?.dataset;
+    if (![dataset?.total_records, dataset?.training_records, dataset?.testing_records].every(Number.isFinite)) {
+      return t("chatDataUnavailable");
+    }
+    return formatChatAnswer("chatDatasetAnswer", {
+      total: dataset.total_records.toLocaleString(language === "bn" ? "bn-BD" : "en-US"),
+      training: dataset.training_records.toLocaleString(language === "bn" ? "bn-BD" : "en-US"),
+      testing: dataset.testing_records.toLocaleString(language === "bn" ? "bn-BD" : "en-US"),
+    });
+  }
+  if (intent === "accuracy") {
+    const dataset = evaluation?.dataset;
+    const forest = evaluation?.evaluation?.models?.find((item) => item.name === "Random Forest");
+    if (!Number.isFinite(forest?.accuracy) || !Number.isFinite(forest?.correct_predictions) || !Number.isFinite(dataset?.testing_records)) {
+      return t("chatDataUnavailable");
+    }
+    return formatChatAnswer("chatAccuracyAnswer", {
+      accuracy: `${(forest.accuracy * 100).toFixed(2)}%`,
+      correct: forest.correct_predictions,
+      testing: dataset.testing_records,
+    });
+  }
+  if (intent === "prediction") return t("chatPredictionAnswer");
+  return t("chatOutOfScope");
+}
+
+function appendAssistantMessage(text, kind) {
+  const message = document.createElement("div");
+  message.className = `assistant-message ${kind === "user" ? "user-message" : "assistant-reply"}`;
+  if (kind !== "user") {
+    const avatar = document.createElement("span");
+    avatar.className = "message-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = "AW";
+    message.append(avatar);
+  }
+  const content = document.createElement("p");
+  content.textContent = text;
+  message.append(content);
+  const messages = $("#assistant-messages");
+  messages.append(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function submitAssistantQuestion(question, knownIntent = null) {
+  const text = question.trim();
+  if (!text) return;
+  appendAssistantMessage(text, "user");
+  appendAssistantMessage(getAssistantAnswer(knownIntent || classifyAssistantQuestion(text)), "assistant");
+}
+
+function setupAssistant() {
+  const panel = $("#assistant-panel");
+  const toggle = $("#assistant-toggle");
+  const teaser = $("#assistant-teaser");
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    teaser.hidden = open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", t(open ? "chatClose" : "chatOpen"));
+    if (open) $("#assistant-input").focus();
+    else toggle.focus();
+  };
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  $("#assistant-close").addEventListener("click", () => setOpen(false));
+  $("#assistant-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = $("#assistant-input");
+    submitAssistantQuestion(input.value);
+    input.value = "";
+    input.focus();
+  });
+  $$(".assistant-suggestions button").forEach((button) => {
+    button.addEventListener("click", () => submitAssistantQuestion(t(button.dataset.i18n), button.dataset.chatQuestion));
+  });
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+}
 
 function setLanguage(nextLanguage) {
   language = nextLanguage;
@@ -385,7 +685,9 @@ function setLanguage(nextLanguage) {
     const key = element.dataset.i18nAria;
     const value = key === "menuOpen" && $(".menu-toggle").getAttribute("aria-expanded") === "true"
       ? t("menuClose")
-      : t(key);
+      : key === "chatOpen" && !$("#assistant-panel").hidden
+        ? t("chatClose")
+        : t(key);
     element.setAttribute("aria-label", value);
   });
   $$(".language-button").forEach((button) => {
@@ -393,6 +695,8 @@ function setLanguage(nextLanguage) {
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+  renderHeroSlideContent();
+  updateHeroCarouselLabels();
   $$("[data-range-for]").forEach(updateRangeHint);
   renderCrops();
   renderEvaluation();
@@ -778,6 +1082,8 @@ async function submitRecommendation(event) {
 }
 
 function setupInteractions() {
+  setupHeroCarousel();
+  setupAssistant();
   $$(".language-button").forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.dataset.lang));
   });
