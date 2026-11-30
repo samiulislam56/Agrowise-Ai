@@ -4,7 +4,7 @@ A bilingual (Bangla/English) crop-recommendation application backed by the proje
 
 - **GitHub Pages frontend:** <https://samiulislam56.github.io/Agrowise-Ai/>
 - **Repository:** <https://github.com/samiulislam56/Agrowise-Ai>
-- **API:** prepared for free Render deployment using [`render.yaml`](render.yaml). The Render health URL returned HTTP 404 when checked on 2026-11-30, confirming that the service is not deployed there yet. GitHub Pages therefore reports the model offline and does not send requests to a made-up backend URL.
+- **API:** deployed on Render's free web-service plan at <https://agrowise-ai-api.onrender.com>. Its health endpoint reports the trained Random Forest model ready.
 
 The recommendation is an educational model prediction, not agronomic advice or a yield guarantee. Verify decisions with local agricultural experts.
 
@@ -17,7 +17,7 @@ The recommendation is an educational model prediction, not agronomic advice or a
 - Focused API and model-parity tests in [`tests/test_app.py`](tests/test_app.py)
 - Original research notebook: [`Docs/242-16-009-crop-recommendation-system.ipynb`](Docs/242-16-009-crop-recommendation-system.ipynb)
 
-The Pages workflow publishes only the frontend, public model metadata, and evaluation metrics. It does **not** publish the serialized model, notebook, project PDF, or Python backend source.
+The GitHub Pages workflow and Vercel build publish only the frontend, public model metadata, and evaluation metrics. They do **not** publish the serialized model, notebook, project PDF, or Python backend source.
 
 ## Run locally
 
@@ -62,19 +62,19 @@ Example request:
 
 ## Deploy
 
+### Vercel frontend
+
+The root-level [`vercel.json`](vercel.json) builds the static site with [`scripts/build-vercel.cjs`](scripts/build-vercel.cjs), copying `frontend/` and the public model metadata into `dist/`. Import this repository into Vercel with the repository root as the project root and deploy using the Hobby plan. The generated Vercel URL should be added here after deployment.
+
 ### GitHub Pages
 
 The `Publish AgroWise AI to GitHub Pages` workflow deploys on pushes to `main`. It copies `frontend/` and only the two public JSON metadata files into the Pages artifact.
 
 ### Render API
 
-1. Create a new Render Web Service from this GitHub repository and use the included `render.yaml` blueprint.
-2. Keep the configured free plan, Python version, health-check path, and start command.
-3. Confirm `ALLOWED_ORIGINS` is `https://samiulislam56.github.io`.
-4. After the service is live, verify `https://<your-service>.onrender.com/api/health` reports `model_ready: true`.
-5. Set `API_BASE` near the top of [`frontend/assets/app.js`](frontend/assets/app.js) to the verified HTTPS origin assigned by Render, then push to `main`. Until this is done, the Pages frontend intentionally has no production API URL configured.
+The Render blueprint in [`render.yaml`](render.yaml) deploys the Flask API on the free plan. The live health endpoint is <https://agrowise-ai-api.onrender.com/api/health> and reports `model_ready: true`. `API_BASE` in [`frontend/assets/app.js`](frontend/assets/app.js) uses this API for hosted sites and the same-origin API during local development. Set `ALLOWED_ORIGINS` to the exact GitHub Pages and Vercel production origins.
 
-The Render service has not yet been publicly verified. The frontend shows the real API status and does not fabricate successful predictions when the backend is unavailable.
+The free Render instance may sleep when idle, which can delay the first request while it wakes. The frontend shows the live API status and does not fabricate successful predictions when the backend is unavailable.
 
 ## Model results and limitations
 

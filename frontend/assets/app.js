@@ -1,6 +1,7 @@
-const API_BASE = window.location.hostname.endsWith("github.io")
-  ? "https://agrowise-ai-api.onrender.com"
-  : window.location.origin;
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
+const API_BASE = LOCAL_HOSTS.has(window.location.hostname)
+  ? window.location.origin
+  : "https://agrowise-ai-api.onrender.com";
 
 const translations = {
   bn: {
@@ -96,8 +97,8 @@ const translations = {
     resultDisclaimer: "ফলাফলটি গবেষণামূলক পূর্বাভাস—স্থানীয় কৃষিবিদের পরামর্শ নিন।",
     warningOutside: "এই মানগুলো প্রশিক্ষণ ডেটার সীমার বাইরে: ",
     unavailableMessage: "পূর্বাভাস সেবা এখন সংযোগযোগ্য নয়। পরে আবার চেষ্টা করুন।",
-    apiMissingMessage: "API ঠিকানায় 404 এসেছে। Render backend এখনো সেখানে deploy করা নেই, অথবা route নেই।",
-    apiNotConfigured: "এই GitHub Pages সাইটের জন্য কোনো live API ঠিকানা সেট করা নেই। Render backend deploy করে API_BASE-এ তার HTTPS URL যোগ করতে হবে।",
+    apiMissingMessage: "API ঠিকানায় 404 এসেছে। Backend URL এবং route যাচাই করুন।",
+    apiNotConfigured: "কোনো live API ঠিকানা সেট করা নেই। API_BASE-এ backend-এর HTTPS URL যোগ করুন।",
     submitError: "পরামর্শ তৈরি করা যায়নি। ইনপুট যাচাই করে আবার চেষ্টা করুন।",
     fieldRequired: "এই মানটি দিতে হবে।",
     fieldNumber: "একটি বৈধ সংখ্যা লিখুন।",
@@ -241,8 +242,8 @@ const translations = {
     resultDisclaimer: "This is a research prediction—please check with a local agricultural expert.",
     warningOutside: "These values are outside the training-data range: ",
     unavailableMessage: "The prediction service is not reachable right now. Please try again later.",
-    apiMissingMessage: "The API URL returned 404. The Render backend is not deployed there yet, or the route is missing.",
-    apiNotConfigured: "No live API URL is configured for this GitHub Pages site. Deploy the Render backend, then set its HTTPS URL in API_BASE.",
+    apiMissingMessage: "The API URL returned 404. Check the configured backend URL and route.",
+    apiNotConfigured: "No live API URL is configured. Set the backend HTTPS URL in API_BASE.",
     submitError: "Could not create a recommendation. Check the inputs and try again.",
     fieldRequired: "This value is required.",
     fieldNumber: "Enter a valid number.",
