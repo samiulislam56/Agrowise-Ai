@@ -1,0 +1,81 @@
+# AgroWise AI viva guide
+
+## Project in one minute
+
+AgroWise AI is an educational crop-classification project. It accepts seven soil and climate measurements and uses an already-trained Random Forest classifier to select one of 22 crop labels. The application does not retrain or modify the model.
+
+## Dataset and experiment
+
+- The notebook uses 2,200 labelled rows from the Crop Recommendation dataset.
+- Each row has nitrogen (`N`), phosphorus (`P`), potassium (`K`), temperature, humidity, soil pH, rainfall, and a crop label.
+- The notebook uses a stratified 80/20 train/test split with `random_state=42`: 1,760 training rows and 440 test rows.
+- Five-fold cross-validation is reported on the training data.
+- The shipped artifact is a Random Forest; the notebook also compares it with a Decision Tree.
+
+## Reported results
+
+| Model | Test accuracy | Macro precision | Macro recall | Macro F1 | 5-fold CV macro F1 | Correct / test rows |
+|---|---:|---:|---:|---:|---:|---:|
+| Decision Tree | 97.9545% | 98.0598% | 97.9545% | 97.9423% | 98.5114% | 431 / 440 |
+| Random Forest | 99.5455% | 99.5671% | 99.5455% | 99.5452% | 99.3158% | 438 / 440 |
+
+The notebook records two Random Forest test errors: one blackgram sample predicted as maize and one rice sample predicted as jute. These metrics describe this particular split and dataset, not expected field accuracy.
+
+## Feature importance
+
+The exported Random Forest reports the following importance values:
+
+| Feature | Importance |
+|---|---:|
+| Rainfall | 23.0184% |
+| Humidity | 22.4227% |
+| Potassium | 17.5393% |
+| Phosphorus | 15.0850% |
+| Nitrogen | 9.6363% |
+| Temperature | 7.2375% |
+| Soil pH | 5.0608% |
+
+Feature importance describes how the fitted model uses features. It does not show that changing one feature causes a crop to grow better.
+
+## API and validation
+
+- `GET /api/health` reports whether the trained artifact loaded.
+- `GET /api/model-info` exposes model classes, training ranges, evaluation metrics, and feature importance.
+- `POST /api/predict` accepts all seven feature names and returns the model prediction and the forest's vote share for that predicted class.
+- Inputs must be numeric and finite. Nutrients and rainfall cannot be negative; temperature must be -30–60 °C; humidity must be 0–100%; pH must be 0–14.
+- Inputs outside the dataset's observed feature ranges are still evaluated but carry a warning.
+- The returned vote share is not a calibrated probability or yield estimate.
+
+## Sample used by the app
+
+```json
+{
+  "N": 94,
+  "P": 45,
+  "K": 42,
+  "temperature": 24.5,
+  "humidity": 81,
+  "ph": 6.4,
+  "rainfall": 210
+}
+```
+
+The saved model predicts `rice` for this example. The other included reference examples predict `apple` and `coffee`; focused parity tests compare API output with the artifact directly.
+
+## Common viva questions
+
+### Why use a Random Forest?
+
+It combines predictions from multiple decision trees and, in the notebook's reported experiment, it outperformed the single Decision Tree on the held-out test set. This comparison does not imply it is best for every dataset or region.
+
+### Why report macro metrics?
+
+Macro precision, recall, and F1 calculate a score per class and average them equally. This helps show class-wise performance rather than letting larger classes dominate the average.
+
+### Does 99.55% accuracy mean the model is 99.55% reliable on farms?
+
+No. It is the reported accuracy on 440 held-out examples from this dataset. Farm conditions, measurement quality, crop varieties, geography, season, economics, and other factors may differ.
+
+### What should a farmer do with a recommendation?
+
+Treat it as an educational starting point, then verify soil-test results and crop suitability with local agricultural experts.

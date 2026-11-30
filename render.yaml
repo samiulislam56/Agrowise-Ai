@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: agrowise-ai-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 app:app
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.16
+      - key: ALLOWED_ORIGINS
+        value: https://samiulislam56.github.io

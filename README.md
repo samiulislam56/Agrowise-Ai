@@ -1,17 +1,89 @@
 # AgroWise AI
 
-Crop recommendation project using a Random Forest model trained on soil nutrient and climate features.
+A bilingual (Bangla/English) crop-recommendation application backed by the project's existing trained Random Forest model. Enter seven soil and climate measurements to get a model prediction across the 22 crop classes.
+
+- **GitHub Pages frontend:** <https://samiulislam56.github.io/Agrowise-Ai/>
+- **Repository:** <https://github.com/samiulislam56/Agrowise-Ai>
+- **API:** intended for Render deployment using [`render.yaml`](render.yaml); the frontend reports the model offline until that service is deployed and reachable.
+
+The recommendation is an educational model prediction, not agronomic advice or a yield guarantee. Verify decisions with local agricultural experts.
+
+## What is included
+
+- Responsive bilingual dashboard, crop explorer, model performance, and feature-importance views in [`frontend/`](frontend/)
+- Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining
+- Verified input-order metadata in [`Model/model_info.json`](Model/model_info.json) and notebook evaluation results in [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json)
+- 22 locally bundled crop images with their licenses and attributions in [`Docs/IMAGE_CREDITS.md`](Docs/IMAGE_CREDITS.md)
+- Focused API and model-parity tests in [`tests/test_app.py`](tests/test_app.py)
+- Original research notebook: [`Docs/242-16-009-crop-recommendation-system.ipynb`](Docs/242-16-009-crop-recommendation-system.ipynb)
+
+The Pages workflow publishes only the frontend, public model metadata, and evaluation metrics. It does **not** publish the serialized model, notebook, project PDF, or Python backend source.
+
+## Run locally
+
+Python 3.13.16 is the configured runtime; the saved model dependencies are pinned to scikit-learn 1.6.1.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python app.py
+```
+
+Open <http://127.0.0.1:5000/>. To run the API test suite:
+
+```powershell
+python -m pytest -q
+```
+
+`requirements.txt` pins the production runtime. `requirements-dev.txt` adds pytest.
+
+## API
+
+- `GET /api/health` — model readiness; returns HTTP 503 if the artifact cannot be loaded
+- `GET /api/model-info` — model classes, feature ranges, evaluation metrics, and feature importances
+- `POST /api/predict` — accepts a JSON object with `N`, `P`, `K`, `temperature`, `humidity`, `ph`, and `rainfall`
+
+The API rejects missing or unexpected fields, non-finite/non-numeric values, negative nutrient or rainfall values, temperature outside -30–60 °C, humidity outside 0–100%, and pH outside 0–14. Inputs outside the model's training range are allowed but returned with a warning.
+
+Example request:
+
+```json
+{
+  "N": 94,
+  "P": 45,
+  "K": 42,
+  "temperature": 24.5,
+  "humidity": 81,
+  "ph": 6.4,
+  "rainfall": 210
+}
+```
+
+## Deploy
+
+### GitHub Pages
+
+The `Publish AgroWise AI to GitHub Pages` workflow deploys on pushes to `main`. It copies `frontend/` and only the two public JSON metadata files into the Pages artifact.
+
+### Render API
+
+1. Create a new Render Web Service from this GitHub repository and use the included `render.yaml` blueprint.
+2. Keep the configured free plan, Python version, health-check path, and start command.
+3. Confirm `ALLOWED_ORIGINS` is `https://samiulislam56.github.io`.
+4. After the service is live, verify `https://<your-service>.onrender.com/api/health` reports `model_ready: true`.
+5. If Render assigns a URL other than `https://agrowise-ai-api.onrender.com`, update `API_BASE` near the top of [`frontend/assets/app.js`](frontend/assets/app.js) and push to `main`.
+
+The Render service has not yet been publicly verified. The frontend shows the real API status and does not fabricate successful predictions when the backend is unavailable.
+
+## Model results and limitations
+
+The notebook reports a stratified 80/20 split (1,760 training and 440 test records). The Random Forest scored 438/440 correct (99.5455% test accuracy), macro F1 0.995452, and 5-fold training-set macro F1 0.993158. These are dataset-specific academic results and should not be read as field performance. Details and the Decision Tree comparison are available from the dashboard and [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json).
 
 ## Project resources
 
 - [Project notebook](Docs/242-16-009-crop-recommendation-system.ipynb)
-- [Project brief](Docs/AI%20Project%20(Fall%202026).pdf)
-- Trained model: `Model/crop_model.joblib`
-- Model metadata: `Model/model_info.json`
-- Python dependencies: `Model/model_requirements.txt`
-
-The reported evaluation accuracy and feature ranges are documented in the model metadata. They are experimental results, not a guarantee of real-world performance.
-
-## GitHub Pages
-
-The project page is published from the `main` branch using GitHub Actions. Every push to `main` deploys the static site.
+- [Image credits and licenses](Docs/IMAGE_CREDITS.md)
+- [Viva guide](Docs/VIVA_GUIDE.md)
+- [Deployment guide](Docs/DEPLOYMENT_GUIDE.md)
+- [Implementation progress](Docs/IMPLEMENTATION_PROGRESS.md)

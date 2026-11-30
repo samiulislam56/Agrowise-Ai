@@ -1,0 +1,9 @@
+[
+  {"feature":"rainfall","importance":0.230184},
+  {"feature":"humidity","importance":0.224227},
+  {"feature":"K","importance":0.175393},
+  {"feature":"P","importance":0.150850},
+  {"feature":"N","importance":0.096363},
+  {"feature":"temperature","importance":0.072375},
+  {"feature":"ph","importance":0.050608}
+]
