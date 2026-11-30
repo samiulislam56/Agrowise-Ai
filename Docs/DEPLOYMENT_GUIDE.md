@@ -18,9 +18,9 @@ The site has a static frontend and a Flask prediction API. GitHub Pages and Verc
 
 ## Render API
 
-The free Render service is deployed at <https://agrowise-ai-api.onrender.com>. Its `/api/health` endpoint reports `"model_ready": true`; `/api/predict` has been verified from the live frontend. The free instance may sleep when inactive, delaying its first request by 50 seconds or more.
+The free Render service is deployed at <https://agrowise-ai-api.onrender.com>. Its `/api/health` endpoint reports `"model_ready": true`; `/api/predict` and the backend-enforced `/api/chat` use the saved model. The free instance may sleep when inactive, delaying its first request by 50 seconds or more. Chat messages and partial input state are processed in memory only and are not written to server-side storage or logs.
 
-`ALLOWED_ORIGINS` contains the exact production origins for GitHub Pages and Vercel, without trailing slashes.
+`ALLOWED_ORIGINS` contains the exact production origins for GitHub Pages and Vercel, without trailing slashes. The `/api/*` CORS rule permits JSON POST requests from both origins.
 
 ## Local development
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements-dev.txt
 python app.py
 ```
 
-The local dashboard and API are available together at <http://127.0.0.1:5000/>. Run tests with:
+The local dashboard and API are available together at <http://127.0.0.1:5000/>. This runs the chatbot against the local Flask backend, with no external LLM. Run tests with:
 
 ```powershell
 python -m pytest -q

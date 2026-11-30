@@ -2,6 +2,8 @@
 
 The following locally bundled thumbnails are from Wikimedia Commons. Wikimedia generated the smaller thumbnail variants; the application does not otherwise edit the downloaded image files. Crop cards use browser-side `object-fit: cover`. Each entry links to its Commons file page, which is the authoritative source for the license and any later corrections.
 
+The hero also includes an original inline SVG seed-to-sprout illustration created for this project; it does not use a third-party image.
+
 | Crop | Local asset | Source and author | License |
 |---|---|---|---|
 | Apple | `frontend/assets/crops/apple.jpg` | [Apples in basket 2018 G2.jpg](https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G2.jpg), George Chernilevsky | [Public domain](https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G2.jpg) |

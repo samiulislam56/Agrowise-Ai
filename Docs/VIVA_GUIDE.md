@@ -4,6 +4,8 @@
 
 AgroWise AI is an educational crop-classification project. It accepts seven soil and climate measurements and uses an already-trained Random Forest classifier to select one of 22 crop labels. The application does not retrain or modify the model.
 
+The serialized artifact was checked against the notebook and runtime: `n_estimators=100`, `random_state=42`, seven features in API order, and 22 classes. Its recorded SHA-256 is `DEA90E1BA9643C861282DF7427BF87287E26DBD3489C8F91E9D3FC212901BCF4`.
+
 ## Dataset and experiment
 
 - The notebook uses 2,200 labelled rows from the Crop Recommendation dataset.
@@ -42,16 +44,20 @@ Feature importance describes how the fitted model uses features. It does not sho
 - `GET /api/health` reports whether the trained artifact loaded.
 - `GET /api/model-info` exposes model classes, training ranges, evaluation metrics, and feature importance.
 - `POST /api/predict` accepts all seven feature names and returns the model prediction and the forest's vote share for that predicted class.
+- `POST /api/chat` serves a bilingual, rule-based assistant. It only answers allowlisted model/system questions or guides a prediction through the same input validation and `recommend_crop()` function as the form.
 - Inputs must be numeric and finite. Nutrients and rainfall cannot be negative; temperature must be -30–60 °C; humidity must be 0–100%; pH must be 0–14.
 - Inputs outside the dataset's observed feature ranges are still evaluated but carry a warning.
 - The returned vote share is not a calibrated probability or yield estimate.
+- Chat prediction collection uses the fixed order `N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`. The API returns missing fields rather than guessing values. Chat messages and partial input state are not persisted or logged.
 
 ## Dashboard and deployment
 
-- The responsive dashboard includes a sidebar for Overview, Recommendation, Soil Analysis, Crop Explorer, Model Performance, How It Works, and About Project.
+- The responsive dashboard includes collapsible desktop and mobile navigation for Overview, Recommendation, Soil Analysis, Crop Explorer, Model Performance, How It Works, About Project, and the assistant.
+- The five-scene hero carousel combines four locally sourced crop photos with an original inline seed-to-sprout illustration. It supports indicators, progress, pause/resume, keyboard controls, touch swipe, and reduced-motion preferences.
 - Soil analysis is empty until a successful model response arrives. It then displays the submitted seven values against observed training ranges; the visualization does not label values as agronomically deficient or suitable.
 - A returned crop result uses that crop's bundled photo and bilingual description. Example profiles only populate the form; they do not produce a result until the model API is called.
-- GitHub Pages serves static files only. The Render blueprint is ready, but `https://agrowise-ai-api.onrender.com/api/health` returned HTTP 404 on 2026-11-30, so no production API is deployed at that URL. The Pages app remains honestly offline until an authenticated Render deployment is completed and its actual HTTPS URL is set as `API_BASE`.
+- GitHub Pages and Vercel serve the frontend; Render hosts the Flask model API. The production `/api/health` endpoint reported `model_ready: true`, and `/api/predict` returned the expected `rice` result for the sample below. The frontend points to the Render API and shows its live health status.
+- The assistant is deterministic and is not a general-purpose or generative AI. It sends questions to the project API for fixed, verified answers; the API does not save chat history or request an external LLM.
 
 ## Sample used by the app
 

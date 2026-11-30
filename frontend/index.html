@@ -12,7 +12,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">মূল কনটেন্টে যান</a>
-  <div class="app-shell">
+  <div class="app-shell" id="app-shell">
     <aside class="app-sidebar" id="app-sidebar" aria-hidden="true">
       <a class="brand sidebar-brand" href="#home" aria-label="AgroWise AI home">
         <span class="brand-mark" aria-hidden="true">
@@ -22,13 +22,16 @@
       </a>
       <span class="sidebar-label" data-i18n="workspaceLabel">WORKSPACE</span>
       <nav class="sidebar-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
-        <a class="sidebar-link active" href="#home"><span class="sidebar-icon" aria-hidden="true">⌂</span><span data-i18n="navHome">ওভারভিউ</span></a>
+        <a class="sidebar-link active" href="#home" aria-current="location"><span class="sidebar-icon" aria-hidden="true">⌂</span><span data-i18n="navHome">ওভারভিউ</span></a>
         <a class="sidebar-link" href="#recommend"><span class="sidebar-icon" aria-hidden="true">✳</span><span data-i18n="navRecommend">ফসলের পরামর্শ</span></a>
         <a class="sidebar-link" href="#soil-analysis"><span class="sidebar-icon" aria-hidden="true">◉</span><span data-i18n="navSoil">মাটি বিশ্লেষণ</span></a>
         <a class="sidebar-link" href="#crops"><span class="sidebar-icon" aria-hidden="true">♧</span><span data-i18n="navCrops">ফসল এক্সপ্লোরার</span></a>
         <a class="sidebar-link" href="#insights"><span class="sidebar-icon" aria-hidden="true">⌁</span><span data-i18n="navInsights">মডেল পারফরম্যান্স</span></a>
         <a class="sidebar-link" href="#how-it-works"><span class="sidebar-icon" aria-hidden="true">ⓘ</span><span data-i18n="navHow">যেভাবে কাজ করে</span></a>
         <a class="sidebar-link" href="#about"><span class="sidebar-icon" aria-hidden="true">⌘</span><span data-i18n="navAbout">প্রকল্প পরিচিতি</span></a>
+        <button class="sidebar-link assistant-nav-link" id="sidebar-chat-open" type="button" data-open-assistant>
+          <span class="sidebar-icon" aria-hidden="true">✦</span><span data-i18n="navAssistant">AI সহায়ক</span>
+        </button>
       </nav>
       <div class="sidebar-bottom">
         <span class="service-dot" id="sidebar-service-dot"></span>
@@ -38,6 +41,9 @@
     <div class="workspace">
   <header class="site-header">
     <div class="header-inner">
+      <button class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="app-sidebar" aria-label="Collapse sidebar" data-i18n-aria="sidebarCollapse">
+        <span aria-hidden="true">⇤</span><span class="sr-only" data-i18n="sidebarCollapse">Collapse sidebar</span>
+      </button>
       <a class="brand" href="#home" aria-label="AgroWise AI home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path d="M25 5C14 5 7 11 8 20c0 3 2 5 5 5 8 0 14-7 12-20Z"/><path d="M7 27c5-7 9-10 15-15"/></svg>
@@ -84,18 +90,55 @@
       <div class="hero-visual">
         <div class="hero-photo" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="ফসলের ছবি" data-i18n-aria="heroCarouselLabel">
           <img id="hero-crop-image" src="./assets/crops/rice.jpg" alt="ধানের ফসলের ছবি" fetchpriority="high">
+          <div class="hero-seed-scene" id="hero-seed-scene" role="img" aria-labelledby="hero-seed-title hero-seed-description" aria-hidden="true" hidden>
+            <svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="seed-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b9d8bd"/>
+                  <stop offset="1" stop-color="#e7e8ba"/>
+                </linearGradient>
+                <linearGradient id="seed-soil" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#896449"/>
+                  <stop offset="1" stop-color="#493b30"/>
+                </linearGradient>
+              </defs>
+              <rect width="720" height="440" fill="url(#seed-sky)"/>
+              <circle cx="570" cy="82" r="37" fill="#f3d982" opacity=".8"/>
+              <path d="M0 266c112-22 187-7 279 1 124 11 251-33 441-4v177H0Z" fill="url(#seed-soil)"/>
+              <path d="M0 267c101-22 195-9 286 0 139 14 279-35 434-4" fill="none" stroke="#c7a773" stroke-width="8"/>
+              <path class="seed-roots" d="M350 267c-4 32-21 49-18 83m20-75c18 23 25 43 23 72m-27-45c-16 12-29 28-35 51m48-48c14 11 22 25 27 43" fill="none" stroke="#e4c28b" stroke-linecap="round" stroke-width="5"/>
+              <ellipse cx="350" cy="260" rx="18" ry="11" fill="#d2a65f" transform="rotate(-23 350 260)"/>
+              <path class="seed-stem" d="M350 257c-3-31 6-55 0-84-5-25-3-42 2-59" fill="none" stroke="#4d7f45" stroke-linecap="round" stroke-width="8"/>
+              <path class="seed-leaf seed-leaf-left" d="M352 173c-35-5-56-26-55-49 27 1 50 13 59 38" fill="#78a95a"/>
+              <path class="seed-leaf seed-leaf-right" d="M353 148c12-29 34-42 59-39-5 25-22 42-53 49" fill="#4d8c50"/>
+              <path d="M0 267c101-22 195-9 286 0 139 14 279-35 434-4" fill="none" stroke="#d4b77f" stroke-width="2" opacity=".8"/>
+              <g fill="#e5d0a6" opacity=".85">
+                <circle cx="110" cy="311" r="3"/><circle cx="178" cy="357" r="2.5"/><circle cx="537" cy="328" r="3"/>
+                <circle cx="600" cy="382" r="2"/><circle cx="247" cy="402" r="2.5"/>
+              </g>
+            </svg>
+            <span class="sr-only" id="hero-seed-description" data-i18n="heroSeedlingAlt">An original illustration of a seed below the soil with roots and a young plant emerging above ground.</span>
+          </div>
           <div class="photo-shade"></div>
-          <div class="hero-photo-kicker"><span class="hero-photo-kicker-dot"></span><span data-i18n="heroPhotoKicker">ফসলের ছবি</span><span class="hero-slide-count" id="hero-slide-count">01 / 06</span></div>
+          <div class="hero-photo-kicker"><span class="hero-photo-kicker-dot"></span><span data-i18n="heroPhotoKicker">ফসলের ছবি</span>          <span class="hero-slide-count" id="hero-slide-count">01 / 05</span></div>
           <span class="hero-crop-badge" id="hero-crop-category">শস্য</span>
           <div class="hero-image-caption">
             <span class="caption-icon" aria-hidden="true">🌱</span>
-            <span><small data-i18n="heroSlideCaption">মডেলে থাকা ফসল</small><b id="hero-crop-name">ধান</b></span>
+            <span><small id="hero-seed-title" data-i18n="heroSlideCaption">মডেলে থাকা ফসল</small><b id="hero-crop-name">ধান</b></span>
           </div>
           <div class="hero-carousel-controls" role="group" aria-label="ফসলের ছবি নিয়ন্ত্রণ" data-i18n-aria="heroCarouselControls">
             <button type="button" id="hero-carousel-prev" aria-label="আগের ছবি" data-i18n-aria="heroCarouselPrevious">‹</button>
             <button type="button" id="hero-carousel-pause" aria-label="ছবি বদল বন্ধ করুন" aria-pressed="false" data-i18n-aria="heroCarouselPause">Ⅱ</button>
             <button type="button" id="hero-carousel-next" aria-label="পরের ছবি" data-i18n-aria="heroCarouselNext">›</button>
           </div>
+          <div class="hero-carousel-indicators" id="hero-carousel-indicators" role="group" aria-label="ছবির স্লাইড বেছে নিন" data-i18n-aria="heroCarouselIndicators">
+            <button type="button" class="active" data-hero-slide="0" aria-current="true" aria-label="স্লাইড ১" data-i18n-slide-label="1"></button>
+            <button type="button" data-hero-slide="1" aria-label="স্লাইড ২" data-i18n-slide-label="2"></button>
+            <button type="button" data-hero-slide="2" aria-label="স্লাইড ৩" data-i18n-slide-label="3"></button>
+            <button type="button" data-hero-slide="3" aria-label="স্লাইড ৪" data-i18n-slide-label="4"></button>
+            <button type="button" data-hero-slide="4" aria-label="স্লাইড ৫" data-i18n-slide-label="5"></button>
+          </div>
+          <div class="hero-carousel-progress" aria-hidden="true"><span id="hero-carousel-progress-bar"></span></div>
         </div>
       </div>
     </section>
@@ -340,9 +383,10 @@
       <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions">
         <div class="assistant-message assistant-reply"><span class="message-avatar" aria-hidden="true">AW</span><p data-i18n="chatGreeting">আসসালামু আলাইকুম! আমি AgroWise AI সহায়ক। এই মডেল ও ওয়েবসাইট সিস্টেম নিয়ে প্রশ্ন করুন; অন্য বিষয়ে উত্তর দিতে পারি না।</p></div>
         <div class="assistant-suggestions" role="group" aria-label="প্রস্তাবিত প্রশ্ন" data-i18n-aria="chatSuggestions">
-          <button type="button" data-chat-question="model" data-i18n="chatPromptModel">কোন মডেল ব্যবহার হয়েছে?</button>
-          <button type="button" data-chat-question="features" data-i18n="chatPromptFeatures">কী কী তথ্য লাগে?</button>
-          <button type="button" data-chat-question="accuracy" data-i18n="chatPromptAccuracy">মডেলের পরীক্ষার ফল কী?</button>
+          <button type="button" data-i18n="chatPromptModel">কোন মডেল ব্যবহার হয়েছে?</button>
+          <button type="button" data-i18n="chatPromptFeatures">কী কী তথ্য লাগে?</button>
+          <button type="button" data-i18n="chatPromptAccuracy">মডেলের পরীক্ষার ফল কী?</button>
+          <button type="button" data-i18n="chatPromptPredict">ফসলের পূর্বাভাস চাই</button>
         </div>
       </div>
       <form class="assistant-form" id="assistant-form">

@@ -11,8 +11,8 @@ The recommendation is an educational model prediction, not agronomic advice or a
 
 ## What is included
 
-- Responsive bilingual dashboard, rotating locally bundled crop-photo carousel, dynamic crop results, input-based soil-range analysis, crop explorer, model performance, and feature-importance views in [`frontend/`](frontend/)
-- A bilingual, scope-limited project assistant that uses verified local model/evaluation metadata, refuses unrelated questions, and does not send or store chat messages; it is not a generative LLM
+- Responsive bilingual dashboard with a five-scene carousel, seed-to-sprout illustration, swipe and keyboard controls, responsive/collapsible navigation, soil-range analysis, crop explorer, and model metrics in [`frontend/`](frontend/)
+- A bilingual, backend-enforced, rule-based assistant that answers verified project questions and guides seven-field predictions through the same trained model; it is not a generative LLM and chat history is not stored
 - Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining
 - Verified input-order metadata in [`Model/model_info.json`](Model/model_info.json) and notebook evaluation results in [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json)
 - 22 locally bundled crop images with their licenses and attributions in [`Docs/IMAGE_CREDITS.md`](Docs/IMAGE_CREDITS.md)
@@ -20,6 +20,8 @@ The recommendation is an educational model prediction, not agronomic advice or a
 - Original research notebook: [`Docs/242-16-009-crop-recommendation-system.ipynb`](Docs/242-16-009-crop-recommendation-system.ipynb)
 
 The GitHub Pages workflow and Vercel build publish only the frontend, public model metadata, and evaluation metrics. They do **not** publish the serialized model, notebook, project PDF, or Python backend source.
+
+The serialized artifact was verified against the notebook: `RandomForestClassifier`, 100 trees, `random_state=42`, seven features in API order, and 22 crop classes. Its SHA-256 is `DEA90E1BA9643C861282DF7427BF87287E26DBD3489C8F91E9D3FC212901BCF4`. It is not modified or retrained by the dashboard.
 
 ## Run locally
 
@@ -45,6 +47,7 @@ python -m pytest -q
 - `GET /api/health` — model readiness; returns HTTP 503 if the artifact cannot be loaded
 - `GET /api/model-info` — model classes, feature ranges, evaluation metrics, and feature importances
 - `POST /api/predict` — accepts a JSON object with `N`, `P`, `K`, `temperature`, `humidity`, `ph`, and `rainfall`
+- `POST /api/chat` — answers allowlisted model/system questions or collects prediction inputs and calls the same `validate_input()` and `recommend_crop()` path as `/api/predict`
 
 The API rejects missing or unexpected fields, non-finite/non-numeric values, negative nutrient or rainfall values, temperature outside -30–60 °C, humidity outside 0–100%, and pH outside 0–14. Inputs outside the model's training range are allowed but returned with a warning.
 
@@ -61,6 +64,21 @@ Example request:
   "rainfall": 210
 }
 ```
+
+### Chat API
+
+Send a JSON request such as:
+
+```json
+{
+  "message": "I want a crop prediction",
+  "language": "en",
+  "prediction_active": false,
+  "prediction_inputs": {}
+}
+```
+
+The response lists the missing feature names and prompts for values in the model's fixed order: `N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`. Values may be sent together using labels (for example `N=94, P=45, ...`) or one at a time; the client echoes the partial `prediction_inputs` returned by the API, which the backend revalidates on every request. The backend never fills or guesses missing values. A complete response contains the same prediction object returned by `/api/predict`; the frontend also displays it in the main result card. Bengali and English intents are supported, and unrelated or instruction-override requests receive a fixed refusal. Chat text and partial state are not written to server-side storage or logs.
 
 ## Deploy
 
