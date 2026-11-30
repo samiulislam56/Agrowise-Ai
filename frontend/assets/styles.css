@@ -457,3 +457,230 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Dashboard layout */
+:root {
+  --ink: #17251b;
+  --muted: #748071;
+  --green: #559b24;
+  --green-dark: #204d36;
+  --green-soft: #eaf3de;
+  --lime: #72b942;
+  --paper: #f1f2ef;
+  --line: #e2e7df;
+  --gold: #e9c95b;
+}
+
+body { background: var(--paper); font-family: Inter, "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", Arial, sans-serif; }
+.app-shell { display: grid; min-height: 100vh; grid-template-columns: 244px minmax(0, 1fr); }
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  padding: 27px 17px 18px;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+.sidebar-brand { margin: 0 7px 38px; }
+.sidebar-label { padding: 0 11px; color: #a0a99f; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.sidebar-nav { display: grid; gap: 5px; margin-top: 12px; }
+.sidebar-link { display: flex; min-height: 43px; align-items: center; gap: 11px; padding: 0 11px; border-radius: 10px; color: #68766b; font-size: 12px; font-weight: 650; text-decoration: none; transition: background .16s ease, color .16s ease; }
+.sidebar-link:hover, .sidebar-link.active { background: #edf4e8; color: var(--green-dark); }
+.sidebar-link.active { box-shadow: inset 3px 0 #559b24; }
+.sidebar-icon { display: grid; width: 23px; height: 23px; place-items: center; color: #6d8b63; font-size: 16px; }
+.sidebar-bottom { display: flex; align-items: center; gap: 11px; margin-top: auto; padding: 13px 10px 4px; border-top: 1px solid #edf0eb; }
+.sidebar-bottom .service-dot { flex: 0 0 auto; }
+.sidebar-bottom b, .sidebar-bottom small { display: block; }
+.sidebar-bottom b { color: #45554a; font-size: 10px; }
+.sidebar-bottom small { margin-top: 3px; color: #929d93; font-size: 9px; }
+.workspace { min-width: 0; }
+.site-header { position: sticky; top: 0; border-bottom-color: var(--line); background: rgb(255 255 255 / 94%); }
+.header-inner { width: min(1440px, calc(100% - 58px)); height: 68px; }
+.site-header .header-inner > .brand { display: none; }
+.topbar-title { display: grid; gap: 1px; margin-right: auto; color: var(--ink); font-size: 13px; font-weight: 760; }
+.topbar-title small { color: #89958a; font-size: 9px; font-weight: 500; }
+.header-actions { gap: 13px; }
+.mobile-nav { display: none !important; }
+.section-wrap { width: min(1320px, calc(100% - 58px)); }
+.hero {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .92fr);
+  gap: 30px;
+  margin-top: 25px;
+  margin-bottom: 20px;
+  padding: 31px 34px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(34 64 43 / 4%);
+}
+.hero-copy { max-width: 530px; padding: 9px 0; }
+.hero .eyebrow { color: #66864f; }
+.hero .eyebrow-dot { background: var(--lime); box-shadow: 0 0 0 4px rgb(114 185 66 / 14%); }
+.hero h1 { margin-top: 16px; font-size: clamp(36px, 4vw, 51px); }
+.hero-description { font-size: 14px; line-height: 1.8; }
+.hero-proof { margin-top: 22px; }
+.hero-visual { padding: 0; }
+.hero-photo { height: 310px; border-radius: 15px; box-shadow: none; }
+.hero-image-caption { right: 16px; bottom: 16px; left: 16px; }
+.floating-note-top { top: 12px; right: 12px; }
+.floating-note-bottom { bottom: 12px; left: -12px; }
+.trust-strip { border: 0; background: transparent; }
+.trust-inner { width: min(1320px, calc(100% - 58px)); min-height: 94px; gap: 12px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+.trust-inner > div { gap: 9px; }
+.trust-inner b { font-size: 14px; }
+.trust-inner small { font-size: 9px; }
+.dashboard-row { display: grid; grid-template-columns: minmax(245px, .72fr) minmax(0, 1.28fr); gap: 16px; padding-top: 4px; }
+.overview-card { position: relative; min-height: 197px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 7px 24px rgb(34 64 43 / 4%); }
+.model-overview-card { padding: 20px 21px; }
+.overview-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+.overview-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: var(--green-soft); color: var(--green-dark); }
+.model-status { padding: 5px 8px; border-radius: 15px; background: #f4f6f2; color: #7d897f; font-size: 9px; }
+.overview-card .eyebrow { font-size: 9px; }
+.model-overview-card h2 { margin: 3px 0 4px; color: var(--green-dark); font-size: 21px; letter-spacing: -.04em; }
+.model-overview-card p { margin: 0; color: #7d897f; font-size: 10px; line-height: 1.65; }
+.overview-link { display: inline-flex; gap: 8px; margin-top: 13px; color: #4d8138; font-size: 10px; font-weight: 750; text-decoration: none; }
+.field-overview-card img { width: 100%; height: 100%; min-height: 197px; object-fit: cover; object-position: center 57%; }
+.field-image-shade { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(20 43 23 / 70%)); pointer-events: none; }
+.field-image-caption { position: absolute; right: 17px; bottom: 15px; left: 17px; display: flex; align-items: center; gap: 10px; color: #fff; }
+.field-caption-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgb(255 255 255 / 35%); border-radius: 10px; background: rgb(255 255 255 / 17%); }
+.field-image-caption b, .field-image-caption small { display: block; }
+.field-image-caption b { font-size: 11px; }
+.field-image-caption small { margin-top: 2px; color: rgb(255 255 255 / 78%); font-size: 9px; }
+.section-block { padding-top: 58px; padding-bottom: 55px; }
+.section-heading { align-items: center; margin-bottom: 21px; }
+.section-heading h2 { font-size: clamp(24px, 2.8vw, 31px); }
+.section-heading p { font-size: 11px; }
+.soil-section { padding-top: 48px; }
+.data-source-note { padding: 7px 10px; border: 1px solid var(--line); border-radius: 18px; background: white; color: #7e8a7f; font-size: 9px; }
+.soil-analysis-card { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 7px 24px rgb(34 64 43 / 4%); }
+.soil-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.soil-metric { min-width: 0; padding: 12px; border: 1px solid #edf0eb; border-radius: 11px; background: #fcfdfb; }
+.soil-metric-heading { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: #778477; font-size: 10px; }
+.soil-metric-heading small { padding: 2px 5px; border-radius: 8px; background: #fff5dc; color: #94733b; font-size: 8px; }
+.soil-metric > strong { display: block; margin-top: 6px; color: #263d2e; font-size: 17px; font-weight: 760; }
+.soil-metric > strong small { margin-left: 4px; color: #8c988d; font-size: 9px; font-weight: 500; }
+.soil-range-track { position: relative; height: 6px; margin: 11px 5px 7px; border-radius: 7px; background: #eaf0e6; }
+.soil-range-track::before, .soil-range-track::after { position: absolute; top: 0; width: 1px; height: 6px; background: #c9d4c2; content: ""; }
+.soil-range-track::before { left: 0; }
+.soil-range-track::after { right: 0; }
+.soil-range-track span { position: absolute; top: 50%; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #559b24; box-shadow: 0 0 0 1px #559b24; transform: translate(-50%, -50%); }
+.soil-range-track span.outside { background: #d29d3b; box-shadow: 0 0 0 1px #d29d3b; }
+.soil-range-label { color: #a0aaa0; font-size: 8px; }
+.soil-analysis-note { margin: 13px 2px 0; color: #89958a; font-size: 9px; line-height: 1.6; }
+.recommendation-section { padding-top: 53px; }
+.recommend-layout { grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 16px; }
+.input-card, .result-card, .insight-card { border-radius: 15px; box-shadow: 0 7px 24px rgb(34 64 43 / 4%); }
+.input-card { padding: 22px; }
+.example-row { flex-wrap: wrap; }
+.example-row select { flex: 1 1 170px; }
+.reset-button { border: 0; background: transparent; color: #648253; cursor: pointer; font-size: 9px; font-weight: 700; }
+.form-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.button-secondary { min-height: 43px; padding: 0 12px; border-color: #e2e8de; background: #f8faf6; color: #52674f; font-size: 10px; }
+.button-secondary:hover { background: #eef4e9; }
+.form-footer { align-items: flex-end; }
+.result-card { background: #fff; }
+.result-card::before, .result-card::after { display: none; }
+.result-content { padding-top: 16px; }
+.result-crop-visual { position: relative; height: 154px; margin: 0 0 14px; overflow: hidden; border-radius: 11px; background: #edf2e8; }
+.result-crop-visual[hidden] { display: none; }
+.result-crop-photo { display: block; width: 100%; height: 100%; border-radius: inherit; background: #edf2e8; object-fit: cover; }
+.result-crop-photo[hidden] { display: none; }
+.result-photo-fallback { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(145deg, #f3f6ed, #e5eee0); color: #668457; font-size: 15px; }
+.result-photo-fallback[hidden] { display: none; }
+.result-crop-description { margin: -17px 0 14px; color: #7d897f; font-size: 10px; line-height: 1.6; }
+.result-input-summary { margin: 0 0 12px; padding: 10px; border: 1px solid #edf0e9; border-radius: 10px; background: #fbfcfa; }
+.result-input-summary > b { color: #657365; font-size: 9px; }
+.result-input-summary > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; margin-top: 7px; }
+.result-input-summary span { display: flex; justify-content: space-between; gap: 5px; color: #89948a; font-size: 8px; }
+.result-input-summary strong { color: #425747; font-weight: 700; text-align: right; }
+.result-content .crop-result-name { margin-bottom: 20px; }
+.result-content .confidence-block { margin-top: 0; }
+.crop-section { padding-top: 51px; }
+.insights-section { background: #eaf0e5; }
+.insights-section .section-block { padding-top: 59px; padding-bottom: 58px; }
+.workflow-steps { margin-top: 17px; padding: 18px; border: 1px solid #e3e9df; border-radius: 14px; background: #fff; scroll-margin-top: 85px; }
+.workflow-steps h3 { margin: 0 0 12px; color: var(--green-dark); font-size: 13px; }
+.workflow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.workflow-grid article { padding: 12px; border: 1px solid #edf0e9; border-radius: 10px; background: #fcfdfb; }
+.workflow-grid article > span { display: block; margin-bottom: 7px; color: #82a46d; font-size: 9px; font-weight: 800; }
+.workflow-grid article > b { color: #44584a; font-size: 10px; }
+.workflow-grid article > p { margin: 4px 0 0; color: #839084; font-size: 9px; line-height: 1.6; }
+.site-footer { margin-top: 20px; }
+
+@media (max-width: 1120px) {
+  .app-shell { grid-template-columns: 214px minmax(0, 1fr); }
+  .app-sidebar { padding-right: 13px; padding-left: 13px; }
+  .sidebar-link { gap: 8px; padding-right: 8px; padding-left: 8px; font-size: 10px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); gap: 21px; padding: 25px; }
+  .hero-photo { height: 285px; }
+  .soil-metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .recommend-layout { grid-template-columns: minmax(0, 1fr) minmax(270px, .85fr); }
+  .form-footer { align-items: flex-start; flex-direction: column; }
+  .form-actions { width: 100%; }
+}
+@media (max-width: 800px) {
+  .app-shell { display: block; }
+  .app-sidebar { position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: min(275px, 82vw); height: 100dvh; box-shadow: 16px 0 34px rgb(23 37 27 / 12%); transform: translateX(-105%); transition: transform .2s ease; }
+  .app-sidebar.sidebar-open { transform: translateX(0); }
+  .site-header .header-inner > .brand { display: inline-flex; }
+  .header-inner { width: calc(100% - 34px); }
+  .topbar-title { margin-left: 10px; }
+  .section-wrap, .trust-inner { width: calc(100% - 34px); }
+  .hero { grid-template-columns: 1fr minmax(250px, .85fr); padding: 21px; }
+  .hero-photo { height: 255px; }
+  .dashboard-row { grid-template-columns: .9fr 1.1fr; }
+  .trust-inner { overflow-x: auto; justify-content: flex-start; }
+  .trust-inner > div { flex: 0 0 auto; }
+  .trust-divider { flex: 0 0 1px; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 76px; }
+  .header-inner { height: 62px; }
+  .topbar-title { font-size: 11px; }
+  .topbar-title small { display: none; }
+  .header-actions { gap: 8px; }
+  .github-link { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 18px; margin-top: 14px; padding: 19px; }
+  .hero-copy { padding: 0; }
+  .hero h1 { font-size: clamp(32px, 9vw, 43px); }
+  .hero-photo { height: clamp(205px, 59vw, 275px); }
+  .floating-note-top { top: 8px; right: 8px; }
+  .floating-note-bottom { bottom: 8px; left: -7px; }
+  .dashboard-row { grid-template-columns: 1fr; }
+  .overview-card { min-height: 172px; }
+  .field-overview-card, .field-overview-card img { min-height: 180px; }
+  .trust-inner { min-height: 75px; padding: 10px; }
+  .trust-icon { width: 29px; height: 29px; }
+  .trust-inner b { font-size: 11px; }
+  .trust-inner small { font-size: 8px; }
+  .section-block { padding-top: 44px; padding-bottom: 43px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .section-heading h2 { font-size: 25px; }
+  .soil-section { padding-top: 39px; }
+  .soil-analysis-card { padding: 11px; }
+  .soil-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .soil-metric { padding: 9px; }
+  .soil-metric-heading { font-size: 9px; }
+  .soil-metric > strong { font-size: 15px; }
+  .data-source-note { font-size: 8px; }
+  .recommend-layout { grid-template-columns: 1fr; }
+  .input-card { padding: 17px 14px; }
+  .example-row { align-items: flex-start; }
+  .example-row label { flex-basis: 100%; }
+  .example-row select { max-width: none; }
+  .form-actions { display: grid; grid-template-columns: 1fr; }
+  .form-actions .button { width: 100%; }
+  .result-card { min-height: 340px; }
+  .result-placeholder { min-height: 278px; }
+  .result-crop-visual { height: 172px; }
+  .crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insights-grid { grid-template-columns: 1fr; }
+  .workflow-grid { grid-template-columns: 1fr; }
+  .insight-card { padding: 18px 14px; }
+  .site-footer { padding-right: 17px; padding-left: 17px; }
+  .footer-inner { flex-wrap: wrap; }
+  .footer-inner > p { flex-basis: 100%; }
+}

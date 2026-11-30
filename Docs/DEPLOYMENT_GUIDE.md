@@ -11,12 +11,14 @@ The site has two parts: a static GitHub Pages frontend and a Flask prediction AP
 
 ## Render API
 
+The previously expected `https://agrowise-ai-api.onrender.com/api/health` URL returned HTTP 404 on 2026-11-30. This confirms that there is no deployed service at that hostname; the app code and saved model are available locally, but the live Pages site cannot predict until a real API is deployed and configured.
+
 1. Sign in to Render and create a Blueprint instance from `samiulislam56/Agrowise-Ai`.
 2. Review `render.yaml`. It requests a **free** Python web service and sets the health-check path to `/api/health`.
 3. Set `ALLOWED_ORIGINS` to `https://samiulislam56.github.io` if it is not already set by the blueprint.
 4. Deploy the service and wait for its first build. The free instance can take time to wake up after inactivity.
 5. Open `https://<your-service-name>.onrender.com/api/health`. A healthy service returns JSON with `"model_ready": true`.
-6. If Render assigns a hostname other than `agrowise-ai-api.onrender.com`, change `API_BASE` at the top of `frontend/assets/app.js` to the assigned HTTPS origin and push the update. The Pages workflow will redeploy the frontend.
+6. Set `API_BASE` at the top of `frontend/assets/app.js` to the verified HTTPS origin assigned by Render, then push the update. The Pages workflow will redeploy the frontend. The production API base is intentionally blank until a real service URL is verified.
 7. Test a prediction from the website and confirm the result matches the model's sample in the README.
 
 The project files prepare the Render service, but a public API is not considered deployed until a real Render build succeeds and the health and prediction endpoints are verified.

@@ -4,13 +4,13 @@ A bilingual (Bangla/English) crop-recommendation application backed by the proje
 
 - **GitHub Pages frontend:** <https://samiulislam56.github.io/Agrowise-Ai/>
 - **Repository:** <https://github.com/samiulislam56/Agrowise-Ai>
-- **API:** intended for Render deployment using [`render.yaml`](render.yaml); the frontend reports the model offline until that service is deployed and reachable.
+- **API:** prepared for free Render deployment using [`render.yaml`](render.yaml). The Render health URL returned HTTP 404 when checked on 2026-11-30, confirming that the service is not deployed there yet. GitHub Pages therefore reports the model offline and does not send requests to a made-up backend URL.
 
 The recommendation is an educational model prediction, not agronomic advice or a yield guarantee. Verify decisions with local agricultural experts.
 
 ## What is included
 
-- Responsive bilingual dashboard, crop explorer, model performance, and feature-importance views in [`frontend/`](frontend/)
+- Responsive bilingual dashboard, dynamic crop results, input-based soil-range analysis, crop explorer, model performance, and feature-importance views in [`frontend/`](frontend/)
 - Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining
 - Verified input-order metadata in [`Model/model_info.json`](Model/model_info.json) and notebook evaluation results in [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json)
 - 22 locally bundled crop images with their licenses and attributions in [`Docs/IMAGE_CREDITS.md`](Docs/IMAGE_CREDITS.md)
@@ -72,7 +72,7 @@ The `Publish AgroWise AI to GitHub Pages` workflow deploys on pushes to `main`. 
 2. Keep the configured free plan, Python version, health-check path, and start command.
 3. Confirm `ALLOWED_ORIGINS` is `https://samiulislam56.github.io`.
 4. After the service is live, verify `https://<your-service>.onrender.com/api/health` reports `model_ready: true`.
-5. If Render assigns a URL other than `https://agrowise-ai-api.onrender.com`, update `API_BASE` near the top of [`frontend/assets/app.js`](frontend/assets/app.js) and push to `main`.
+5. Set `API_BASE` near the top of [`frontend/assets/app.js`](frontend/assets/app.js) to the verified HTTPS origin assigned by Render, then push to `main`. Until this is done, the Pages frontend intentionally has no production API URL configured.
 
 The Render service has not yet been publicly verified. The frontend shows the real API status and does not fabricate successful predictions when the backend is unavailable.
 

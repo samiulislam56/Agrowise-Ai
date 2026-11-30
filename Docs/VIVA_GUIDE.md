@@ -46,6 +46,13 @@ Feature importance describes how the fitted model uses features. It does not sho
 - Inputs outside the dataset's observed feature ranges are still evaluated but carry a warning.
 - The returned vote share is not a calibrated probability or yield estimate.
 
+## Dashboard and deployment
+
+- The responsive dashboard includes a sidebar for Overview, Recommendation, Soil Analysis, Crop Explorer, Model Performance, How It Works, and About Project.
+- Soil analysis is empty until a successful model response arrives. It then displays the submitted seven values against observed training ranges; the visualization does not label values as agronomically deficient or suitable.
+- A returned crop result uses that crop's bundled photo and bilingual description. Example profiles only populate the form; they do not produce a result until the model API is called.
+- GitHub Pages serves static files only. The Render blueprint is ready, but `https://agrowise-ai-api.onrender.com/api/health` returned HTTP 404 on 2026-11-30, so no production API is deployed at that URL. The Pages app remains honestly offline until an authenticated Render deployment is completed and its actual HTTPS URL is set as `API_BASE`.
+
 ## Sample used by the app
 
 ```json

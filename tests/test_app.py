@@ -73,6 +73,22 @@ def test_pages_origin_can_call_api(client):
     assert response.headers["Access-Control-Allow-Origin"] == "https://samiulislam56.github.io"
 
 
+def test_pages_origin_preflight_allows_prediction_post(client):
+    response = client.options(
+        "/api/predict",
+        headers={
+            "Origin": "https://samiulislam56.github.io",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["Access-Control-Allow-Origin"] == "https://samiulislam56.github.io"
+    assert "POST" in response.headers["Access-Control-Allow-Methods"]
+    assert "Content-Type" in response.headers["Access-Control-Allow-Headers"]
+
+
 @pytest.mark.parametrize(("inputs", "expected"), KNOWN_SCENARIOS)
 def test_known_notebook_examples_use_exported_model(client, inputs, expected):
     response = client.post("/api/predict", json=inputs)

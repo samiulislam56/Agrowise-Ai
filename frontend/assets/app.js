@@ -1,15 +1,44 @@
 const API_BASE = window.location.hostname.endsWith("github.io")
-  ? "https://agrowise-ai-api.onrender.com"
+  ? ""
   : window.location.origin;
 
 const translations = {
   bn: {
     skip: "মূল কনটেন্টে যান",
     brandTag: "স্মার্ট কৃষির সহায়ক",
-    navHome: "হোম",
+    workspaceLabel: "ওয়ার্কস্পেস",
+    dashboardLabel: "কৃষি ড্যাশবোর্ড",
+    dashboardSubtitle: "Right Crop. Better Decisions.",
+    navHome: "ওভারভিউ",
     navRecommend: "ফসলের পরামর্শ",
-    navCrops: "ফসলসমূহ",
-    navInsights: "মডেল তথ্য",
+    navSoil: "মাটি বিশ্লেষণ",
+    navCrops: "ফসল এক্সপ্লোরার",
+    navInsights: "মডেল পারফরম্যান্স",
+    navHow: "যেভাবে কাজ করে",
+    navAbout: "প্রকল্প পরিচিতি",
+    modelOverviewLabel: "নির্বাচিত মডেল",
+    modelOverviewText: "সাতটি মাটি ও আবহাওয়ার বৈশিষ্ট্য থেকে ২২টি ফসলের শ্রেণি অনুমান করে।",
+    modelDetails: "মডেলের তথ্য",
+    fieldCardTitle: "জমির তথ্য, স্পষ্ট সিদ্ধান্ত",
+    fieldCardText: "মডেল-ভিত্তিক শিক্ষামূলক পরামর্শ",
+    soilEyebrow: "আপনার জমির পরিমাপ",
+    soilTitle: "মাটি ও জলবায়ু বিশ্লেষণ",
+    soilIntro: "সর্বশেষ সফল পূর্বাভাসে পাঠানো মান এবং মডেলের পর্যবেক্ষিত প্রশিক্ষণ-সীমা।",
+    soilEmpty: "এখনো কোনো ইনপুট জমা দেওয়া হয়নি",
+    soilDisclaimer: "বারগুলো কেবল মডেলের প্রশিক্ষণ-সীমার তুলনা দেখায়; পুষ্টির ঘাটতি বা কৃষিবৈজ্ঞানিক উপযোগিতা নির্ণয় করে না।",
+    soilValue: "আপনার মান",
+    soilTrainingRange: "প্রশিক্ষণ সীমা",
+    outsideRange: "সীমার বাইরে",
+    resetForm: "ফর্ম মুছুন",
+    loadExample: "নমুনা ডেটা দিন",
+    exampleLoaded: "নমুনা ইনপুট ফর্মে যোগ হয়েছে। পূর্বাভাস পেতে Predict চাপুন।",
+    stepsTitle: "যেভাবে কাজ করে",
+    stepInputTitle: "পরিমাপ লিখুন",
+    stepInputText: "মাটি ও আবহাওয়ার সাতটি মান দিন; নমুনা শুধু ফর্ম পূরণে সহায়তা করে।",
+    stepModelTitle: "মডেল চালান",
+    stepModelText: "বিদ্যমান Random Forest মডেল আপনার মানগুলো বিশ্লেষণ করে।",
+    stepResultTitle: "ফল যাচাই করুন",
+    stepResultText: "ফসলের পূর্বাভাস ও প্রশিক্ষণ-সীমার তুলনা দেখুন; স্থানীয় বিশেষজ্ঞের সঙ্গে যাচাই করুন।",
     mainNavigation: "প্রধান নেভিগেশন",
     mobileNavigation: "মোবাইল নেভিগেশন",
     languageLabel: "ভাষা",
@@ -17,9 +46,9 @@ const translations = {
     menuClose: "মেনু বন্ধ করুন",
     searchAria: "ফসল খুঁজুন",
     heroEyebrow: "তথ্য-নির্ভর কৃষি · ২২টি ফসল",
-    heroTitle: "আপনার জমির জন্য<br><em>সঠিক ফসল</em> বেছে নিন",
-    heroDescription: "মাটির পুষ্টি ও আবহাওয়ার তথ্য দিন। AgroWise AI তার প্রশিক্ষিত মডেল ব্যবহার করে সম্ভাব্য ফসলের পরামর্শ দেবে।",
-    heroCta: "পরামর্শ নিন",
+    heroTitle: "AI দিয়ে আরও<br><em>স্মার্টভাবে চাষ</em> করুন",
+    heroDescription: "মাটির পুষ্টি ও পরিবেশের তথ্যের ভিত্তিতে বুদ্ধিমান ফসলের পরামর্শ।",
+    heroCta: "ফসলের পরামর্শ শুরু করুন",
     heroLink: "মডেল সম্পর্কে জানুন",
     heroProof: "প্রশিক্ষিত Random Forest মডেল · ৭টি মাটি ও আবহাওয়ার বৈশিষ্ট্য",
     heroPhotoTitle: "তথ্য দিয়ে শুরু,",
@@ -30,6 +59,7 @@ const translations = {
     datasetFact: "ডেটাসেটের নমুনা",
     featuresFact: "ইনপুট বৈশিষ্ট্য",
     classesFact: "ফসলের শ্রেণি",
+    trainingRecords: "প্রশিক্ষণ রেকর্ড",
     checkingStatus: "API যাচাই হচ্ছে",
     serviceFact: "লাইভ মডেল সংযোগ",
     recommendEyebrow: "আপনার জমির তথ্য",
@@ -60,9 +90,14 @@ const translations = {
     resultSuccess: "সম্ভাব্য উপযোগী ফসল",
     voteShare: "মডেলের ভোট-শেয়ার",
     confidenceNote: "এটি মডেলের class vote share; ক্যালিব্রেটেড সম্ভাবনা বা ফলনের নিশ্চয়তা নয়।",
+    inputSummary: "পাঠানো ইনপুট",
+    noDescription: "এই ফসল সম্পর্কে সংক্ষিপ্ত তথ্য শীঘ্রই যোগ করা হবে।",
+    imageUnavailable: "ফসলের ছবি পাওয়া যায়নি",
     resultDisclaimer: "ফলাফলটি গবেষণামূলক পূর্বাভাস—স্থানীয় কৃষিবিদের পরামর্শ নিন।",
     warningOutside: "এই মানগুলো প্রশিক্ষণ ডেটার সীমার বাইরে: ",
     unavailableMessage: "পূর্বাভাস সেবা এখন সংযোগযোগ্য নয়। পরে আবার চেষ্টা করুন।",
+    apiMissingMessage: "API ঠিকানায় 404 এসেছে। Render backend এখনো সেখানে deploy করা নেই, অথবা route নেই।",
+    apiNotConfigured: "এই GitHub Pages সাইটের জন্য কোনো live API ঠিকানা সেট করা নেই। Render backend deploy করে API_BASE-এ তার HTTPS URL যোগ করতে হবে।",
     submitError: "পরামর্শ তৈরি করা যায়নি। ইনপুট যাচাই করে আবার চেষ্টা করুন।",
     fieldRequired: "এই মানটি দিতে হবে।",
     fieldNumber: "একটি বৈধ সংখ্যা লিখুন।",
@@ -116,10 +151,39 @@ const translations = {
   en: {
     skip: "Skip to main content",
     brandTag: "A helper for smarter farming",
-    navHome: "Home",
+    workspaceLabel: "WORKSPACE",
+    dashboardLabel: "Agriculture dashboard",
+    dashboardSubtitle: "Right Crop. Better Decisions.",
+    navHome: "Overview",
     navRecommend: "Recommendation",
-    navCrops: "Crops",
-    navInsights: "Model insights",
+    navSoil: "Soil analysis",
+    navCrops: "Crop explorer",
+    navInsights: "Model performance",
+    navHow: "How it works",
+    navAbout: "About project",
+    modelOverviewLabel: "SELECTED MODEL",
+    modelOverviewText: "Maps seven soil and climate features to one of 22 crop classes.",
+    modelDetails: "Model details",
+    fieldCardTitle: "Field data. Clearer decisions.",
+    fieldCardText: "An educational, model-based recommendation",
+    soilEyebrow: "YOUR FIELD MEASUREMENTS",
+    soilTitle: "Soil & climate analysis",
+    soilIntro: "Values from your latest successful prediction, compared with the model's observed training ranges.",
+    soilEmpty: "No submitted inputs yet",
+    soilDisclaimer: "Bars compare values only with the model's training ranges; they do not diagnose nutrient deficiency or agronomic suitability.",
+    soilValue: "Your value",
+    soilTrainingRange: "Training range",
+    outsideRange: "Outside range",
+    resetForm: "Reset form",
+    loadExample: "Load example data",
+    exampleLoaded: "Example values were loaded into the form. Select Predict to request a recommendation.",
+    stepsTitle: "How the workflow works",
+    stepInputTitle: "Enter measurements",
+    stepInputText: "Provide seven soil and climate values; samples only help fill the form.",
+    stepModelTitle: "Run the model",
+    stepModelText: "The existing trained Random Forest evaluates the submitted values.",
+    stepResultTitle: "Review the result",
+    stepResultText: "See the crop prediction and training-range comparison, then check with a local expert.",
     mainNavigation: "Main navigation",
     mobileNavigation: "Mobile navigation",
     languageLabel: "Language",
@@ -127,9 +191,9 @@ const translations = {
     menuClose: "Close menu",
     searchAria: "Search crops",
     heroEyebrow: "Data-informed agriculture · 22 crops",
-    heroTitle: "Choose the<br><em>right crop</em> for your land",
-    heroDescription: "Enter soil nutrients and climate readings. AgroWise AI uses its trained model to recommend a possible crop from its 22 classes.",
-    heroCta: "Get a recommendation",
+    heroTitle: "Grow Smarter<br><em>with AI</em>",
+    heroDescription: "Intelligent crop recommendations based on soil nutrients and environmental conditions.",
+    heroCta: "Start crop recommendation",
     heroLink: "Explore the model",
     heroProof: "Trained Random Forest · 7 soil and climate features",
     heroPhotoTitle: "Start with data,",
@@ -140,6 +204,7 @@ const translations = {
     datasetFact: "dataset samples",
     featuresFact: "input features",
     classesFact: "crop classes",
+    trainingRecords: "training records",
     checkingStatus: "Checking API",
     serviceFact: "Live model connection",
     recommendEyebrow: "Your field data",
@@ -170,9 +235,14 @@ const translations = {
     resultSuccess: "Potentially suitable crop",
     voteShare: "Model vote share",
     confidenceNote: "This is the forest's class vote share, not a calibrated probability or yield guarantee.",
+    inputSummary: "Submitted inputs",
+    noDescription: "A short crop description will be added soon.",
+    imageUnavailable: "Crop image unavailable",
     resultDisclaimer: "This is a research prediction—please check with a local agricultural expert.",
     warningOutside: "These values are outside the training-data range: ",
     unavailableMessage: "The prediction service is not reachable right now. Please try again later.",
+    apiMissingMessage: "The API URL returned 404. The Render backend is not deployed there yet, or the route is missing.",
+    apiNotConfigured: "No live API URL is configured for this GitHub Pages site. Deploy the Render backend, then set its HTTPS URL in API_BASE.",
     submitError: "Could not create a recommendation. Check the inputs and try again.",
     fieldRequired: "This value is required.",
     fieldNumber: "Enter a valid number.",
@@ -250,6 +320,31 @@ const crops = [
   { slug: "watermelon", en: "Watermelon", bn: "তরমুজ", scientific: "Citrullus lanatus", type: "fruit", emoji: "🍉", image: "watermelon.jpg" },
 ];
 
+const cropDescriptions = {
+  rice: { en: "A staple cereal crop grown widely across Bangladesh.", bn: "বাংলাদেশে ব্যাপকভাবে চাষ হওয়া প্রধান খাদ্যশস্য।" },
+  maize: { en: "A grain crop used for food, feed, and other products.", bn: "খাদ্য, পশুখাদ্য ও নানা পণ্যে ব্যবহৃত একটি শস্য।" },
+  chickpea: { en: "A pulse crop also known as gram or garbanzo bean.", bn: "ছোলা নামে পরিচিত একটি ডালজাতীয় ফসল।" },
+  kidneybeans: { en: "A common edible pulse in the bean family.", bn: "শিমজাতীয় পরিবারের একটি পরিচিত খাদ্য ডাল।" },
+  pigeonpeas: { en: "A perennial legume cultivated for its edible seeds.", bn: "খাদ্যযোগ্য বীজের জন্য চাষ করা বহুবর্ষজীবী ডালজাতীয় উদ্ভিদ।" },
+  mothbeans: { en: "A drought-tolerant legume grown for food and fodder.", bn: "খাদ্য ও পশুখাদ্যের জন্য চাষ করা খরা-সহনশীল ডাল।" },
+  mungbean: { en: "A pulse crop valued for its edible green seeds.", bn: "খাদ্যযোগ্য সবুজ বীজের জন্য পরিচিত একটি ডালজাতীয় ফসল।" },
+  blackgram: { en: "A pulse crop commonly called black gram or urad.", bn: "মাষকলাই বা উড়দ নামে পরিচিত একটি ডালজাতীয় ফসল।" },
+  lentil: { en: "A small-seeded pulse used in many everyday dishes.", bn: "দৈনন্দিন নানা খাবারে ব্যবহৃত ছোট বীজের ডাল।" },
+  pomegranate: { en: "A fruit-bearing shrub known for its seeded fruit.", bn: "বীজসমৃদ্ধ ফলের জন্য পরিচিত একটি ফলদ গুল্ম।" },
+  banana: { en: "A tropical fruit crop grown in warm regions.", bn: "উষ্ণ অঞ্চলে চাষ করা একটি গ্রীষ্মমণ্ডলীয় ফল।" },
+  mango: { en: "A tropical fruit tree widely cultivated in Bangladesh.", bn: "বাংলাদেশে ব্যাপকভাবে চাষ হওয়া গ্রীষ্মমণ্ডলীয় ফলের গাছ।" },
+  grapes: { en: "A climbing vine cultivated in bunches for fresh fruit and raisins.", bn: "তাজা ফল ও কিশমিশের জন্য গুচ্ছাকারে চাষ করা লতানো উদ্ভিদ।" },
+  watermelon: { en: "A warm-season vine grown for its large, juicy fruit.", bn: "বড় ও রসালো ফলের জন্য গরম মৌসুমে চাষ করা লতানো উদ্ভিদ।" },
+  muskmelon: { en: "A warm-season melon crop in the gourd family.", bn: "কুমড়াজাতীয় পরিবারের গরম মৌসুমের একটি তরমুজ।" },
+  apple: { en: "A temperate fruit grown on deciduous trees.", bn: "নাতিশীতোষ্ণ অঞ্চলের পত্রঝরা গাছে জন্মানো একটি ফল।" },
+  orange: { en: "A citrus fruit grown on evergreen trees.", bn: "চিরসবুজ গাছে জন্মানো সাইট্রাসজাতীয় ফল।" },
+  papaya: { en: "A tropical fruit grown on a fast-growing tree-like plant.", bn: "দ্রুতবর্ধনশীল বৃক্ষসদৃশ উদ্ভিদে জন্মানো গ্রীষ্মমণ্ডলীয় ফল।" },
+  coconut: { en: "A tropical palm cultivated for its versatile fruit.", bn: "বহুমুখী ফলের জন্য চাষ করা গ্রীষ্মমণ্ডলীয় পামজাতীয় গাছ।" },
+  cotton: { en: "A fiber crop cultivated for the natural textile fiber in its bolls.", bn: "বোলের প্রাকৃতিক তন্তুর জন্য চাষ করা একটি আঁশ ফসল।" },
+  jute: { en: "A bast-fiber crop important to Bangladesh's agricultural heritage.", bn: "বাংলাদেশের কৃষি-ঐতিহ্যে গুরুত্বপূর্ণ একটি পাটজাতীয় আঁশ ফসল।" },
+  coffee: { en: "A tropical crop cultivated for the seeds used to make coffee.", bn: "কফি তৈরির বীজের জন্য চাষ করা গ্রীষ্মমণ্ডলীয় ফসল।" },
+};
+
 const exampleProfiles = {
   rice: { N: 94, P: 45, K: 42, temperature: 24.5, humidity: 81, ph: 6.4, rainfall: 210 },
   apple: { N: 25, P: 128, K: 195, temperature: 23.1, humidity: 90.2, ph: 5.9, rainfall: 115 },
@@ -300,6 +395,7 @@ function setLanguage(nextLanguage) {
   renderEvaluation();
   renderImportance();
   updateHealthLabel();
+  renderSoilAnalysis(lastPrediction?.inputs || null);
   if (lastPrediction) showPrediction(lastPrediction);
 }
 
@@ -330,7 +426,7 @@ function renderCrops() {
       </div>
       <div class="crop-card-body">
         <h3>${language === "bn" ? crop.bn : crop.en}<small>${language === "bn" ? crop.en : crop.bn}</small></h3>
-        <p>${crop.scientific}</p>
+        <p>${cropDescriptions[crop.slug]?.[language] || crop.scientific}</p>
       </div>
     </article>
   `).join("");
@@ -398,13 +494,22 @@ function renderImportance() {
 function updateHealthLabel(isOnline = null) {
   const dot = $("#service-dot");
   const label = $("#service-label");
+  const sidebarDot = $("#sidebar-service-dot");
+  const sidebarLabel = $("#sidebar-service-label");
+  const overviewStatus = $("#overview-model-status");
   if (isOnline === null) {
     dot.className = "service-dot";
     label.textContent = t("checkingStatus");
+    sidebarDot.className = "service-dot";
+    sidebarLabel.textContent = t("checkingStatus");
+    overviewStatus.textContent = t("checkingStatus");
     return;
   }
   dot.className = `service-dot ${isOnline ? "online" : "offline"}`;
   label.textContent = isOnline ? t("onlineStatus") : t("offlineStatus");
+  sidebarDot.className = `service-dot ${isOnline ? "online" : "offline"}`;
+  sidebarLabel.textContent = isOnline ? t("onlineStatus") : t("offlineStatus");
+  overviewStatus.textContent = isOnline ? t("onlineStatus") : t("offlineStatus");
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
@@ -422,7 +527,7 @@ async function loadProjectData() {
     fetch("./data/model_info.json").then((response) => response.ok ? response.json() : null),
     fetch("./data/evaluation_metrics.json").then((response) => response.ok ? response.json() : null),
     fetch("./data/feature_importance.json").then((response) => response.ok ? response.json() : null),
-    fetchWithTimeout(`${API_BASE}/api/model-info`).then((response) => response.ok ? response.json() : null),
+    API_BASE ? fetchWithTimeout(`${API_BASE}/api/model-info`).then((response) => response.ok ? response.json() : null) : Promise.resolve(null),
   ]);
   if (staticInfo.status === "fulfilled" && staticInfo.value) modelInfo = normalizeModelInfo(staticInfo.value);
   if (staticMetrics.status === "fulfilled" && staticMetrics.value) evaluation = staticMetrics.value;
@@ -440,10 +545,15 @@ async function loadProjectData() {
   $$("[data-range-for]").forEach(updateRangeHint);
   renderEvaluation();
   renderImportance();
+  renderSoilAnalysis(lastPrediction?.inputs || null);
 }
 
 async function checkHealth() {
   updateHealthLabel();
+  if (!API_BASE) {
+    updateHealthLabel(false);
+    return;
+  }
   try {
     const response = await fetchWithTimeout(`${API_BASE}/api/health`, {}, 60000);
     const health = await response.json();
@@ -464,6 +574,7 @@ function clearPrediction() {
   $("#confidence-bar").style.width = "0%";
   $("#result-warning").hidden = true;
   $("#result-warning").textContent = "";
+  renderSoilAnalysis(null);
 }
 
 function validateForm() {
@@ -506,7 +617,28 @@ function showPrediction(body) {
     const secondaryName = document.createElement("small");
     secondaryName.textContent = language === "bn" ? crop.en : crop.bn;
     cropName.append(secondaryName);
+    const photo = $("#result-crop-photo");
+    $("#result-crop-visual").hidden = false;
+    photo.hidden = false;
+    $("#result-photo-fallback").hidden = true;
+    photo.alt = `${language === "bn" ? crop.bn : crop.en} crop`;
+    photo.src = `./assets/crops/${crop.image}`;
+    photo.onerror = () => {
+      photo.hidden = true;
+      photo.removeAttribute("src");
+      $("#result-photo-fallback").hidden = false;
+      $("#result-photo-fallback").textContent = `🌱 ${t("imageUnavailable")}`;
+    };
+    $("#result-crop-description").textContent =
+      cropDescriptions[crop.slug]?.[language] || t("noDescription");
+  } else {
+    $("#result-crop-visual").hidden = true;
+    $("#result-crop-photo").hidden = true;
+    $("#result-crop-photo").removeAttribute("src");
+    $("#result-photo-fallback").hidden = true;
+    $("#result-crop-description").textContent = t("noDescription");
   }
+  renderInputSummary(body.inputs || {});
   const confidence = Number.isFinite(body.probability) ? body.probability : null;
   $("#result-confidence").textContent = confidence === null ? "—" : `${(confidence * 100).toFixed(1)}%`;
   requestAnimationFrame(() => {
@@ -521,6 +653,68 @@ function showPrediction(body) {
     warningBox.hidden = true;
     warningBox.textContent = "";
   }
+  renderSoilAnalysis(body.inputs || null);
+}
+
+function renderInputSummary(values) {
+  const labels = {
+    N: t("nitrogen"),
+    P: t("phosphorus"),
+    K: t("potassium"),
+    temperature: t("temperature"),
+    humidity: t("humidity"),
+    ph: t("soilPh"),
+    rainfall: t("rainfall"),
+  };
+  const units = { N: "kg/ha", P: "kg/ha", K: "kg/ha", temperature: "°C", humidity: "%", ph: "pH", rainfall: "mm" };
+  $("#result-input-summary").innerHTML = `
+    <b>${t("inputSummary")}</b>
+    <div>${featureNames.map((feature) => `
+      <span>${labels[feature]} <strong>${Number(values[feature]).toLocaleString(language === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 2 })} ${units[feature]}</strong></span>
+    `).join("")}</div>`;
+}
+
+function renderSoilAnalysis(values) {
+  const grid = $("#soil-metric-grid");
+  if (!grid) return;
+  const note = $("#soil-data-note");
+  if (!values) {
+    grid.innerHTML = "";
+    note.textContent = t("soilEmpty");
+    return;
+  }
+  note.textContent = t("soilValue");
+  const labels = {
+    N: t("nitrogen"),
+    P: t("phosphorus"),
+    K: t("potassium"),
+    temperature: t("temperature"),
+    humidity: t("humidity"),
+    ph: t("soilPh"),
+    rainfall: t("rainfall"),
+  };
+  const units = { N: "kg/ha", P: "kg/ha", K: "kg/ha", temperature: "°C", humidity: "%", ph: "pH", rainfall: "mm" };
+  grid.innerHTML = featureNames.map((feature) => {
+    const value = Number(values[feature]);
+    const range = modelInfo?.feature_ranges?.[feature];
+    const min = range ? Number(range.min) : 0;
+    const max = range ? Number(range.max) : Math.max(value, 1);
+    const span = Math.max(max - min, 1);
+    const position = Math.max(0, Math.min(100, ((value - min) / span) * 100));
+    const outside = Boolean(range && (value < min || value > max));
+    const formattedValue = value.toLocaleString(language === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 2 });
+    const rangeLabel = range
+      ? `${min.toLocaleString(language === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 1 })}–${max.toLocaleString(language === "bn" ? "bn-BD" : "en-US", { maximumFractionDigits: 1 })} ${units[feature]}`
+      : t("checkingStatus");
+    return `<article class="soil-metric">
+      <div class="soil-metric-heading"><span>${labels[feature]}</span>${outside ? `<small>${t("outsideRange")}</small>` : ""}</div>
+      <strong>${formattedValue}<small>${units[feature]}</small></strong>
+      <div class="soil-range-track" role="img" aria-label="${labels[feature]}: ${formattedValue} ${units[feature]}; ${t("soilTrainingRange")} ${rangeLabel}">
+        <span class="${outside ? "outside" : ""}" style="left:${position}%"></span>
+      </div>
+      <small class="soil-range-label">${t("soilTrainingRange")}: ${rangeLabel}</small>
+    </article>`;
+  }).join("");
 }
 
 async function submitRecommendation(event) {
@@ -528,6 +722,10 @@ async function submitRecommendation(event) {
   setFormMessage("");
   const values = validateForm();
   if (!values) return;
+  if (!API_BASE) {
+    setFormMessage(t("apiNotConfigured"));
+    return;
+  }
 
   const button = $("#submit-button");
   button.disabled = true;
@@ -538,11 +736,14 @@ async function submitRecommendation(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
     }, 60000);
+    if (response.status === 404) {
+      throw new Error(t("apiMissingMessage"));
+    }
     let body;
     try {
       body = await response.json();
     } catch {
-      throw new Error(t("unavailableMessage"));
+      throw new Error(response.status === 404 ? t("apiMissingMessage") : t("unavailableMessage"));
     }
     if (!response.ok || body.success !== true) {
       if (response.status === 503) {
@@ -588,37 +789,90 @@ function setupInteractions() {
   $("#crop-search").addEventListener("input", renderCrops);
   $("#recommendation-form").addEventListener("submit", submitRecommendation);
   $("#example-select").addEventListener("change", (event) => {
-    const profile = exampleProfiles[event.target.value];
-    if (!profile) return;
-    Object.entries(profile).forEach(([name, value]) => {
-      $(`input[name="${name}"]`).value = value;
-      $(`input[name="${name}"]`).closest(".field").classList.remove("invalid");
+    loadExampleProfile(event.target.value);
+  });
+  $("#load-example").addEventListener("click", () => {
+    loadExampleProfile($("#example-select").value || "rice");
+    setFormMessage(t("exampleLoaded"));
+  });
+  $("#reset-form").addEventListener("click", () => {
+    $("#recommendation-form").reset();
+    $$(".field", $("#recommendation-form")).forEach((field) => {
+      field.classList.remove("invalid");
+      $(".field-error", field).textContent = "";
     });
     clearPrediction();
     setFormMessage("");
   });
-  $$(".field input").forEach((input) => {
-    input.addEventListener("input", () => {
-      input.closest(".field").classList.remove("invalid");
-      $(".field-error", input.closest(".field")).textContent = "";
-      clearPrediction();
+  $$(".sidebar-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      $$(".sidebar-link").forEach((item) => item.classList.toggle("active", item === link));
+      $("#app-sidebar").classList.remove("sidebar-open");
+      $("#app-sidebar").setAttribute("aria-hidden", String(window.matchMedia("(max-width: 800px)").matches));
     });
   });
-
+  const sidebar = $("#app-sidebar");
+  const syncSidebarAccessibility = () => {
+    const mobile = window.matchMedia("(max-width: 800px)").matches;
+    sidebar.setAttribute("aria-hidden", String(mobile && !sidebar.classList.contains("sidebar-open")));
+  };
+  syncSidebarAccessibility();
+  window.addEventListener("resize", syncSidebarAccessibility);
   const menuToggle = $(".menu-toggle");
   menuToggle.addEventListener("click", () => {
     const open = menuToggle.getAttribute("aria-expanded") !== "true";
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", t(open ? "menuClose" : "menuOpen"));
     $("#mobile-nav").hidden = !open;
+    $("#app-sidebar").classList.toggle("sidebar-open", open);
+    $("#app-sidebar").setAttribute("aria-hidden", String(!open && window.matchMedia("(max-width: 800px)").matches));
   });
   $$("#mobile-nav a").forEach((link) => {
     link.addEventListener("click", () => {
       menuToggle.setAttribute("aria-expanded", "false");
       $("#mobile-nav").hidden = true;
+      $("#app-sidebar").classList.remove("sidebar-open");
+      $("#app-sidebar").setAttribute("aria-hidden", String(window.matchMedia("(max-width: 800px)").matches));
     });
   });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
+      if (!visible) return;
+      const current = $(`.sidebar-link[href="#${visible.target.id}"]`);
+      if (current) {
+        $$(".sidebar-link").forEach((link) => link.classList.toggle("active", link === current));
+      }
+    }, { rootMargin: "-25% 0px -65% 0px", threshold: [0, 0.25, 0.5] });
+    ["home", "recommend", "soil-analysis", "crops", "insights", "how-it-works", "about"]
+      .forEach((id) => {
+        const section = document.getElementById(id);
+        if (section) observer.observe(section);
+      });
+  }
 }
+
+function loadExampleProfile(profileName) {
+  const profile = exampleProfiles[profileName];
+  if (!profile) return;
+  Object.entries(profile).forEach(([name, value]) => {
+    const input = $(`input[name="${name}"]`);
+    input.value = value;
+    input.closest(".field").classList.remove("invalid");
+    $(".field-error", input.closest(".field")).textContent = "";
+  });
+  clearPrediction();
+  setFormMessage("");
+}
+
+$$(".field input").forEach((input) => {
+  input.addEventListener("input", () => {
+    input.closest(".field").classList.remove("invalid");
+    $(".field-error", input.closest(".field")).textContent = "";
+    clearPrediction();
+  });
+});
 
 $("#year").textContent = new Date().getFullYear();
 setupInteractions();
