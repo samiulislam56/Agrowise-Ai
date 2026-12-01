@@ -70,6 +70,45 @@ def client():
         yield test_client
 
 
+def test_api_responses_are_uncached_and_report_server_timing(client):
+    health = client.get("/api/health")
+    prediction = client.post("/api/predict", json=KNOWN_SCENARIOS[0][0])
+
+    assert health.headers["Cache-Control"] == "no-store"
+    assert prediction.headers["Cache-Control"] == "no-store"
+    assert health.headers["Server-Timing"].startswith("app;dur=")
+    assert prediction.headers["Server-Timing"].startswith("app;dur=")
+
+
+def test_oversized_api_request_returns_json_error(client):
+    response = client.post(
+        "/api/predict",
+        data=b"x" * (app_module.app.config["MAX_CONTENT_LENGTH"] + 1),
+        content_type="application/json",
+    )
+
+    assert response.status_code == 413
+    assert response.get_json()["error"] == "request_too_large"
+
+
+def test_prediction_rate_limit_returns_retry_after(client, monkeypatch):
+    monkeypatch.setitem(app_module.app.config, "API_RATE_LIMIT_PER_MINUTE", 1)
+    with app_module._rate_limit_lock:
+        app_module._rate_limit_requests.clear()
+
+    try:
+        first = client.post("/api/predict", json=KNOWN_SCENARIOS[0][0])
+        limited = client.post("/api/predict", json=KNOWN_SCENARIOS[0][0])
+
+        assert first.status_code == 200
+        assert limited.status_code == 429
+        assert limited.get_json()["error"] == "rate_limited"
+        assert int(limited.headers["Retry-After"]) >= 1
+    finally:
+        with app_module._rate_limit_lock:
+            app_module._rate_limit_requests.clear()
+
+
 def test_health_reports_loaded_model(client):
     response = client.get("/api/health")
     assert response.status_code == 200
@@ -133,6 +172,32 @@ def test_new_inputs_match_direct_model_prediction(client, inputs):
 
     assert response.status_code == 200
     assert response.get_json()["predicted_crop"] == expected
+
+
+@pytest.mark.parametrize("index", range(24))
+def test_probability_argmax_matches_direct_model_prediction(client, index):
+    inputs = {
+        "N": index * 6,
+        "P": (index * 17) % 146,
+        "K": (index * 19) % 206,
+        "temperature": 10 + (index * 7.3) % 31,
+        "humidity": 15 + (index * 13.7) % 84,
+        "ph": 3.8 + (index * 0.43) % 6,
+        "rainfall": 20 + (index * 19) % 279,
+    }
+    frame = pd.DataFrame([[inputs[name] for name in FEATURES]], columns=FEATURES)
+    expected = app_module.model.predict(frame)[0]
+    classes = [str(label) for label in app_module.model.classes_]
+    expected_probability = app_module.model.predict_proba(frame)[0][
+        classes.index(str(expected))
+    ]
+
+    response = client.post("/api/predict", json=inputs)
+    body = response.get_json()
+
+    assert response.status_code == 200
+    assert body["predicted_crop"] == expected
+    assert math.isclose(body["probability"], expected_probability, rel_tol=0, abs_tol=1e-12)
 
 
 @pytest.mark.parametrize(

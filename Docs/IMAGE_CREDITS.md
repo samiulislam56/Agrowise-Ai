@@ -1,6 +1,6 @@
 # Crop image credits
 
-The following locally bundled thumbnails are from Wikimedia Commons. Wikimedia generated the smaller thumbnail variants; the application does not otherwise edit the downloaded image files. Crop cards use browser-side `object-fit: cover`. Each entry links to its Commons file page, which is the authoritative source for the license and any later corrections.
+The following locally bundled thumbnails are derived from Wikimedia Commons images. The project resizes and re-encodes them as JPEG derivatives (maximum dimension 900 px, quality setting 84) for web delivery; crop cards use browser-side `object-fit: cover`. These optimizations do not change the original licenses or attribution requirements. Each entry links to its Commons file page, which is the authoritative source for the license and any later corrections.
 
 The hero also includes an original inline SVG seed-to-sprout illustration created for this project; it does not use a third-party image.
 
@@ -16,7 +16,7 @@ The hero also includes an original inline SVG seed-to-sprout illustration create
 | Grapes | `frontend/assets/crops/grapes.jpg` | [Grapes, Rostov-on-Don, Russia.jpg](https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg), © Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Jute | `frontend/assets/crops/jute.jpg` | [Jute - Kolkata 2003-10-31 00538.JPG](https://commons.wikimedia.org/wiki/File:Jute_-_Kolkata_2003-10-31_00538.JPG), Biswarup Ganguly | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Kidney beans | `frontend/assets/crops/kidneybeans.jpg` | [Chitra Rajma.jpg](https://commons.wikimedia.org/wiki/File:Chitra_Rajma.jpg), Sanjay Acharya | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Lentil | `frontend/assets/crops/lentil.png` | [3 types of lentil.png](https://commons.wikimedia.org/wiki/File:3_types_of_lentil.png), Justinc | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| Lentil | `frontend/assets/crops/lentil.jpg` | [3 types of lentil.png](https://commons.wikimedia.org/wiki/File:3_types_of_lentil.png), Justinc | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
 | Maize | `frontend/assets/crops/maize.jpg` | [Corn field in Mexico.jpg](https://commons.wikimedia.org/wiki/File:Corn_field_in_Mexico.jpg), Tomascastelazo. Required attribution: “© Tomas Castelazo, www.tomascastelazo.com / Wikimedia Commons”. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Mango | `frontend/assets/crops/mango.jpg` | [Mangos - single and halved.jpg](https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg), Ivar Leidus | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Moth bean | `frontend/assets/crops/mothbeans.jpg` | [Matki.JPG](https://commons.wikimedia.org/wiki/File:Matki.JPG), Lalitstar | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |

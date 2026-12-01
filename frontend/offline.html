@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#204d36">
+  <title>AgroWise AI — Offline</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.65 "Segoe UI", Arial, sans-serif; background: #f1f2ef; color: #20352b; }
+    body { display: grid; min-height: 100vh; box-sizing: border-box; place-items: center; margin: 0; padding: 24px; }
+    main { width: min(100%, 440px); box-sizing: border-box; padding: 30px; border: 1px solid #dfe6dc; border-radius: 22px; background: #fff; box-shadow: 0 16px 42px rgb(34 64 43 / 9%); }
+    .mark { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 16px; background: #204d36; color: #d7ed9b; font-size: 24px; }
+    h1 { margin: 20px 0 6px; font-size: 25px; line-height: 1.25; }
+    p { margin: 10px 0; color: #65756a; }
+    button { min-height: 44px; margin-top: 12px; padding: 0 16px; border: 0; border-radius: 12px; background: #245c39; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #111a14; color: #e7efe8; }
+      main { border-color: #2c3b30; background: #19251c; }
+      p { color: #a4b2a7; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="mark" aria-hidden="true">✦</span>
+    <h1>You're offline · আপনি অফলাইনে</h1>
+    <p>The app shell is not available from this device yet. Reconnect and open AgroWise once to make its pages available offline.</p>
+    <p>সাইটটি এই ডিভাইসে আগে খোলা না থাকলে এখনো অফলাইনে দেখানো যাবে না। সংযোগ ফিরে এলে AgroWise খুলুন; পরে সংরক্ষিত পৃষ্ঠা দেখা যাবে।</p>
+    <p>Crop predictions require the live model API. No offline or invented prediction is shown.</p>
+    <button id="retry" type="button">Try again · আবার চেষ্টা করুন</button>
+  </main>
+  <script>
+    document.getElementById("retry").addEventListener("click", () => window.location.reload());
+  </script>
+</body>
+</html>

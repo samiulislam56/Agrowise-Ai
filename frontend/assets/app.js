@@ -60,6 +60,32 @@ const translations = {
     chatServiceError: "চ্যাট সেবা এখন সাড়া দিচ্ছে না। সংযোগ যাচাই করে আবার চেষ্টা করুন।",
     sidebarCollapse: "সাইডবার ছোট করুন",
     sidebarExpand: "সাইডবার খুলুন",
+    settingsOpen: "সেটিংস খুলুন",
+    settingsClose: "সেটিংস বন্ধ করুন",
+    settingsTitle: "সেটিংস",
+    settingsEyebrow: "আপনার পছন্দ",
+    themeLabel: "রঙের থিম",
+    themeDescription: "এই ডিভাইসে আপনার পছন্দ সংরক্ষিত হবে।",
+    themeSystem: "সিস্টেম",
+    themeLight: "লাইট",
+    themeDark: "ডার্ক",
+    installTitle: "অ্যাপ ইনস্টল",
+    installDescription: "সমর্থিত ব্রাউজারে হোম স্ক্রিনে যোগ করুন।",
+    installButton: "ইনস্টল",
+    installHelpTitle: "ইনস্টল বা অফলাইন ব্যবহার",
+    installHelpText: "Chrome/Edge-এ Install বাটন বা ঠিকানার পাশের install চিহ্ন ব্যবহার করুন। iPhone/iPad-এ Share → Add to Home Screen বেছে নিন। আগে খোলা পৃষ্ঠা ও সংরক্ষিত asset অফলাইনে দেখা যেতে পারে; prediction-এর জন্য API সংযোগ লাগবে।",
+    settingsPrivacy: "শুধু থিম পছন্দ এই ডিভাইসে রাখা হয়; চ্যাট ইতিহাস সংরক্ষণ করা হয় না।",
+    themeStorageError: "এই ব্রাউজারে থিম পছন্দ সংরক্ষণ করা যায়নি।",
+    installPromptError: "ব্রাউজারের ইনস্টল প্রম্পট খোলা যায়নি। মেনু থেকে ইনস্টল করুন।",
+    preparingStatus: "মডেল প্রস্তুত হচ্ছে",
+    backToTop: "ওপরে যান",
+    dismissNotice: "বার্তা বন্ধ করুন",
+    offlineNotice: "ইন্টারনেট সংযোগ নেই। আগে খোলা পৃষ্ঠা দেখা যেতে পারে; prediction-এর জন্য API লাগবে।",
+    onlineNotice: "ইন্টারনেট সংযোগ ফিরে এসেছে।",
+    updateNotice: "AgroWise-এর নতুন সংস্করণ প্রস্তুত।",
+    updateButton: "এখন আপডেট",
+    installReadyNotice: "AgroWise ইনস্টল করার জন্য প্রস্তুত।",
+    installedNotice: "AgroWise এই ডিভাইসে ইনস্টল হয়েছে।",
     modelOverviewLabel: "নির্বাচিত মডেল",
     modelOverviewText: "সাতটি মাটি ও আবহাওয়ার বৈশিষ্ট্য থেকে ২২টি ফসলের শ্রেণি অনুমান করে।",
     modelDetails: "মডেলের তথ্য",
@@ -141,6 +167,7 @@ const translations = {
     resultDisclaimer: "ফলাফলটি গবেষণামূলক পূর্বাভাস—স্থানীয় কৃষিবিদের পরামর্শ নিন।",
     warningOutside: "এই মানগুলো প্রশিক্ষণ ডেটার সীমার বাইরে: ",
     unavailableMessage: "পূর্বাভাস সেবা এখন সংযোগযোগ্য নয়। পরে আবার চেষ্টা করুন।",
+    rateLimitedMessage: "অনেক অনুরোধ পাঠানো হয়েছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।",
     apiMissingMessage: "API ঠিকানায় 404 এসেছে। Backend URL এবং route যাচাই করুন।",
     apiNotConfigured: "কোনো live API ঠিকানা সেট করা নেই। API_BASE-এ backend-এর HTTPS URL যোগ করুন।",
     submitError: "পরামর্শ তৈরি করা যায়নি। ইনপুট যাচাই করে আবার চেষ্টা করুন।",
@@ -249,6 +276,32 @@ const translations = {
     chatServiceError: "The chat service did not respond. Check your connection and try again.",
     sidebarCollapse: "Collapse sidebar",
     sidebarExpand: "Expand sidebar",
+    settingsOpen: "Open settings",
+    settingsClose: "Close settings",
+    settingsTitle: "Settings",
+    settingsEyebrow: "YOUR PREFERENCES",
+    themeLabel: "Color theme",
+    themeDescription: "Your preference is saved on this device.",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
+    installTitle: "Install app",
+    installDescription: "Add AgroWise to your home screen in supported browsers.",
+    installButton: "Install",
+    installHelpTitle: "Install or use offline",
+    installHelpText: "In Chrome/Edge, use the Install button or install icon near the address bar. On iPhone/iPad, choose Share → Add to Home Screen. Previously opened pages and cached assets may be available offline; predictions still require the API.",
+    settingsPrivacy: "Only the theme preference is stored on this device; chat history is not saved.",
+    themeStorageError: "This browser could not save the theme preference.",
+    installPromptError: "The browser install prompt could not be opened. Try installing from the browser menu.",
+    preparingStatus: "Model is preparing",
+    backToTop: "Back to top",
+    dismissNotice: "Dismiss message",
+    offlineNotice: "No internet connection. Previously opened pages may still work; predictions require the API.",
+    onlineNotice: "Internet connection restored.",
+    updateNotice: "A new version of AgroWise is ready.",
+    updateButton: "Update now",
+    installReadyNotice: "AgroWise is ready to install.",
+    installedNotice: "AgroWise has been installed on this device.",
     modelOverviewLabel: "SELECTED MODEL",
     modelOverviewText: "Maps seven soil and climate features to one of 22 crop classes.",
     modelDetails: "Model details",
@@ -330,6 +383,7 @@ const translations = {
     resultDisclaimer: "This is a research prediction—please check with a local agricultural expert.",
     warningOutside: "These values are outside the training-data range: ",
     unavailableMessage: "The prediction service is not reachable right now. Please try again later.",
+    rateLimitedMessage: "There have been too many requests. Wait a moment and try again.",
     apiMissingMessage: "The API URL returned 404. Check the configured backend URL and route.",
     apiNotConfigured: "No live API URL is configured. Set the backend HTTPS URL in API_BASE.",
     submitError: "Could not create a recommendation. Check the inputs and try again.",
@@ -395,7 +449,7 @@ const crops = [
   { slug: "grapes", en: "Grapes", bn: "আঙুর", scientific: "Vitis vinifera", type: "fruit", emoji: "🍇", image: "grapes.jpg" },
   { slug: "jute", en: "Jute", bn: "পাট", scientific: "Corchorus spp.", type: "cash", emoji: "🌿", image: "jute.jpg" },
   { slug: "kidneybeans", en: "Kidney beans", bn: "রাজমা", scientific: "Phaseolus vulgaris", type: "pulse", emoji: "🫘", image: "kidneybeans.jpg" },
-  { slug: "lentil", en: "Lentil", bn: "মসুর", scientific: "Lens culinaris", type: "pulse", emoji: "🫘", image: "lentil.png" },
+  { slug: "lentil", en: "Lentil", bn: "মসুর", scientific: "Lens culinaris", type: "pulse", emoji: "🫘", image: "lentil.jpg" },
   { slug: "maize", en: "Maize", bn: "ভুট্টা", scientific: "Zea mays", type: "cereal", emoji: "🌽", image: "maize.jpg" },
   { slug: "mango", en: "Mango", bn: "আম", scientific: "Mangifera indica", type: "fruit", emoji: "🥭", image: "mango.jpg" },
   { slug: "mothbeans", en: "Moth bean", bn: "মট", scientific: "Vigna aconitifolia", type: "pulse", emoji: "🫘", image: "mothbeans.jpg" },
@@ -442,6 +496,7 @@ const exampleProfiles = {
 const featureNames = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"];
 const heroSlideSlugs = ["rice", "seedling", "maize", "papaya", "grapes"];
 const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const systemThemePreference = window.matchMedia("(prefers-color-scheme: dark)");
 
 let language = "bn";
 let activeFilter = "all";
@@ -452,9 +507,18 @@ let heroSlideIndex = 0;
 let heroAutoplayPaused = reducedMotionPreference.matches;
 let heroAutoplayTimer = null;
 let heroSwapTimer = null;
+let heroPreload = null;
+let heroSlideRequestId = 0;
 let assistantPredictionState = { active: false, inputs: {} };
 let chatRequestPending = false;
 let sidebarCollapsed = false;
+let predictionRequestController = null;
+let predictionRequestId = 0;
+let deferredInstallPrompt = null;
+let waitingServiceWorker = null;
+let serviceWorkerReloading = false;
+let apiHealthState = "checking";
+let cropImageObserver = null;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -463,6 +527,43 @@ const t = (key) => translations[language][key];
 function getHeroCrop() {
   const slug = heroSlideSlugs[heroSlideIndex];
   return slug === "seedling" ? null : crops.find((crop) => crop.slug === slug);
+}
+
+function loadHeroImage(crop) {
+  const src = new URL(`./assets/crops/${crop.image}`, document.baseURI).href;
+  const activeImage = $("#hero-crop-image");
+  if (activeImage.currentSrc === src && activeImage.complete && activeImage.naturalWidth > 0) {
+    return Promise.resolve(activeImage);
+  }
+  if (heroPreload?.src === src) return heroPreload.promise;
+
+  const image = new Image();
+  image.decoding = "async";
+  image.fetchPriority = "low";
+  const promise = new Promise((resolve, reject) => {
+    const loaded = () => {
+      const decoded = typeof image.decode === "function"
+        ? image.decode().catch(() => undefined)
+        : Promise.resolve();
+      decoded.then(() => resolve(image));
+    };
+    image.addEventListener("load", loaded, { once: true });
+    image.addEventListener("error", () => reject(new Error("Hero image failed to load.")), { once: true });
+    image.src = src;
+    if (image.complete && image.naturalWidth > 0) loaded();
+  });
+  heroPreload = { src, promise };
+  promise.catch(() => {
+    if (heroPreload?.src === src) heroPreload = null;
+  });
+  return promise;
+}
+
+function preloadNextHeroImage() {
+  const nextSlug = heroSlideSlugs[(heroSlideIndex + 1) % heroSlideSlugs.length];
+  if (nextSlug === "seedling") return;
+  const crop = crops.find((item) => item.slug === nextSlug);
+  if (crop) loadHeroImage(crop).catch(() => undefined);
 }
 
 function renderHeroSlideContent() {
@@ -511,21 +612,40 @@ function updateHeroCarouselLabels() {
   pauseButton.setAttribute("aria-pressed", String(heroAutoplayPaused));
 }
 
-function changeHeroSlide(index, animate = true) {
+async function changeHeroSlide(index, animate = true) {
   const nextIndex = (index + heroSlideSlugs.length) % heroSlideSlugs.length;
   if (nextIndex === heroSlideIndex) return;
+  const requestId = ++heroSlideRequestId;
   window.clearTimeout(heroSwapTimer);
-  heroSlideIndex = nextIndex;
+  const nextSlug = heroSlideSlugs[nextIndex];
+  if (nextSlug !== "seedling") {
+    const nextCrop = crops.find((crop) => crop.slug === nextSlug);
+    if (!nextCrop) return;
+    try {
+      await loadHeroImage(nextCrop);
+    } catch {
+      return;
+    }
+  }
+  if (requestId !== heroSlideRequestId) return;
+
+  const updateSlide = () => {
+    heroSlideIndex = nextIndex;
+    renderHeroSlideContent();
+    preloadNextHeroImage();
+  };
+  window.clearTimeout(heroSwapTimer);
   const photo = $("#hero-carousel");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!animate || reducedMotion) {
     photo.classList.remove("is-transitioning");
-    renderHeroSlideContent();
+    updateSlide();
     return;
   }
   photo.classList.add("is-transitioning");
   heroSwapTimer = window.setTimeout(() => {
-    renderHeroSlideContent();
+    if (requestId !== heroSlideRequestId) return;
+    updateSlide();
     requestAnimationFrame(() => photo.classList.remove("is-transitioning"));
   }, 220);
 }
@@ -548,14 +668,7 @@ function setupHeroCarousel() {
   const photo = $("#hero-carousel");
   if (!photo) return;
   renderHeroSlideContent();
-  heroSlideSlugs.forEach((slug) => {
-    if (slug === "seedling") return;
-    const crop = crops.find((item) => item.slug === slug);
-    if (crop) {
-      const image = new Image();
-      image.src = `./assets/crops/${crop.image}`;
-    }
-  });
+  preloadNextHeroImage();
   $("#hero-carousel-prev").addEventListener("click", () => changeHeroSlide(heroSlideIndex - 1));
   $("#hero-carousel-next").addEventListener("click", () => changeHeroSlide(heroSlideIndex + 1));
   $$(".hero-carousel-indicators button").forEach((button) => {
@@ -642,6 +755,7 @@ async function submitAssistantQuestion(question) {
     const response = await fetchWithTimeout(`${API_BASE}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      cache: "no-store",
       body: JSON.stringify({
         message: text,
         language,
@@ -670,6 +784,7 @@ async function submitAssistantQuestion(question) {
       throw new Error(body.message || t("chatServiceError"));
     }
     if (body.prediction?.success === true) {
+      cancelPredictionRequest();
       const prediction = body.prediction;
       featureNames.forEach((feature) => {
         const field = $(`input[name="${feature}"]`);
@@ -800,6 +915,7 @@ function cropTypeLabel(type) {
 }
 
 function renderCrops() {
+  cropImageObserver?.disconnect();
   const search = ($("#crop-search").value || "").trim().toLocaleLowerCase();
   const filtered = crops.filter((crop) => {
     const matchesType = activeFilter === "all" || crop.type === activeFilter;
@@ -815,7 +931,7 @@ function renderCrops() {
   $("#crop-grid").innerHTML = filtered.map((crop) => `
     <article class="crop-card">
       <div class="crop-photo">
-        <img src="./assets/crops/${crop.image}" alt="${language === "bn" ? crop.bn : crop.en}" loading="lazy"
+        <img data-src="./assets/crops/${crop.image}" alt="${language === "bn" ? crop.bn : crop.en}" loading="lazy" decoding="async"
           onerror="this.hidden=true">
         <span class="crop-tag">${cropTypeLabel(crop.type)}</span>
         <span class="crop-emoji" aria-hidden="true">${crop.emoji}</span>
@@ -826,6 +942,15 @@ function renderCrops() {
       </div>
     </article>
   `).join("");
+  const cropImages = $$("#crop-grid img[data-src]");
+  if (!cropImageObserver) {
+    cropImages.forEach((image) => {
+      image.src = image.dataset.src;
+      image.removeAttribute("data-src");
+    });
+  } else {
+    cropImages.forEach((image) => cropImageObserver.observe(image));
+  }
   $("#empty-search").hidden = filtered.length !== 0;
 }
 
@@ -887,57 +1012,52 @@ function renderImportance() {
   `).join("");
 }
 
-function updateHealthLabel(isOnline = null) {
+function updateHealthLabel(state = apiHealthState) {
+  apiHealthState = state;
   const dot = $("#service-dot");
   const label = $("#service-label");
   const sidebarDot = $("#sidebar-service-dot");
   const sidebarLabel = $("#sidebar-service-label");
   const overviewStatus = $("#overview-model-status");
-  if (isOnline === null) {
-    dot.className = "service-dot";
-    label.textContent = t("checkingStatus");
-    sidebarDot.className = "service-dot";
-    sidebarLabel.textContent = t("checkingStatus");
-    overviewStatus.textContent = t("checkingStatus");
-    return;
-  }
-  dot.className = `service-dot ${isOnline ? "online" : "offline"}`;
-  label.textContent = isOnline ? t("onlineStatus") : t("offlineStatus");
-  sidebarDot.className = `service-dot ${isOnline ? "online" : "offline"}`;
-  sidebarLabel.textContent = isOnline ? t("onlineStatus") : t("offlineStatus");
-  overviewStatus.textContent = isOnline ? t("onlineStatus") : t("offlineStatus");
+  const textKey = state === true
+    ? "onlineStatus"
+    : state === false
+      ? "offlineStatus"
+      : state === "preparing"
+        ? "preparingStatus"
+        : "checkingStatus";
+  const dotClass = state === true ? "online" : state === false ? "offline" : "";
+  dot.className = `service-dot ${dotClass}`.trim();
+  label.textContent = t(textKey);
+  sidebarDot.className = `service-dot ${dotClass}`.trim();
+  sidebarLabel.textContent = t(textKey);
+  overviewStatus.textContent = t(textKey);
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const externalSignal = options.signal;
+  const abortFromCaller = () => controller.abort();
+  if (externalSignal?.aborted) controller.abort();
+  else externalSignal?.addEventListener("abort", abortFromCaller, { once: true });
   try {
     return await fetch(url, { ...options, signal: controller.signal });
   } finally {
     window.clearTimeout(timer);
+    externalSignal?.removeEventListener("abort", abortFromCaller);
   }
 }
 
 async function loadProjectData() {
-  const [staticInfo, staticMetrics, staticImportance, liveInfo] = await Promise.allSettled([
+  const [staticInfo, staticMetrics, staticImportance] = await Promise.allSettled([
     fetch("./data/model_info.json").then((response) => response.ok ? response.json() : null),
     fetch("./data/evaluation_metrics.json").then((response) => response.ok ? response.json() : null),
     fetch("./data/feature_importance.json").then((response) => response.ok ? response.json() : null),
-    API_BASE ? fetchWithTimeout(`${API_BASE}/api/model-info`).then((response) => response.ok ? response.json() : null) : Promise.resolve(null),
   ]);
   if (staticInfo.status === "fulfilled" && staticInfo.value) modelInfo = normalizeModelInfo(staticInfo.value);
   if (staticMetrics.status === "fulfilled" && staticMetrics.value) evaluation = staticMetrics.value;
   if (staticImportance.status === "fulfilled" && staticImportance.value) window.staticImportance = staticImportance.value;
-  if (liveInfo.status === "fulfilled" && liveInfo.value) {
-    modelInfo = normalizeModelInfo({ ...modelInfo, ...liveInfo.value });
-    if (liveInfo.value.evaluation) {
-      evaluation = {
-        ...evaluation,
-        dataset: liveInfo.value.dataset,
-        evaluation: liveInfo.value.evaluation,
-      };
-    }
-  }
   $$("[data-range-for]").forEach(updateRangeHint);
   renderEvaluation();
   renderImportance();
@@ -945,18 +1065,168 @@ async function loadProjectData() {
 }
 
 async function checkHealth() {
-  updateHealthLabel();
+  updateHealthLabel("checking");
   if (!API_BASE) {
     updateHealthLabel(false);
     return;
   }
-  try {
-    const response = await fetchWithTimeout(`${API_BASE}/api/health`, {}, 60000);
-    const health = await response.json();
-    updateHealthLabel(response.ok && health.model_ready === true);
-  } catch {
-    updateHealthLabel(false);
+  const preparingTimer = window.setTimeout(() => updateHealthLabel("preparing"), 3000);
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetchWithTimeout(
+        `${API_BASE}/api/health`,
+        { cache: "no-store" },
+        60000,
+      );
+      const health = await response.json();
+      if (response.ok && health.model_ready === true) {
+        updateHealthLabel(true);
+        window.clearTimeout(preparingTimer);
+        return;
+      }
+    } catch {
+      if (attempt === 2) break;
+    }
+    if (attempt < 2) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1200 * (attempt + 1)));
+    }
   }
+  window.clearTimeout(preparingTimer);
+  updateHealthLabel(false);
+}
+
+function showNotice(message, actionLabel = "", action = null) {
+  const notice = $("#app-notice");
+  const actionButton = $("#app-notice-action");
+  $("#app-notice-message").textContent = message;
+  actionButton.hidden = !actionLabel;
+  actionButton.textContent = actionLabel;
+  actionButton.onclick = action;
+  notice.hidden = false;
+}
+
+function hideNotice() {
+  $("#app-notice").hidden = true;
+}
+
+function updateThemeColor() {
+  const systemDark = systemThemePreference.matches;
+  const dark = document.documentElement.dataset.theme === "dark" ||
+    (document.documentElement.dataset.theme === "system" && systemDark);
+  document.documentElement.classList.toggle("theme-dark", dark);
+  $('meta[name="theme-color"]').content = dark ? "#111a14" : "#f1f2ef";
+}
+
+function setTheme(theme, persist = true) {
+  if (!["light", "dark", "system"].includes(theme)) return;
+  document.documentElement.dataset.theme = theme;
+  $("#theme-select").value = theme;
+  updateThemeColor();
+  if (!persist) return;
+  try {
+    localStorage.setItem("agrowise-theme", theme);
+  } catch {
+    showNotice(t("themeStorageError"));
+  }
+}
+
+function setupSettings() {
+  const dialog = $("#settings-dialog");
+  setTheme(document.documentElement.dataset.theme || "system", false);
+  $$("[data-open-settings]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    });
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+    }
+  });
+  $("#theme-select").addEventListener("change", (event) => setTheme(event.target.value));
+  $("#app-notice-dismiss").addEventListener("click", hideNotice);
+  $("#back-to-top").addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotionPreference.matches ? "auto" : "smooth",
+    });
+  });
+  window.addEventListener("scroll", () => {
+    $("#back-to-top").hidden = window.scrollY < 480;
+  }, { passive: true });
+
+  const installButton = $("#install-app");
+  const isInstalled = window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+  if (!isInstalled) {
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+    });
+  }
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    try {
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice.outcome === "accepted") installButton.hidden = true;
+    } catch (error) {
+      console.warn("Could not open the browser install prompt.", error);
+      showNotice(t("installPromptError"));
+    }
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+    showNotice(t("installedNotice"));
+  });
+  window.addEventListener("offline", () => showNotice(t("offlineNotice")));
+  window.addEventListener("online", () => showNotice(t("onlineNotice")));
+
+  const updateSystemTheme = () => {
+    if (document.documentElement.dataset.theme === "system") updateThemeColor();
+  };
+  if (typeof systemThemePreference.addEventListener === "function") {
+    systemThemePreference.addEventListener("change", updateSystemTheme);
+  } else {
+    systemThemePreference.addListener(updateSystemTheme);
+  }
+}
+
+function setupServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  const scope = new URL("./", document.baseURI).pathname;
+  navigator.serviceWorker.register(
+    new URL("./service-worker.js", document.baseURI).href,
+    { scope },
+  ).then((registration) => {
+    const showUpdate = () => {
+      if (!registration.waiting || !navigator.serviceWorker.controller) return;
+      waitingServiceWorker = registration.waiting;
+      showNotice(t("updateNotice"), t("updateButton"), () => {
+        serviceWorkerReloading = true;
+        waitingServiceWorker.postMessage("SKIP_WAITING");
+      });
+    };
+    showUpdate();
+    registration.addEventListener("updatefound", () => {
+      const installing = registration.installing;
+      if (!installing) return;
+      installing.addEventListener("statechange", () => {
+        if (installing.state === "installed") showUpdate();
+      });
+    });
+  }).catch((error) => {
+    console.warn("Service worker registration failed.", error);
+  });
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (serviceWorkerReloading) window.location.reload();
+  });
 }
 
 function setFormMessage(message) {
@@ -971,6 +1241,16 @@ function clearPrediction() {
   $("#result-warning").hidden = true;
   $("#result-warning").textContent = "";
   renderSoilAnalysis(null);
+}
+
+function cancelPredictionRequest() {
+  if (!predictionRequestController) return;
+  predictionRequestId += 1;
+  predictionRequestController.abort();
+  predictionRequestController = null;
+  const button = $("#submit-button");
+  button.disabled = false;
+  $("span:first-child", button).textContent = t("submitButton");
 }
 
 function validateForm() {
@@ -1124,14 +1404,23 @@ async function submitRecommendation(event) {
   }
 
   const button = $("#submit-button");
+  cancelPredictionRequest();
+  const requestId = ++predictionRequestId;
+  const controller = new AbortController();
+  predictionRequestController = controller;
   button.disabled = true;
   $("span:first-child", button).textContent = t("calculating");
+  let responseStatus = 0;
   try {
     const response = await fetchWithTimeout(`${API_BASE}/api/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+      signal: controller.signal,
       body: JSON.stringify(values),
     }, 60000);
+    responseStatus = response.status;
+    if (requestId !== predictionRequestId) return;
     if (response.status === 404) {
       throw new Error(t("apiMissingMessage"));
     }
@@ -1141,6 +1430,7 @@ async function submitRecommendation(event) {
     } catch {
       throw new Error(response.status === 404 ? t("apiMissingMessage") : t("unavailableMessage"));
     }
+    if (requestId !== predictionRequestId) return;
     if (!response.ok || body.success !== true) {
       if (response.status === 503) {
         throw new Error(t("unavailableMessage"));
@@ -1162,11 +1452,20 @@ async function submitRecommendation(event) {
       setFormMessage(t("warningOutside") + body.warnings.map((warning) => warning.feature).join(", "));
     }
   } catch (error) {
+    if (requestId !== predictionRequestId) return;
     const unavailable = error.name === "AbortError" || error instanceof TypeError;
-    setFormMessage(unavailable ? t("unavailableMessage") : error.message || t("submitError"));
+    const message = responseStatus === 429
+      ? t("rateLimitedMessage")
+      : unavailable
+        ? t("unavailableMessage")
+        : error.message || t("submitError");
+    setFormMessage(message);
   } finally {
-    button.disabled = false;
-    $("span:first-child", button).textContent = t("submitButton");
+    if (requestId === predictionRequestId) {
+      predictionRequestController = null;
+      button.disabled = false;
+      $("span:first-child", button).textContent = t("submitButton");
+    }
   }
 }
 
@@ -1177,11 +1476,31 @@ function setActiveSidebarLink(activeLink) {
     if (active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
+  const activeHref = activeLink?.getAttribute("href");
+  $$(".bottom-nav a").forEach((link) => {
+    const active = link.getAttribute("href") === activeHref;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
 }
 
 function setupInteractions() {
   setupHeroCarousel();
+  if ("IntersectionObserver" in window) {
+    cropImageObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const image = entry.target;
+        image.src = image.dataset.src;
+        image.removeAttribute("data-src");
+        observer.unobserve(image);
+      });
+    }, { rootMargin: "400px 0px" });
+  }
   setupAssistant();
+  setupSettings();
+  setupServiceWorker();
   $$(".language-button").forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.dataset.lang));
   });
@@ -1203,6 +1522,7 @@ function setupInteractions() {
     setFormMessage(t("exampleLoaded"));
   });
   $("#reset-form").addEventListener("click", () => {
+    cancelPredictionRequest();
     $("#recommendation-form").reset();
     $$(".field", $("#recommendation-form")).forEach((field) => {
       field.classList.remove("invalid");
@@ -1251,6 +1571,14 @@ function setupInteractions() {
       $("#app-sidebar").setAttribute("aria-hidden", String(window.matchMedia("(max-width: 800px)").matches));
     });
   });
+  $$(".bottom-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      $("#app-sidebar").classList.remove("sidebar-open");
+      $("#app-sidebar").setAttribute("aria-hidden", String(window.matchMedia("(max-width: 800px)").matches));
+      menuToggle.setAttribute("aria-expanded", "false");
+      $("#mobile-nav").hidden = true;
+    });
+  });
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting)
@@ -1282,6 +1610,7 @@ function loadExampleProfile(profileName) {
 
 $$(".field input").forEach((input) => {
   input.addEventListener("input", () => {
+    cancelPredictionRequest();
     input.closest(".field").classList.remove("invalid");
     $(".field-error", input.closest(".field")).textContent = "";
     clearPrediction();

@@ -45,15 +45,19 @@ Feature importance describes how the fitted model uses features. It does not sho
 - `GET /api/model-info` exposes model classes, training ranges, evaluation metrics, and feature importance.
 - `POST /api/predict` accepts all seven feature names and returns the model prediction and the forest's vote share for that predicted class.
 - `POST /api/chat` serves a bilingual, rule-based assistant. It only answers allowlisted model/system questions or guides a prediction through the same input validation and `recommend_crop()` function as the form.
+- The server uses one `predict_proba()` pass to select the highest-vote class and provide its vote share. Direct `model.predict()` parity is tested against 42 representative valid inputs; the saved model artifact is not changed.
 - Inputs must be numeric and finite. Nutrients and rainfall cannot be negative; temperature must be -30–60 °C; humidity must be 0–100%; pH must be 0–14.
 - Inputs outside the dataset's observed feature ranges are still evaluated but carry a warning.
 - The returned vote share is not a calibrated probability or yield estimate.
+- API responses are `no-store`, include server timing, and return a structured 413 when the 16 KB request limit is exceeded. A configurable in-process request limit is best-effort, not a distributed edge control.
 - Chat prediction collection uses the fixed order `N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`. The API returns missing fields rather than guessing values. Chat messages and partial input state are not persisted or logged.
 
 ## Dashboard and deployment
 
 - The responsive dashboard includes collapsible desktop and mobile navigation for Overview, Recommendation, Soil Analysis, Crop Explorer, Model Performance, How It Works, About Project, and the assistant.
 - The five-scene hero carousel combines four locally sourced crop photos with an original inline seed-to-sprout illustration. It supports indicators, progress, pause/resume, keyboard controls, touch swipe, and reduced-motion preferences.
+- The default System theme follows OS light/dark preference; Light and Dark can also be selected. A relative-scope PWA worker supports app-shell/offline viewing and never caches API requests, so prediction and chat remain online-only.
+- Crop images are resized to a 900 px maximum dimension, re-encoded as JPEG derivatives, and loaded near the viewport. The total crop-image bytes fell from 5,222,777 to 2,807,567; see [`PERFORMANCE_REPORT.md`](PERFORMANCE_REPORT.md) for measurements and limits.
 - Soil analysis is empty until a successful model response arrives. It then displays the submitted seven values against observed training ranges; the visualization does not label values as agronomically deficient or suitable.
 - A returned crop result uses that crop's bundled photo and bilingual description. Example profiles only populate the form; they do not produce a result until the model API is called.
 - GitHub Pages and Vercel serve the frontend; Render hosts the Flask model API. The production `/api/health` endpoint reported `model_ready: true`, and `/api/predict` returned the expected `rice` result for the sample below. The frontend points to the Render API and shows its live health status.

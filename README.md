@@ -12,10 +12,11 @@ The recommendation is an educational model prediction, not agronomic advice or a
 ## What is included
 
 - Responsive bilingual dashboard with a five-scene carousel, seed-to-sprout illustration, swipe and keyboard controls, responsive/collapsible navigation, soil-range analysis, crop explorer, and model metrics in [`frontend/`](frontend/)
+- System-aware light/dark theme, persistent theme choice, mobile bottom navigation, back-to-top control, and installable PWA with an offline shell. Offline pages never claim to make predictions; the live model API is still required.
 - A bilingual, backend-enforced, rule-based assistant that answers verified project questions and guides seven-field predictions through the same trained model; it is not a generative LLM and chat history is not stored
 - Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining
 - Verified input-order metadata in [`Model/model_info.json`](Model/model_info.json) and notebook evaluation results in [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json)
-- 22 locally bundled crop images with their licenses and attributions in [`Docs/IMAGE_CREDITS.md`](Docs/IMAGE_CREDITS.md)
+- 22 locally bundled, resized JPEG crop images with their licenses and attributions in [`Docs/IMAGE_CREDITS.md`](Docs/IMAGE_CREDITS.md); cards load images as they approach the viewport
 - Focused API and model-parity tests in [`tests/test_app.py`](tests/test_app.py)
 - Original research notebook: [`Docs/242-16-009-crop-recommendation-system.ipynb`](Docs/242-16-009-crop-recommendation-system.ipynb)
 
@@ -50,6 +51,10 @@ python -m pytest -q
 - `POST /api/chat` — answers allowlisted model/system questions or collects prediction inputs and calls the same `validate_input()` and `recommend_crop()` path as `/api/predict`
 
 The API rejects missing or unexpected fields, non-finite/non-numeric values, negative nutrient or rainfall values, temperature outside -30–60 °C, humidity outside 0–100%, and pH outside 0–14. Inputs outside the model's training range are allowed but returned with a warning.
+
+API responses include `Cache-Control: no-store` and a `Server-Timing` duration. Request logs include endpoint, method, status, and duration, but not request bodies. Request bodies are limited to 16 KB; prediction and chat POSTs also use a best-effort per-client, per-endpoint, per-process limit of 120 requests/minute. Set `API_RATE_LIMIT_PER_MINUTE` to change it; `0` disables this in-process limit. It is not a substitute for an edge/WAF limit.
+
+The Random Forest's class vote shares are computed with one `predict_proba()` traversal; the class at the maximum vote is returned. Focused tests compare the label with the unchanged artifact's direct `predict()` result across 42 representative inputs; 24 generated cases also compare the reported vote share with the artifact's probability output. The serialized model remains unchanged.
 
 Example request:
 
@@ -96,6 +101,12 @@ The Render blueprint in [`render.yaml`](render.yaml) deploys the Flask API on th
 
 The free Render instance may sleep when idle, which can delay the first request while it wakes. The frontend shows the live API status and does not fabricate successful predictions when the backend is unavailable.
 
+## Themes, installation, and offline behavior
+
+The default `System` theme follows the device's light/dark preference immediately, without a light-theme flash; users can select Light, Dark, or System in Settings. Only this preference is stored in browser local storage. The web app manifest, icons, offline page, and service worker use relative paths so the same frontend build works at the GitHub Pages `/Agrowise-Ai/` subpath and at the Vercel root. The worker caches the app shell and static GET assets, caches crop images as they are requested, and explicitly bypasses all `/api/` requests. Predictions and chat therefore remain online-only.
+
+The frontend checks API readiness with a bounded retry and a preparing status for Render cold starts. It also uses the locally published model metadata rather than making a redundant live `/api/model-info` request at startup.
+
 ## Model results and limitations
 
 The notebook reports a stratified 80/20 split (1,760 training and 440 test records). The Random Forest scored 438/440 correct (99.5455% test accuracy), macro F1 0.995452, and 5-fold training-set macro F1 0.993158. These are dataset-specific academic results and should not be read as field performance. Details and the Decision Tree comparison are available from the dashboard and [`Model/evaluation_metrics.json`](Model/evaluation_metrics.json).
@@ -107,3 +118,4 @@ The notebook reports a stratified 80/20 split (1,760 training and 440 test recor
 - [Viva guide](Docs/VIVA_GUIDE.md)
 - [Deployment guide](Docs/DEPLOYMENT_GUIDE.md)
 - [Implementation progress](Docs/IMPLEMENTATION_PROGRESS.md)
+- [Measured performance report](Docs/PERFORMANCE_REPORT.md)

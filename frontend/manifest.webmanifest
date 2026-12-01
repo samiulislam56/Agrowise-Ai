@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "AgroWise AI — Crop Recommendation",
+  "short_name": "AgroWise",
+  "description": "Bilingual crop recommendations based on the saved AgroWise Random Forest model.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f2ef",
+  "theme_color": "#204d36",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

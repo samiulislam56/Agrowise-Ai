@@ -3,13 +3,17 @@ import logging
 import math
 import os
 import re
+from collections import deque
 from pathlib import Path
+from threading import Lock
+from time import monotonic
 from typing import Any
 
 import joblib
 import pandas as pd
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, abort, g, jsonify, request, send_from_directory
 from flask_cors import CORS
+from werkzeug.exceptions import RequestEntityTooLarge
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "Model"
@@ -245,6 +249,12 @@ except Exception:
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 16_384
+app.config["API_RATE_LIMIT_PER_MINUTE"] = int(
+    os.getenv("API_RATE_LIMIT_PER_MINUTE", "120")
+)
+_rate_limit_lock = Lock()
+_rate_limit_requests: dict[tuple[str, str], deque[float]] = {}
+_rate_limit_request_count = 0
 allowed_origins = [
     origin.strip()
     for origin in os.getenv(
@@ -262,6 +272,88 @@ CORS(
         }
     },
 )
+
+
+@app.before_request
+def start_request_timer():
+    g.request_started_at = monotonic()
+    if request.method != "POST" or request.path not in {"/api/predict", "/api/chat"}:
+        return None
+
+    limit = app.config["API_RATE_LIMIT_PER_MINUTE"]
+    if limit <= 0:
+        return None
+
+    global _rate_limit_request_count
+    now = monotonic()
+    key = (request.remote_addr or "unknown", request.path)
+    with _rate_limit_lock:
+        bucket = _rate_limit_requests.setdefault(key, deque())
+        while bucket and now - bucket[0] >= 60:
+            bucket.popleft()
+        if len(bucket) >= limit:
+            retry_after = max(1, math.ceil(60 - (now - bucket[0])))
+            limited = True
+        else:
+            bucket.append(now)
+            retry_after = 0
+            limited = False
+
+        _rate_limit_request_count += 1
+        if _rate_limit_request_count % 256 == 0:
+            stale_keys = [
+                request_key
+                for request_key, requests in _rate_limit_requests.items()
+                if not requests or now - requests[-1] >= 60
+            ]
+            for request_key in stale_keys:
+                _rate_limit_requests.pop(request_key, None)
+
+    if limited:
+        response = jsonify(
+            {
+                "success": False,
+                "error": "rate_limited",
+                "message": "Too many requests. Please wait before trying again.",
+            }
+        )
+        response.status_code = 429
+        response.headers["Retry-After"] = str(retry_after)
+        return response
+    return None
+
+
+@app.after_request
+def add_api_response_headers(response):
+    if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+        started_at = getattr(g, "request_started_at", None)
+        if started_at is not None:
+            duration_ms = (monotonic() - started_at) * 1000
+            response.headers["Server-Timing"] = f"app;dur={duration_ms:.2f}"
+            logger.info(
+                "api_request method=%s endpoint=%s status=%s duration_ms=%.2f",
+                request.method,
+                request.endpoint or "unknown",
+                response.status_code,
+                duration_ms,
+            )
+    return response
+
+
+@app.errorhandler(RequestEntityTooLarge)
+def handle_request_too_large(error):
+    logger.warning("Rejected oversized request (%s).", type(error).__name__)
+    return (
+        jsonify(
+            {
+                "success": False,
+                "error": "request_too_large",
+                "message": "Request body exceeds the 16 KB limit.",
+            }
+        ),
+        413,
+    )
 
 
 def validate_feature_value(
@@ -334,16 +426,20 @@ def recommend_crop(values: dict[str, float]) -> tuple[str, float | None]:
     if model is None:
         raise RuntimeError(model_load_error or "Model is unavailable.")
 
-    input_data = pd.DataFrame([[values[name] for name in FEATURES],], columns=FEATURES)
-    predicted_crop = str(model.predict(input_data)[0])
+    input_data = pd.DataFrame([[values[name] for name in FEATURES]], columns=FEATURES)
     probability: float | None = None
 
     predict_proba = getattr(model, "predict_proba", None)
     if callable(predict_proba):
-        class_labels = [str(label) for label in model.classes_]
-        probability = float(
-            predict_proba(input_data)[0][class_labels.index(predicted_crop)]
+        class_probabilities = predict_proba(input_data)[0]
+        predicted_index = max(
+            range(len(class_probabilities)),
+            key=class_probabilities.__getitem__,
         )
+        predicted_crop = str(model.classes_[predicted_index])
+        probability = float(class_probabilities[predicted_index])
+    else:
+        predicted_crop = str(model.predict(input_data)[0])
     return predicted_crop, probability
 
 
