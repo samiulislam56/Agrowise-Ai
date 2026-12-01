@@ -30,6 +30,19 @@ const translations = {
     heroSeedlingKicker: "বীজ থেকে চারা",
     heroSeedlingName: "নতুন ফসলের শুরু",
     heroSeedlingAlt: "মাটির নিচে বীজ, শিকড় এবং মাটি ভেদ করে ওঠা চারার একটি চিত্র।",
+    heroFarmlandKicker: "সবুজ কৃষিজমি",
+    heroFarmlandTitle: "সবুজ কৃষিজমির বিস্তৃত দৃশ্য",
+    heroFarmlandAlt: "সারিবদ্ধ সবুজ ফসলের ক্ষেত",
+    heroGrowthKicker: "ফসলের বৃদ্ধি",
+    heroGrowthTitle: "সুস্থ গাছ, সমৃদ্ধ ক্ষেত",
+    heroGrowthAlt: "ফুল ও সবুজ পাতায় ভরা কফি গাছ",
+    heroHarvestKicker: "সোনালি ফসল",
+    heroHarvestTitle: "ধান কাটার মৌসুম",
+    heroHarvestAlt: "পাকার সময় ধানের সোনালি শীষ",
+    heroDiscoveryKicker: "ফসল অন্বেষণ",
+    heroDiscoveryTitle: "বৈচিত্র্যময় কৃষির সম্ভাবনা",
+    heroDiscoveryAlt: "মডেলে থাকা ফসলের একটি ফলের ক্লোজ-আপ",
+    heroCarouselReducedMotion: "গতির পছন্দ অনুযায়ী স্বয়ংক্রিয় স্লাইড বন্ধ",
     chatTitle: "AgroWise সহায়ক",
     chatSubtitle: "মডেল ও সিস্টেম নিয়ে যাচাইকৃত তথ্য",
     chatGreeting: "আসসালামু আলাইকুম! আমি AgroWise AI সহায়ক। এই মডেল ও ওয়েবসাইট সিস্টেম নিয়ে প্রশ্ন করুন; অন্য বিষয়ে উত্তর দিতে পারি না।",
@@ -290,6 +303,19 @@ const translations = {
     heroSeedlingKicker: "Seed to sprout",
     heroSeedlingName: "A new crop begins",
     heroSeedlingAlt: "An illustration of a seed below the soil with roots and a young plant emerging above ground.",
+    heroFarmlandKicker: "Green farmland",
+    heroFarmlandTitle: "A broad green crop landscape",
+    heroFarmlandAlt: "Rows of green crops across a field",
+    heroGrowthKicker: "Crop growth",
+    heroGrowthTitle: "Healthy plants, thriving fields",
+    heroGrowthAlt: "Coffee plants with blossoms and green leaves",
+    heroHarvestKicker: "Golden harvest",
+    heroHarvestTitle: "Rice harvest season",
+    heroHarvestAlt: "Golden rice heads ready for harvest",
+    heroDiscoveryKicker: "Crop discovery",
+    heroDiscoveryTitle: "Discover crop diversity",
+    heroDiscoveryAlt: "A close-up of a fruit representing a crop supported by the model",
+    heroCarouselReducedMotion: "Autoplay off for reduced motion",
     chatTitle: "AgroWise assistant",
     chatSubtitle: "Verified facts about this model and app",
     chatGreeting: "Assalamu alaikum! I'm the AgroWise AI assistant. Ask me about this model or website system; I can't answer unrelated topics.",
@@ -582,7 +608,14 @@ const exampleProfiles = {
   coffee: { N: 110, P: 45, K: 35, temperature: 26.5, humidity: 55, ph: 6.3, rainfall: 155 },
 };
 const featureNames = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"];
-const heroSlideSlugs = ["rice", "seedling", "maize", "papaya", "grapes"];
+const heroSlideSlugs = ["maize", "seedling", "coffee", "rice", "mango"];
+const heroSlideText = {
+  maize: { kicker: "heroFarmlandKicker", title: "heroFarmlandTitle", alt: "heroFarmlandAlt" },
+  seedling: { kicker: "heroSeedlingKicker", title: "heroSeedlingName", alt: "heroSeedlingAlt" },
+  coffee: { kicker: "heroGrowthKicker", title: "heroGrowthTitle", alt: "heroGrowthAlt" },
+  rice: { kicker: "heroHarvestKicker", title: "heroHarvestTitle", alt: "heroHarvestAlt" },
+  mango: { kicker: "heroDiscoveryKicker", title: "heroDiscoveryTitle", alt: "heroDiscoveryAlt" },
+};
 const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const systemThemePreference = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -593,7 +626,10 @@ let evaluation = null;
 let lastPrediction = null;
 let heroSlideIndex = 0;
 let heroAutoplayPaused = reducedMotionPreference.matches;
+let heroAutoplayExplicitResume = false;
 let heroAutoplayTimer = null;
+let heroAutoplayRemaining = null;
+let heroAutoplayDeadline = 0;
 let heroSwapTimer = null;
 let heroPreload = null;
 let heroSlideRequestId = 0;
@@ -657,29 +693,39 @@ function preloadNextHeroImage() {
 function renderHeroSlideContent() {
   const slug = heroSlideSlugs[heroSlideIndex];
   const isSeedling = slug === "seedling";
+  const slideText = heroSlideText[slug];
   const crop = getHeroCrop();
   if (!isSeedling && !crop) return;
   const image = $("#hero-crop-image");
   const seedScene = $("#hero-seed-scene");
-  $("#hero-seed-title").textContent = t(
-    isSeedling ? "heroSeedlingKicker" : "heroSlideCaption",
-  );
+  $("#hero-seed-title").textContent = t(slideText.kicker);
   seedScene.hidden = !isSeedling;
   seedScene.setAttribute("aria-hidden", String(!isSeedling));
-  image.hidden = isSeedling;
+  seedScene.classList.remove("is-growing");
   if (isSeedling) {
-    $("#hero-crop-name").textContent = t("heroSeedlingName");
-    $("#hero-crop-category").textContent = t("heroSeedlingKicker");
+    void seedScene.offsetWidth;
+    seedScene.classList.add("is-growing");
+  }
+  image.hidden = isSeedling;
+  $("#hero-crop-name").textContent = t(slideText.title);
+  $("#hero-crop-category").textContent = t(slideText.kicker);
+  if (isSeedling) {
+    seedScene.setAttribute("aria-label", t(slideText.alt));
   } else {
     image.src = `./assets/crops/${crop.image}`;
-    image.alt = language === "bn" ? `${crop.bn} ফসলের ছবি` : `${crop.en} crop photo`;
-    $("#hero-crop-name").textContent = language === "bn" ? crop.bn : crop.en;
-    $("#hero-crop-category").textContent = t(crop.type);
+    image.alt = t(slideText.alt);
   }
   $("#hero-slide-count").textContent =
     `${String(heroSlideIndex + 1).padStart(2, "0")} / ${String(heroSlideSlugs.length).padStart(2, "0")}`;
   const progress = $("#hero-carousel-progress-bar");
-  progress.style.width = `${((heroSlideIndex + 1) / heroSlideSlugs.length) * 100}%`;
+  progress.style.animation = "none";
+  progress.style.animationDuration = `${getHeroSlideDuration()}ms`;
+  progress.style.animationPlayState = heroAutoplayPaused ? "paused" : "running";
+  if (!reducedMotionPreference.matches) {
+    void progress.offsetWidth;
+    progress.style.animation = `hero-slide-progress ${getHeroSlideDuration()}ms linear forwards`;
+    progress.style.animationPlayState = heroAutoplayPaused ? "paused" : "running";
+  }
   $$(".hero-carousel-indicators button").forEach((button, index) => {
     const active = index === heroSlideIndex;
     button.classList.toggle("active", active);
@@ -695,32 +741,46 @@ function renderHeroSlideContent() {
 function updateHeroCarouselLabels() {
   const pauseButton = $("#hero-carousel-pause");
   if (!pauseButton) return;
+  const reducedMotion = reducedMotionPreference.matches;
+  pauseButton.disabled = reducedMotion;
   pauseButton.textContent = heroAutoplayPaused ? "▶" : "Ⅱ";
-  pauseButton.setAttribute("aria-label", t(heroAutoplayPaused ? "heroCarouselPlay" : "heroCarouselPause"));
+  pauseButton.setAttribute(
+    "aria-label",
+    t(reducedMotion ? "heroCarouselReducedMotion" : heroAutoplayPaused ? "heroCarouselPlay" : "heroCarouselPause"),
+  );
   pauseButton.setAttribute("aria-pressed", String(heroAutoplayPaused));
 }
 
 async function changeHeroSlide(index, animate = true) {
   const nextIndex = (index + heroSlideSlugs.length) % heroSlideSlugs.length;
   if (nextIndex === heroSlideIndex) return;
+  stopHeroAutoplay();
+  heroAutoplayRemaining = null;
   const requestId = ++heroSlideRequestId;
   window.clearTimeout(heroSwapTimer);
   const nextSlug = heroSlideSlugs[nextIndex];
   if (nextSlug !== "seedling") {
     const nextCrop = crops.find((crop) => crop.slug === nextSlug);
-    if (!nextCrop) return;
+    if (!nextCrop) {
+      startHeroAutoplay();
+      return;
+    }
     try {
       await loadHeroImage(nextCrop);
     } catch {
+      startHeroAutoplay();
       return;
     }
   }
   if (requestId !== heroSlideRequestId) return;
 
   const updateSlide = () => {
+    stopHeroAutoplay();
     heroSlideIndex = nextIndex;
+    heroAutoplayRemaining = null;
     renderHeroSlideContent();
     preloadNextHeroImage();
+    startHeroAutoplay();
   };
   window.clearTimeout(heroSwapTimer);
   const photo = $("#hero-carousel");
@@ -739,23 +799,43 @@ async function changeHeroSlide(index, animate = true) {
 }
 
 function stopHeroAutoplay() {
-  window.clearInterval(heroAutoplayTimer);
+  if (heroAutoplayTimer !== null) {
+    window.clearTimeout(heroAutoplayTimer);
+    heroAutoplayRemaining = Math.max(0, heroAutoplayDeadline - Date.now());
+  }
   heroAutoplayTimer = null;
+  $("#hero-carousel-progress-bar").style.animationPlayState = "paused";
+}
+
+function getHeroSlideDuration() {
+  return heroSlideSlugs[heroSlideIndex] === "seedling" ? 12000 : 5600;
 }
 
 function startHeroAutoplay() {
   const photo = $("#hero-carousel");
-  if (heroAutoplayPaused || document.hidden || !photo || photo.matches(":hover") || photo.contains(document.activeElement)) return;
-  stopHeroAutoplay();
-  heroAutoplayTimer = window.setInterval(() => {
+  const interactionShouldPause = !heroAutoplayExplicitResume &&
+    photo && (photo.matches(":hover") || photo.contains(document.activeElement));
+  if (heroAutoplayPaused || reducedMotionPreference.matches || document.hidden || !photo || interactionShouldPause) {
+    $("#hero-carousel-progress-bar").style.animationPlayState = "paused";
+    return;
+  }
+  if (heroAutoplayTimer !== null) return;
+  const delay = heroAutoplayRemaining ?? getHeroSlideDuration();
+  heroAutoplayRemaining = delay;
+  heroAutoplayDeadline = Date.now() + delay;
+  $("#hero-carousel-progress-bar").style.animationPlayState = "running";
+  heroAutoplayTimer = window.setTimeout(() => {
+    heroAutoplayTimer = null;
+    heroAutoplayRemaining = null;
     changeHeroSlide(heroSlideIndex + 1);
-  }, 6500);
+  }, delay);
 }
 
 function setupHeroCarousel() {
   const photo = $("#hero-carousel");
   if (!photo || photo.closest(".hero")?.hidden) return;
   renderHeroSlideContent();
+  updateHeroCarouselLabels();
   preloadNextHeroImage();
   $("#hero-carousel-prev").addEventListener("click", () => changeHeroSlide(heroSlideIndex - 1));
   $("#hero-carousel-next").addEventListener("click", () => changeHeroSlide(heroSlideIndex + 1));
@@ -764,14 +844,31 @@ function setupHeroCarousel() {
   });
   $("#hero-carousel-pause").addEventListener("click", () => {
     heroAutoplayPaused = !heroAutoplayPaused;
+    heroAutoplayExplicitResume = !heroAutoplayPaused;
     updateHeroCarouselLabels();
     if (heroAutoplayPaused) stopHeroAutoplay();
     else startHeroAutoplay();
   });
-  photo.addEventListener("mouseenter", stopHeroAutoplay);
+  photo.addEventListener("mouseenter", () => {
+    if (!heroAutoplayExplicitResume) stopHeroAutoplay();
+  });
   photo.addEventListener("mouseleave", startHeroAutoplay);
-  photo.addEventListener("focusin", stopHeroAutoplay);
+  photo.addEventListener("focusin", () => {
+    if (!heroAutoplayExplicitResume) stopHeroAutoplay();
+  });
   photo.addEventListener("focusout", () => requestAnimationFrame(startHeroAutoplay));
+  photo.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      changeHeroSlide(heroSlideIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      changeHeroSlide(heroSlideIndex + 1);
+    } else if (event.target === photo && event.code === "Space") {
+      event.preventDefault();
+      $("#hero-carousel-pause").click();
+    }
+  });
   let touchStart = null;
   photo.addEventListener("pointerdown", (event) => {
     if (event.pointerType !== "touch" || event.target.closest("button")) return;
@@ -789,13 +886,11 @@ function setupHeroCarousel() {
     touchStart = null;
   });
   const updateMotionPreference = (event) => {
-    if (event.matches) {
-      heroAutoplayPaused = true;
-      stopHeroAutoplay();
-      updateHeroCarouselLabels();
-    } else {
-      startHeroAutoplay();
-    }
+    heroAutoplayPaused = event.matches;
+    if (event.matches) heroAutoplayExplicitResume = false;
+    if (event.matches) stopHeroAutoplay();
+    else startHeroAutoplay();
+    updateHeroCarouselLabels();
   };
   if (typeof reducedMotionPreference.addEventListener === "function") {
     reducedMotionPreference.addEventListener("change", updateMotionPreference);
@@ -1633,81 +1728,8 @@ function setActiveSidebarLink(activeLink) {
   });
 }
 
-function setupFieldScene() {
-  const scene = $("#field-scene");
-  if (!scene) return;
-  const slides = $$(".agriculture-slide", scene);
-  if (!slides.length) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0;
-  let timer = null;
-  let paused = reducedMotion.matches;
-  let touchStart = null;
-
-  const showSlide = (nextIndex) => {
-    index = (nextIndex + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === index));
-    $$(".agriculture-slide-indicators button", scene).forEach((button, buttonIndex) => {
-      const active = buttonIndex === index;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-current", active ? "true" : "false");
-    });
-  };
-  const stop = () => {
-    if (timer) window.clearInterval(timer);
-    timer = null;
-  };
-  const start = () => {
-    stop();
-    if (paused || document.hidden || reducedMotion.matches) return;
-    timer = window.setInterval(() => showSlide(index + 1), 5000);
-  };
-  const pauseButton = $(".agriculture-slide-pause", scene);
-  const syncPause = () => {
-    pauseButton.textContent = paused ? "▶" : "Ⅱ";
-    pauseButton.setAttribute("aria-pressed", String(paused));
-    pauseButton.setAttribute("aria-label", t(paused ? "agriculturePlay" : "agriculturePause"));
-  };
-  pauseButton.addEventListener("click", () => {
-    paused = !paused;
-    syncPause();
-    paused ? stop() : start();
-  });
-  $(".agriculture-slide-prev", scene).addEventListener("click", () => { showSlide(index - 1); start(); });
-  $(".agriculture-slide-next", scene).addEventListener("click", () => { showSlide(index + 1); start(); });
-  $$(".agriculture-slide-indicators button", scene).forEach((button) => {
-    button.addEventListener("click", () => { showSlide(Number(button.dataset.agricultureJump)); start(); });
-  });
-  scene.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") touchStart = event.clientX;
-  });
-  scene.addEventListener("pointerup", (event) => {
-    if (touchStart === null) return;
-    const delta = event.clientX - touchStart;
-    touchStart = null;
-    if (Math.abs(delta) >= 40) { showSlide(index + (delta < 0 ? 1 : -1)); start(); }
-  });
-  scene.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") showSlide(index - 1);
-    if (event.key === "ArrowRight") showSlide(index + 1);
-  });
-  scene.tabIndex = 0;
-  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
-  reducedMotion.addEventListener("change", (event) => {
-    paused = event.matches;
-    syncPause();
-    event.matches ? stop() : start();
-  });
-  syncPause();
-  $$(".agriculture-slide img", scene).slice(1).forEach((image) => {
-    if (!image.src) image.src = image.getAttribute("src");
-  });
-  start();
-}
-
 function setupInteractions() {
   setupHeroCarousel();
-  setupFieldScene();
   if ("IntersectionObserver" in window) {
     cropImageObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {

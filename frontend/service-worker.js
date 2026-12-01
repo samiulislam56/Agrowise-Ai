@@ -1,4 +1,4 @@
-const CACHE_VERSION = "agrowise-shell-v6";
+const CACHE_VERSION = "agrowise-shell-v7";
 const APP_PREFIX = "agrowise-";
 const APP_BASE = new URL("./", self.registration.scope);
 const PRECACHE = [

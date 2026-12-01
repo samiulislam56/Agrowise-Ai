@@ -98,11 +98,11 @@
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="legacy-hero" hidden>
+    <section class="hero section-wrap" id="home" aria-labelledby="dashboard-hero-title">
       <div class="hero-copy">
         <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">তথ্য-নির্ভর কৃষি · ২২টি ফসল</span></span>
-        <h1 data-i18n="heroTitle">আপনার জমির জন্য<br><em>সঠিক ফসল</em> বেছে নিন</h1>
-        <p class="hero-description" data-i18n="heroDescription">মাটির পুষ্টি ও আবহাওয়ার তথ্য দিন। AgroWise AI তার প্রশিক্ষিত মডেল ব্যবহার করে সম্ভাব্য ফসলের পরামর্শ দেবে।</p>
+        <h1 id="dashboard-hero-title" data-i18n="heroTitle">AI দিয়ে আরও<br><em>স্মার্টভাবে চাষ</em> করুন</h1>
+        <p class="hero-description" data-i18n="heroDescription">মাটির পুষ্টি ও পরিবেশের তথ্যের ভিত্তিতে বুদ্ধিমান ফসলের পরামর্শ।</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#recommend"><span data-i18n="heroCta">পরামর্শ নিন</span><span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#insights"><span data-i18n="heroLink">মডেল সম্পর্কে জানুন</span><span aria-hidden="true">↓</span></a>
@@ -113,10 +113,10 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-photo" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="ফসলের ছবি" data-i18n-aria="heroCarouselLabel">
-          <img id="hero-crop-image" src="./assets/crops/rice.jpg" alt="ধানের ফসলের ছবি" fetchpriority="high">
+        <div class="hero-photo" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="ফসলের ছবি" data-i18n-aria="heroCarouselLabel" tabindex="0">
+          <img id="hero-crop-image" src="./assets/crops/maize.jpg" alt="বাংলাদেশের সবুজ কৃষি জমি" fetchpriority="high">
           <div class="hero-seed-scene" id="hero-seed-scene" role="img" aria-labelledby="hero-seed-title hero-seed-description" aria-hidden="true" hidden>
-            <svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="seed-sky" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#b9d8bd"/>
@@ -126,16 +126,42 @@
                   <stop offset="0" stop-color="#896449"/>
                   <stop offset="1" stop-color="#493b30"/>
                 </linearGradient>
+                <radialGradient id="seed-sun-glow">
+                  <stop offset="0" stop-color="#fff5c3" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#f3d982" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="seed-root-shade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f4d9a1"/>
+                  <stop offset="1" stop-color="#c59b63"/>
+                </linearGradient>
+                <linearGradient id="seed-leaf-shade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#a8cc72"/>
+                  <stop offset="1" stop-color="#4d8c50"/>
+                </linearGradient>
               </defs>
               <rect width="720" height="440" fill="url(#seed-sky)"/>
-              <circle cx="570" cy="82" r="37" fill="#f3d982" opacity=".8"/>
+              <circle class="seed-sun-glow" cx="570" cy="82" r="66" fill="url(#seed-sun-glow)"/>
+              <circle class="seed-sun" cx="570" cy="82" r="31" fill="#f3d982"/>
+              <path d="M0 224c122-26 236 4 345-8 131-14 228-7 375 14v45H0Z" fill="#d2e3bf" opacity=".46"/>
               <path d="M0 266c112-22 187-7 279 1 124 11 251-33 441-4v177H0Z" fill="url(#seed-soil)"/>
+              <path d="M0 312c118-20 240 19 359 3s234-33 361-12v137H0Z" fill="#74543f" opacity=".62"/>
+              <path d="M0 358c105-16 211 9 325 1s260-23 395-7v88H0Z" fill="#493b30" opacity=".58"/>
               <path d="M0 267c101-22 195-9 286 0 139 14 279-35 434-4" fill="none" stroke="#c7a773" stroke-width="8"/>
-              <path class="seed-roots" d="M350 267c-4 32-21 49-18 83m20-75c18 23 25 43 23 72m-27-45c-16 12-29 28-35 51m48-48c14 11 22 25 27 43" fill="none" stroke="#e4c28b" stroke-linecap="round" stroke-width="5"/>
-              <ellipse cx="350" cy="260" rx="18" ry="11" fill="#d2a65f" transform="rotate(-23 350 260)"/>
-              <path class="seed-stem" d="M350 257c-3-31 6-55 0-84-5-25-3-42 2-59" fill="none" stroke="#4d7f45" stroke-linecap="round" stroke-width="8"/>
-              <path class="seed-leaf seed-leaf-left" d="M352 173c-35-5-56-26-55-49 27 1 50 13 59 38" fill="#78a95a"/>
-              <path class="seed-leaf seed-leaf-right" d="M353 148c12-29 34-42 59-39-5 25-22 42-53 49" fill="#4d8c50"/>
+              <path class="seed-root seed-root-main" d="M350 268c-4 20-5 41-4 64 1 15-2 28-7 43" fill="none" stroke="url(#seed-root-shade)" stroke-linecap="round" stroke-width="6"/>
+              <path class="seed-root seed-root-left" d="M345 300c-15 9-27 20-35 36m35-17c-14 10-19 20-22 33" fill="none" stroke="#e4c28b" stroke-linecap="round" stroke-width="4"/>
+              <path class="seed-root seed-root-right" d="M348 309c15 8 25 18 32 32m-33-10c12 8 17 18 19 31" fill="none" stroke="#e4c28b" stroke-linecap="round" stroke-width="4"/>
+              <g class="seed-kernel-group">
+                <ellipse class="seed-kernel" cx="350" cy="260" rx="18" ry="11" fill="#d2a65f" transform="rotate(-23 350 260)"/>
+                <ellipse class="seed-kernel-highlight" cx="346" cy="257" rx="7" ry="3" fill="#f0d091" transform="rotate(-23 346 257)"/>
+              </g>
+              <g class="seedling-plant">
+                <path class="seed-stem" d="M350 257c-3-31 6-55 0-84-5-25-3-42 2-59" fill="none" stroke="#4d7f45" stroke-linecap="round" stroke-width="8"/>
+                <path class="seed-leaf seed-leaf-left" d="M352 173c-35-5-56-26-55-49 27 1 50 13 59 38" fill="url(#seed-leaf-shade)"/>
+                <path class="seed-leaf-vein seed-leaf-vein-left" d="M352 166c-15-17-31-28-50-36" fill="none" stroke="#d7e8a9" stroke-width="2" stroke-linecap="round"/>
+                <path class="seed-leaf seed-leaf-right" d="M353 148c12-29 34-42 59-39-5 25-22 42-53 49" fill="url(#seed-leaf-shade)"/>
+                <path class="seed-leaf-vein seed-leaf-vein-right" d="M358 150c15-17 30-27 47-34" fill="none" stroke="#d7e8a9" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <ellipse class="seedling-shadow" cx="352" cy="267" rx="48" ry="7" fill="#39462f" opacity=".18"/>
               <path d="M0 267c101-22 195-9 286 0 139 14 279-35 434-4" fill="none" stroke="#d4b77f" stroke-width="2" opacity=".8"/>
               <g fill="#e5d0a6" opacity=".85">
                 <circle cx="110" cy="311" r="3"/><circle cx="178" cy="357" r="2.5"/><circle cx="537" cy="328" r="3"/>
@@ -145,7 +171,7 @@
             <span class="sr-only" id="hero-seed-description" data-i18n="heroSeedlingAlt">An original illustration of a seed below the soil with roots and a young plant emerging above ground.</span>
           </div>
           <div class="photo-shade"></div>
-          <div class="hero-photo-kicker"><span class="hero-photo-kicker-dot"></span><span data-i18n="heroPhotoKicker">ফসলের ছবি</span>          <span class="hero-slide-count" id="hero-slide-count">01 / 05</span></div>
+          <div class="hero-photo-kicker"><span class="hero-photo-kicker-dot"></span><span data-i18n="heroPhotoKicker">কৃষির গল্প</span><span class="hero-slide-count" id="hero-slide-count">01 / 05</span></div>
           <span class="hero-crop-badge" id="hero-crop-category">শস্য</span>
           <div class="hero-image-caption">
             <span class="caption-icon" aria-hidden="true">🌱</span>
@@ -182,7 +208,7 @@
       </div>
     </section>
 
-    <section class="section-wrap field-dashboard" id="home" aria-label="AgroWise field dashboard" data-i18n-aria="dashboardSectionLabel">
+    <section class="section-wrap field-dashboard" id="dashboard-overview" aria-label="AgroWise field dashboard" data-i18n-aria="dashboardSectionLabel">
       <div class="field-dashboard-main">
         <div class="dashboard-panel-heading">
           <div>
@@ -191,52 +217,6 @@
             <p data-i18n="dashboardSubtitleText">আপনার দেওয়া মাটি ও আবহাওয়ার মানের একটি ইন্টার‌্যাকটিভ ভিউ।</p>
           </div>
           <a class="dashboard-jump" href="#recommend"><span aria-hidden="true">⌖</span><span data-i18n="dashboardJump">পরিমাপ দিন</span></a>
-        </div>
-
-        <div class="field-scene agricultural-slideshow" id="field-scene" role="region" aria-label="Agricultural landscape slideshow" data-i18n-aria="fieldSceneLabel">
-          <div class="agriculture-slide active" data-agriculture-slide="0">
-            <img src="./assets/crops/rice.jpg" alt="বাংলাদেশের সবুজ ধানক্ষেত" data-i18n-alt="slideRiceAlt" decoding="async">
-            <div class="agriculture-slide-shade"></div>
-            <div class="agriculture-slide-copy"><span data-i18n="slideRiceKicker">ধানের মাঠ</span><h3 data-i18n="slideRiceTitle">সবুজ ধানক্ষেত</h3></div>
-          </div>
-          <div class="agriculture-slide" data-agriculture-slide="1">
-            <img src="./assets/crops/maize.jpg" alt="সুস্থ ভুট্টার ক্ষেত" data-i18n-alt="slideMaizeAlt" loading="lazy" decoding="async">
-            <div class="agriculture-slide-shade"></div>
-            <div class="agriculture-slide-copy"><span data-i18n="slideMaizeKicker">ভুট্টা</span><h3 data-i18n="slideMaizeTitle">সুস্থ ফসলের মাঠ</h3></div>
-          </div>
-          <div class="agriculture-slide" data-agriculture-slide="2">
-            <img src="./assets/crops/mango.jpg" alt="আমের বাগান" data-i18n-alt="slideMangoAlt" loading="lazy" decoding="async">
-            <div class="agriculture-slide-shade"></div>
-            <div class="agriculture-slide-copy"><span data-i18n="slideMangoKicker">ফল বাগান</span><h3 data-i18n="slideMangoTitle">বৃক্ষসমৃদ্ধ বাগান</h3></div>
-          </div>
-          <div class="agriculture-slide" data-agriculture-slide="3">
-            <img src="./assets/crops/coffee.jpg" alt="কফি চাষের সবুজ চারা" data-i18n-alt="slideCoffeeAlt" loading="lazy" decoding="async">
-            <div class="agriculture-slide-shade"></div>
-            <div class="agriculture-slide-copy"><span data-i18n="slideCoffeeKicker">কফি</span><h3 data-i18n="slideCoffeeTitle">চারা ও পুষ্টি</h3></div>
-          </div>
-          <div class="agriculture-slide" data-agriculture-slide="4">
-            <img src="./assets/crops/jute.jpg" alt="পাট বা তন্তুশস্যের ক্ষেত" data-i18n-alt="slideJuteAlt" loading="lazy" decoding="async">
-            <div class="agriculture-slide-shade"></div>
-            <div class="agriculture-slide-copy"><span data-i18n="slideJuteKicker">তন্তু ফসল</span><h3 data-i18n="slideJuteTitle">উর্বর সবুজ চাষ</h3></div>
-          </div>
-          <div class="agriculture-slide" data-agriculture-slide="5">
-            <img src="./assets/crops/pomegranate.jpg" alt="ফল গাছ ও পাকা বাগান" data-i18n-alt="slidePomegranateAlt" loading="lazy" decoding="async">
-            <div class="agriculture-slide-shade"></div>
-            <div class="agriculture-slide-copy"><span data-i18n="slidePomegranateKicker">ফসলের ঋতু</span><h3 data-i18n="slidePomegranateTitle">উন্নত কৃষি</h3></div>
-          </div>
-          <div class="agriculture-slideshow-controls">
-            <button type="button" class="agriculture-slide-prev" aria-label="Previous agricultural scene" data-i18n-aria="agriculturePrev">‹</button>
-            <div class="agriculture-slide-indicators" aria-label="Agricultural scenes" data-i18n-aria="agricultureIndicators">
-              <button type="button" class="active" data-agriculture-jump="0" aria-label="Slide 1"></button>
-              <button type="button" data-agriculture-jump="1" aria-label="Slide 2"></button>
-              <button type="button" data-agriculture-jump="2" aria-label="Slide 3"></button>
-              <button type="button" data-agriculture-jump="3" aria-label="Slide 4"></button>
-              <button type="button" data-agriculture-jump="4" aria-label="Slide 5"></button>
-              <button type="button" data-agriculture-jump="5" aria-label="Slide 6"></button>
-            </div>
-            <button type="button" class="agriculture-slide-pause" aria-label="Pause slideshow" aria-pressed="false" data-i18n-aria="agriculturePause">Ⅱ</button>
-            <button type="button" class="agriculture-slide-next" aria-label="Next agricultural scene" data-i18n-aria="agricultureNext">›</button>
-          </div>
         </div>
 
         <div class="dashboard-readouts" id="dashboard-readouts" aria-label="Current form readings" data-i18n-aria="dashboardReadingsLabel">

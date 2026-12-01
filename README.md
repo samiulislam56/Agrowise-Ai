@@ -11,7 +11,7 @@ The recommendation is an educational model prediction, not agronomic advice or a
 
 ## What is included
 
-- Responsive bilingual greenhouse-style dashboard with an interactive isometric crop plot, live cards for the seven entered values, responsive icon navigation, soil-range analysis, crop explorer, and model metrics in [`frontend/`](frontend/)
+- Responsive bilingual dashboard with a five-scene agricultural hero slideshow, an animated seed-to-sprout SVG, live cards for the seven entered values, responsive navigation, soil-range analysis, crop explorer, and model metrics in [`frontend/`](frontend/)
 - System-aware light/dark theme, persistent theme choice, mobile bottom navigation, back-to-top control, and installable PWA with an offline shell. Offline pages never claim to make predictions; the live model API is still required.
 - A bilingual, backend-enforced, rule-based assistant that answers verified project questions and guides seven-field predictions through the same trained model; it is not a generative LLM and chat history is not stored
 - Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining
@@ -23,6 +23,8 @@ The recommendation is an educational model prediction, not agronomic advice or a
 The GitHub Pages workflow and Vercel build publish only the frontend, public model metadata, and evaluation metrics. They do **not** publish the serialized model, notebook, project PDF, or Python backend source.
 
 The serialized artifact was verified against the notebook: `RandomForestClassifier`, 100 trees, `random_state=42`, seven features in API order, and 22 crop classes. Its SHA-256 is `DEA90E1BA9643C861282DF7427BF87287E26DBD3489C8F91E9D3FC212901BCF4`. It is not modified or retrained by the dashboard.
+
+The seedling scene is a layered SVG with CSS path-draw, leaf-growth, and breeze animations. It is a lightweight 3D-inspired illustration, not a real-time 3D model.
 
 ## Run locally
 
