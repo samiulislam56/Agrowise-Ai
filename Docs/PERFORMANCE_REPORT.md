@@ -19,7 +19,7 @@ The post-change local process import plus initial model load took 9.1 s in this 
 
 - First Render `/api/health`: approximately **43.3 s**, consistent with a sleeping free instance waking.
 - Fifteen warm `/api/predict` requests: **102.5 ms median**, **495.4 ms p95**.
-- The new frontend is live on Vercel and GitHub Pages. Render still serves a healthy API and returns the expected sample prediction, but its `/api/health` response did not include the new `Cache-Control: no-store` or `Server-Timing` headers. The backend deployment is therefore unconfirmed and there is no post-change production measurement in this report. The baseline above must not be presented as the new production latency.
+- After deployment, `/api/health` returned `Cache-Control: no-store` and `Server-Timing`; the sample prediction returned `rice` with a 0.93 model vote share. A separate set of 15 warm production predictions measured **146.8 ms client p50 / 446.4 ms p95** using `Invoke-WebRequest`, and **7.35 ms application p50 / 13.12 ms p95** from the `Server-Timing` header. The client value includes network/proxy time. These small samples were collected under different conditions, so the baseline and post-deploy numbers do not establish a production improvement or guarantee.
 
 ## Frontend assets and loading
 
