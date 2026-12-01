@@ -1039,8 +1039,8 @@ function setLanguage(nextLanguage) {
   language = nextLanguage;
   document.documentElement.lang = language;
   document.title = language === "bn"
-    ? "AgroWise AI 2.0 — Grow Beyond Possibilities"
-    : "AgroWise AI 2.0 — Crop Recommendation";
+    ? "AgroWise AI — Grow Beyond Possibilities"
+    : "AgroWise AI — Crop Recommendation";
   $$("[data-i18n]").forEach((element) => {
     const translated = t(element.dataset.i18n);
     if (translated !== undefined) element.innerHTML = translated;
