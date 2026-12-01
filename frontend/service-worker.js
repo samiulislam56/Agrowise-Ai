@@ -1,4 +1,4 @@
-const CACHE_VERSION = "agrowise-shell-v5";
+const CACHE_VERSION = "agrowise-shell-v6";
 const APP_PREFIX = "agrowise-";
 const APP_BASE = new URL("./", self.registration.scope);
 const PRECACHE = [
@@ -7,7 +7,6 @@ const PRECACHE = [
   "./manifest.webmanifest",
   "./assets/styles.css",
   "./assets/app.js",
-  "./assets/greenhouse-field-reference.png",
   "./assets/icons/agrowise-mark.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

@@ -7,7 +7,7 @@
   <meta name="description" content="AgroWise AI — bilingual crop recommendations from soil and climate data, powered by a trained Random Forest model.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>AgroWise AI — ফসলের পরামর্শ</title>
+  <title>AgroWise AI 2.0 — Grow Beyond Possibilities</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icons/agrowise-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
@@ -31,13 +31,13 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">মূল কনটেন্টে যান</a>
-  <div class="app-shell sidebar-collapsed" id="app-shell">
+  <div class="app-shell" id="app-shell">
     <aside class="app-sidebar" id="app-sidebar" aria-hidden="true">
       <a class="brand sidebar-brand" href="#home" aria-label="AgroWise AI home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path d="M25 5C14 5 7 11 8 20c0 3 2 5 5 5 8 0 14-7 12-20Z"/><path d="M7 27c5-7 9-10 15-15"/></svg>
         </span>
-        <span class="brand-name">AgroWise <b>AI</b><small data-i18n="brandTag">স্মার্ট কৃষির সহায়ক</small></span>
+        <span class="brand-name">AgroWise <b>AI 2.0</b><small data-i18n="brandTag">স্মার্ট কৃষির সহায়ক</small></span>
       </a>
       <span class="sidebar-label" data-i18n="workspaceLabel">WORKSPACE</span>
       <nav class="sidebar-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
@@ -70,7 +70,7 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path d="M25 5C14 5 7 11 8 20c0 3 2 5 5 5 8 0 14-7 12-20Z"/><path d="M7 27c5-7 9-10 15-15"/></svg>
         </span>
-        <span class="brand-name">AgroWise <b>AI</b><small data-i18n="brandTag">স্মার্ট কৃষির সহায়ক</small></span>
+        <span class="brand-name">AgroWise <b>AI 2.0</b><small data-i18n="brandTag">স্মার্ট কৃষির সহায়ক</small></span>
       </a>
       <div class="topbar-title"><span data-i18n="dashboardLabel">কৃষি ড্যাশবোর্ড</span><small data-i18n="dashboardSubtitle">Right Crop. Better Decisions.</small></div>
       <div class="header-actions">
@@ -193,15 +193,56 @@
           <a class="dashboard-jump" href="#recommend"><span aria-hidden="true">⌖</span><span data-i18n="dashboardJump">পরিমাপ দিন</span></a>
         </div>
 
-        <div class="field-scene" id="field-scene" role="img" aria-label="Photorealistic isometric forest plot; move the pointer to tilt" data-i18n-aria="fieldSceneLabel">
-          <div class="field-scene-halo"></div>
-          <img class="field-scene-art" src="./assets/greenhouse-field-reference.png" alt="" aria-hidden="true" decoding="async">
+        <div class="field-scene agricultural-slideshow" id="field-scene" role="region" aria-label="Agricultural landscape slideshow" data-i18n-aria="fieldSceneLabel">
+          <div class="agriculture-slide active" data-agriculture-slide="0">
+            <img src="./assets/crops/rice.jpg" alt="বাংলাদেশের সবুজ ধানক্ষেত" data-i18n-alt="slideRiceAlt" decoding="async">
+            <div class="agriculture-slide-shade"></div>
+            <div class="agriculture-slide-copy"><span data-i18n="slideRiceKicker">ধানের মাঠ</span><h3 data-i18n="slideRiceTitle">সবুজ ধানক্ষেত</h3></div>
+          </div>
+          <div class="agriculture-slide" data-agriculture-slide="1">
+            <img src="./assets/crops/maize.jpg" alt="সুস্থ ভুট্টার ক্ষেত" data-i18n-alt="slideMaizeAlt" loading="lazy" decoding="async">
+            <div class="agriculture-slide-shade"></div>
+            <div class="agriculture-slide-copy"><span data-i18n="slideMaizeKicker">ভুট্টা</span><h3 data-i18n="slideMaizeTitle">সুস্থ ফসলের মাঠ</h3></div>
+          </div>
+          <div class="agriculture-slide" data-agriculture-slide="2">
+            <img src="./assets/crops/mango.jpg" alt="আমের বাগান" data-i18n-alt="slideMangoAlt" loading="lazy" decoding="async">
+            <div class="agriculture-slide-shade"></div>
+            <div class="agriculture-slide-copy"><span data-i18n="slideMangoKicker">ফল বাগান</span><h3 data-i18n="slideMangoTitle">বৃক্ষসমৃদ্ধ বাগান</h3></div>
+          </div>
+          <div class="agriculture-slide" data-agriculture-slide="3">
+            <img src="./assets/crops/coffee.jpg" alt="কফি চাষের সবুজ চারা" data-i18n-alt="slideCoffeeAlt" loading="lazy" decoding="async">
+            <div class="agriculture-slide-shade"></div>
+            <div class="agriculture-slide-copy"><span data-i18n="slideCoffeeKicker">কফি</span><h3 data-i18n="slideCoffeeTitle">চারা ও পুষ্টি</h3></div>
+          </div>
+          <div class="agriculture-slide" data-agriculture-slide="4">
+            <img src="./assets/crops/jute.jpg" alt="পাট বা তন্তুশস্যের ক্ষেত" data-i18n-alt="slideJuteAlt" loading="lazy" decoding="async">
+            <div class="agriculture-slide-shade"></div>
+            <div class="agriculture-slide-copy"><span data-i18n="slideJuteKicker">তন্তু ফসল</span><h3 data-i18n="slideJuteTitle">উর্বর সবুজ চাষ</h3></div>
+          </div>
+          <div class="agriculture-slide" data-agriculture-slide="5">
+            <img src="./assets/crops/pomegranate.jpg" alt="ফল গাছ ও পাকা বাগান" data-i18n-alt="slidePomegranateAlt" loading="lazy" decoding="async">
+            <div class="agriculture-slide-shade"></div>
+            <div class="agriculture-slide-copy"><span data-i18n="slidePomegranateKicker">ফসলের ঋতু</span><h3 data-i18n="slidePomegranateTitle">উন্নত কৃষি</h3></div>
+          </div>
+          <div class="agriculture-slideshow-controls">
+            <button type="button" class="agriculture-slide-prev" aria-label="Previous agricultural scene" data-i18n-aria="agriculturePrev">‹</button>
+            <div class="agriculture-slide-indicators" aria-label="Agricultural scenes" data-i18n-aria="agricultureIndicators">
+              <button type="button" class="active" data-agriculture-jump="0" aria-label="Slide 1"></button>
+              <button type="button" data-agriculture-jump="1" aria-label="Slide 2"></button>
+              <button type="button" data-agriculture-jump="2" aria-label="Slide 3"></button>
+              <button type="button" data-agriculture-jump="3" aria-label="Slide 4"></button>
+              <button type="button" data-agriculture-jump="4" aria-label="Slide 5"></button>
+              <button type="button" data-agriculture-jump="5" aria-label="Slide 6"></button>
+            </div>
+            <button type="button" class="agriculture-slide-pause" aria-label="Pause slideshow" aria-pressed="false" data-i18n-aria="agriculturePause">Ⅱ</button>
+            <button type="button" class="agriculture-slide-next" aria-label="Next agricultural scene" data-i18n-aria="agricultureNext">›</button>
+          </div>
         </div>
 
         <div class="dashboard-readouts" id="dashboard-readouts" aria-label="Current form readings" data-i18n-aria="dashboardReadingsLabel">
-          <article class="dashboard-readout dashboard-readout-primary"><div class="readout-label"><span aria-hidden="true">N</span><b data-i18n="nitrogen">নাইট্রোজেন</b></div><strong data-dashboard-value="N">—</strong><small>kg/ha</small></article>
-          <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">P</span><b data-i18n="phosphorus">ফসফরাস</b></div><strong data-dashboard-value="P">—</strong><small>kg/ha</small></article>
-          <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">K</span><b data-i18n="potassium">পটাশিয়াম</b></div><strong data-dashboard-value="K">—</strong><small>kg/ha</small></article>
+          <article class="dashboard-readout dashboard-readout-primary"><div class="readout-label"><span aria-hidden="true">N</span><b data-i18n="nitrogen">নাইট্রোজেন</b></div><strong data-dashboard-value="N">—</strong><small>N</small></article>
+          <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">P</span><b data-i18n="phosphorus">ফসফরাস</b></div><strong data-dashboard-value="P">—</strong><small>P</small></article>
+          <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">K</span><b data-i18n="potassium">পটাশিয়াম</b></div><strong data-dashboard-value="K">—</strong><small>K</small></article>
           <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">°C</span><b data-i18n="temperature">তাপমাত্রা</b></div><strong data-dashboard-value="temperature">—</strong><small>°C</small></article>
           <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">%</span><b data-i18n="humidity">আর্দ্রতা</b></div><strong data-dashboard-value="humidity">—</strong><small>%</small></article>
           <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">pH</span><b data-i18n="soilPh">মাটির pH</b></div><strong data-dashboard-value="ph">—</strong><small>pH</small></article>
@@ -298,43 +339,43 @@
           <div class="input-grid">
             <label class="field">
               <span class="field-title"><span data-i18n="nitrogen">নাইট্রোজেন</span><span class="field-code">N</span></span>
-              <span class="field-input"><input name="N" type="number" min="0" step="any" placeholder="যেমন 90" required inputmode="decimal"><span>kg/ha</span></span>
+              <span class="field-input"><input name="N" type="text" placeholder="যেমন 90" required inputmode="decimal" autocomplete="off"><span>N</span></span>
               <small class="range-hint" data-range-for="N"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>
             <label class="field">
               <span class="field-title"><span data-i18n="phosphorus">ফসফরাস</span><span class="field-code">P</span></span>
-              <span class="field-input"><input name="P" type="number" min="0" step="any" placeholder="যেমন 42" required inputmode="decimal"><span>kg/ha</span></span>
+              <span class="field-input"><input name="P" type="text" placeholder="যেমন 42" required inputmode="decimal" autocomplete="off"><span>P</span></span>
               <small class="range-hint" data-range-for="P"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>
             <label class="field">
               <span class="field-title"><span data-i18n="potassium">পটাশিয়াম</span><span class="field-code">K</span></span>
-              <span class="field-input"><input name="K" type="number" min="0" step="any" placeholder="যেমন 40" required inputmode="decimal"><span>kg/ha</span></span>
+              <span class="field-input"><input name="K" type="text" placeholder="যেমন 40" required inputmode="decimal" autocomplete="off"><span>K</span></span>
               <small class="range-hint" data-range-for="K"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>
             <label class="field">
               <span class="field-title"><span data-i18n="temperature">তাপমাত্রা</span><span class="field-code">T</span></span>
-              <span class="field-input"><input name="temperature" type="number" min="-30" max="60" step="any" placeholder="যেমন 24.5" required inputmode="decimal"><span>°C</span></span>
+              <span class="field-input"><input name="temperature" type="text" placeholder="যেমন 24.5" required inputmode="decimal" autocomplete="off"><span>°C</span></span>
               <small class="range-hint" data-range-for="temperature"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>
             <label class="field">
               <span class="field-title"><span data-i18n="humidity">আর্দ্রতা</span><span class="field-code">H₂O</span></span>
-              <span class="field-input"><input name="humidity" type="number" min="0" max="100" step="any" placeholder="যেমন 80" required inputmode="decimal"><span>%</span></span>
+              <span class="field-input"><input name="humidity" type="text" placeholder="যেমন 80" required inputmode="decimal" autocomplete="off"><span>%</span></span>
               <small class="range-hint" data-range-for="humidity"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>
             <label class="field">
               <span class="field-title"><span data-i18n="soilPh">মাটির pH</span><span class="field-code">pH</span></span>
-              <span class="field-input"><input name="ph" type="number" min="0" max="14" step="any" placeholder="যেমন 6.4" required inputmode="decimal"><span>0–14</span></span>
+              <span class="field-input"><input name="ph" type="text" placeholder="যেমন 6.4" required inputmode="decimal" autocomplete="off"><span>pH</span></span>
               <small class="range-hint" data-range-for="ph"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>
             <label class="field field-wide">
               <span class="field-title"><span data-i18n="rainfall">বৃষ্টিপাত</span><span class="field-code">R</span></span>
-              <span class="field-input"><input name="rainfall" type="number" min="0" step="any" placeholder="যেমন 200" required inputmode="decimal"><span>mm</span></span>
+              <span class="field-input"><input name="rainfall" type="text" placeholder="যেমন 200" required inputmode="decimal" autocomplete="off"><span>mm</span></span>
               <small class="range-hint" data-range-for="rainfall"></small>
               <small class="field-error" aria-live="polite"></small>
             </label>

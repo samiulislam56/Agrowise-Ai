@@ -1765,3 +1765,312 @@ html.theme-dark .dashboard-input-bars small { color: #bdcdb9; }
 html.theme-dark .dashboard-activity-row { border-color: #354739; background: #28392b; color: #d4e5cf; }
 html.theme-dark .dashboard-activity-row > span:first-child { background: #344a31; color: #d6ebc9; }
 html.theme-dark .dashboard-activity-row > span:last-child { color: #a3c78c; }
+
+:root {
+  --page-bg: #EDF0EB;
+  --surface: #FFFFFF;
+  --surface-2: #F7F9F6;
+  --ink: #192B21;
+  --muted: #65736A;
+  --accent: #286044;
+  --accent-2: #80A985;
+  --harvest: #CFB578;
+  --border: #DDE5DC;
+  --radius: 16px;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: "Inter", "Plus Jakarta Sans", "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  width: calc(100% - 48px);
+  min-height: calc(100vh - 48px);
+  margin: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface-2);
+  box-shadow: 0 18px 55px rgb(25 43 33 / 10%);
+}
+
+.app-shell:not(.sidebar-collapsed) { grid-template-columns: 244px minmax(0, 1fr); }
+.app-shell.sidebar-collapsed { grid-template-columns: 76px minmax(0, 1fr); }
+.app-sidebar {
+  top: 24px;
+  height: calc(100vh - 48px);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.sidebar-brand { display: flex; }
+.sidebar-collapsed .sidebar-brand .brand-name,
+.sidebar-collapsed .sidebar-label,
+.sidebar-collapsed .sidebar-link > span:not(.sidebar-icon),
+.sidebar-collapsed .sidebar-bottom > span:last-child { display: none; }
+.sidebar-collapsed .sidebar-link { justify-content: center; }
+.sidebar-collapsed .sidebar-brand { justify-content: center; }
+.sidebar-link {
+  color: var(--muted);
+  font-size: 13px;
+  border-radius: 11px;
+}
+.sidebar-link:hover { background: #EEF3EE; color: var(--accent); }
+.sidebar-link.active {
+  background: #E8F0EA;
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.sidebar-icon { color: var(--accent); }
+
+.workspace { background: var(--surface-2); }
+.site-header { background: rgb(255 255 255 / 88%); backdrop-filter: blur(16px); }
+.header-inner { height: 68px; }
+.topbar-title { color: var(--ink); }
+.topbar-title small { color: var(--muted); }
+
+.field-dashboard {
+  width: calc(100% - 48px);
+  max-width: 1500px;
+  grid-template-columns: minmax(0, 1.68fr) minmax(280px, .72fr);
+  gap: 16px;
+  margin: 22px auto 34px;
+  align-items: stretch;
+}
+.field-dashboard-main {
+  min-height: 610px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgb(25 43 33 / 6%);
+}
+.dashboard-panel-heading { margin-bottom: 12px; }
+.dashboard-panel-heading h2 { color: var(--ink); font-size: clamp(28px, 2.4vw, 34px); }
+.dashboard-panel-heading p { color: var(--muted); font-size: 14px; }
+.dashboard-jump {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.field-scene {
+  height: 360px;
+  min-height: 360px;
+  flex: 0 0 360px;
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: #DDE5DC;
+  outline: none;
+}
+.field-scene:focus-visible { box-shadow: 0 0 0 3px rgb(40 96 68 / 18%); }
+.agriculture-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity .75s ease;
+}
+.agriculture-slide.active { z-index: 1; opacity: 1; }
+.agriculture-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 6s ease;
+}
+.agriculture-slide.active img { transform: scale(1.09) translateX(-1.2%); }
+.agriculture-slide-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(16 29 21 / 58%), transparent 64%), linear-gradient(0deg, rgb(16 29 21 / 38%), transparent 55%);
+}
+.agriculture-slide-copy {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  left: 24px;
+  color: #fff;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 24%);
+}
+.agriculture-slide-copy span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.agriculture-slide-copy h3 { margin: 5px 0 0; font-size: clamp(22px, 3vw, 34px); }
+.agriculture-slideshow-controls {
+  position: absolute;
+  z-index: 4;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  background: rgb(20 30 24 / 64%);
+  backdrop-filter: blur(10px);
+}
+.agriculture-slideshow-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.agriculture-slideshow-controls button:hover { background: rgb(255 255 255 / 14%); }
+.agriculture-slide-indicators { display: flex; align-items: center; gap: 5px; }
+.agriculture-slide-indicators button { width: 7px; height: 7px; min-width: 7px; border-radius: 50%; background: rgb(255 255 255 / 45%); }
+.agriculture-slide-indicators button.active { width: 18px; border-radius: 999px; background: #fff; }
+
+.dashboard-readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.dashboard-readout {
+  min-height: 92px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.dashboard-readout-primary { border-color: var(--accent); background: #EEF4EF; box-shadow: none; }
+.dashboard-readout-primary .readout-label,
+.dashboard-readout-primary .readout-label > span,
+.dashboard-readout-primary > strong,
+.dashboard-readout-primary > small { color: var(--accent); }
+.dashboard-readout-primary .readout-label > span { background: #DFEADF; }
+.readout-label b { font-size: 11px; color: var(--muted); }
+.dashboard-readout > strong { color: var(--ink); font-size: 22px; }
+.dashboard-readout > small { color: var(--muted); font-size: 10px; }
+
+.field-dashboard-aside { grid-template-rows: auto 1fr; }
+.dashboard-status-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgb(25 43 33 / 5%);
+}
+.dashboard-status-card > p { color: var(--muted); }
+.dashboard-health-row { border: 1px solid var(--border); background: var(--surface-2); }
+.dashboard-health-row small { color: var(--muted); }
+.dashboard-health-row b { color: var(--ink); }
+.dashboard-health-icon { background: #E8F0EA; color: var(--accent); }
+.dashboard-health-check { background: var(--accent); color: #fff; }
+.dashboard-details-link { color: var(--accent); }
+.dashboard-flow-card { border: 1px solid var(--border); background: var(--surface); }
+.dashboard-flow-heading h3 { color: var(--ink); font-size: 16px; }
+.dashboard-flow-heading p { color: var(--muted); font-size: 11px; }
+.dashboard-input-bars { border-bottom-color: var(--border); background: repeating-linear-gradient(to bottom, transparent 0 16px, rgb(101 115 106 / 10%) 16px 17px); }
+.dashboard-input-bars i { background: #E3E8E2; }
+.dashboard-input-bars .is-filled i { background: var(--accent); box-shadow: none; }
+.dashboard-activity-row { background: var(--surface-2); color: var(--muted); }
+.dashboard-activity-row > span:first-child { background: #E8F0EA; color: var(--accent); }
+
+.recommendation-section .input-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recommendation-section .field,
+.recommendation-section .field:first-child {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: none;
+}
+.recommendation-section .field:hover { border-color: #B7C8BA; box-shadow: 0 8px 18px rgb(25 43 33 / 6%); }
+.recommendation-section .field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(40 96 68 / 11%); }
+.recommendation-section .field-title,
+.recommendation-section .field-code,
+.recommendation-section .field-input input,
+.recommendation-section .field-input > span,
+.recommendation-section .range-hint { color: var(--muted); }
+.recommendation-section .field:first-child .field-title,
+.recommendation-section .field:first-child .field-code,
+.recommendation-section .field:first-child .field-input input,
+.recommendation-section .field:first-child .field-input > span,
+.recommendation-section .field:first-child .range-hint { color: var(--ink); }
+.recommendation-section .field-code { background: #EFF3EF; color: var(--accent); }
+.recommendation-section .field:first-child .field-code { background: #EFF3EF; }
+.recommendation-section .field-input { height: 52px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; }
+.recommendation-section .field-input input { font-size: 17px; font-weight: 600; }
+.recommendation-section .field-input input::placeholder { color: #98A39C; font-size: 13px; }
+.recommendation-section .field-input > span { font-size: 11px; }
+
+@media (max-width: 1120px) {
+  .app-shell { width: calc(100% - 24px); margin: 12px; }
+  .app-shell:not(.sidebar-collapsed) { grid-template-columns: 230px minmax(0, 1fr); }
+  .field-dashboard { width: calc(100% - 30px); grid-template-columns: minmax(0, 1.5fr) minmax(260px, .75fr); }
+  .field-scene { height: 320px; min-height: 320px; flex-basis: 320px; }
+}
+@media (max-width: 900px) {
+  .field-dashboard { grid-template-columns: 1fr; }
+  .field-dashboard-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .field-scene { height: 340px; min-height: 340px; flex-basis: 340px; }
+}
+@media (max-width: 800px) {
+  .app-shell,
+  .app-shell:not(.sidebar-collapsed),
+  .app-shell.sidebar-collapsed { display: block; width: calc(100% - 18px); margin: 9px; }
+  .app-sidebar { top: 0; height: 100dvh; }
+  .field-dashboard { width: calc(100% - 26px); }
+}
+@media (max-width: 600px) {
+  .app-shell { width: calc(100% - 12px); margin: 6px; }
+  .field-dashboard { width: calc(100% - 18px); }
+  .field-dashboard-main { padding: 12px; }
+  .dashboard-panel-heading h2 { font-size: 24px; }
+  .dashboard-panel-heading p { max-width: 240px; font-size: 12px; }
+  .field-scene { height: 260px; min-height: 260px; flex-basis: 260px; }
+  .agriculture-slide-copy { bottom: 16px; left: 16px; }
+  .agriculture-slide-copy h3 { font-size: 20px; }
+  .agriculture-slideshow-controls { right: 8px; bottom: 8px; }
+  .agriculture-slide-indicators { display: none; }
+  .dashboard-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-dashboard-aside { grid-template-columns: 1fr; }
+  .recommendation-section .input-grid { grid-template-columns: 1fr; }
+}
+
+html.theme-dark {
+  --page-bg: #111513;
+  --surface: #1D2420;
+  --surface-2: #252D28;
+  --ink: #F0F5F1;
+  --muted: #A4B3A9;
+  --accent: #81B58D;
+  --accent-2: #3E7350;
+  --border: #34423A;
+}
+html.theme-dark body { background: var(--page-bg); }
+html.theme-dark .app-shell,
+html.theme-dark .workspace,
+html.theme-dark .field-dashboard-main,
+html.theme-dark .dashboard-status-card,
+html.theme-dark .dashboard-flow-card,
+html.theme-dark .recommendation-section .field,
+html.theme-dark .recommendation-section .field:first-child { background: var(--surface); border-color: var(--border); }
+html.theme-dark .app-sidebar,
+html.theme-dark .site-header { background: rgb(29 36 32 / 94%); }
+html.theme-dark .dashboard-readout,
+html.theme-dark .recommendation-section .field-input,
+html.theme-dark .dashboard-health-row,
+html.theme-dark .dashboard-activity-row { background: var(--surface-2); border-color: var(--border); }
+html.theme-dark .dashboard-readout-primary { background: #25352C; border-color: var(--accent-2); }
+html.theme-dark .recommendation-section .field-title,
+html.theme-dark .recommendation-section .field-code,
+html.theme-dark .recommendation-section .field-input input,
+html.theme-dark .recommendation-section .field-input > span,
+html.theme-dark .recommendation-section .range-hint { color: var(--muted); }
+html.theme-dark .recommendation-section .field:first-child .field-title,
+html.theme-dark .recommendation-section .field:first-child .field-code,
+html.theme-dark .recommendation-section .field:first-child .field-input input,
+html.theme-dark .recommendation-section .field:first-child .field-input > span,
+html.theme-dark .recommendation-section .field:first-child .range-hint { color: var(--ink); }
+html.theme-dark .recommendation-section .field-code,
+html.theme-dark .recommendation-section .field:first-child .field-code { background: #34423A; color: var(--accent); }
+html.theme-dark .recommendation-section .field-input input::placeholder { color: #7F8D84; }
+
+@media (prefers-reduced-motion: reduce) {
+  .agriculture-slide,
+  .agriculture-slide img { transition: none; }
+  .agriculture-slide.active img { transform: none; }
+}

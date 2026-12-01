@@ -96,7 +96,30 @@ const translations = {
     dashboardTitle: "ক্ষেত পর্যবেক্ষণ",
     dashboardSubtitleText: "আপনার দেওয়া মাটি ও আবহাওয়ার মানের তাৎক্ষণিক preview।",
     dashboardJump: "পরিমাপ দিন",
-    fieldSceneLabel: "রেফারেন্সের মতো বাস্তবধর্মী আইসোমেট্রিক বন-ক্ষেত; pointer নাড়ালে হালকা কাত হবে",
+    fieldSceneLabel: "কৃষি জমির আলোকচিত্ৰ স্লাইডশো",
+    agriculturePrev: "আগের কৃষি দৃশ্য",
+    agricultureNext: "পরের কৃষি দৃশ্য",
+    agriculturePause: "স্লাইডশো থামান",
+    agriculturePlay: "স্লাইডশো চালু করুন",
+    agricultureIndicators: "কৃষি দৃশ্য নির্বাচন",
+    slideRiceAlt: "বাংলাদেশের সবুজ ধানক্ষেত",
+    slideMaizeAlt: "সুস্থ ভুট্টার ক্ষেত",
+    slideMangoAlt: "আমের বাগান",
+    slideCoffeeAlt: "কফি চাষের সবুজ চারা",
+    slideJuteAlt: "পাট বা তন্তুশস্যের ক্ষেত",
+    slidePomegranateAlt: "ফল গাছ ও পাকা বাগান",
+    slideRiceKicker: "ধানের মাঠ",
+    slideRiceTitle: "সবুজ ধানক্ষেত",
+    slideMaizeKicker: "ভুট্টা",
+    slideMaizeTitle: "সুস্থ ফসলের মাঠ",
+    slideMangoKicker: "ফল বাগান",
+    slideMangoTitle: "বৃক্ষসমৃদ্ধ বাগান",
+    slideCoffeeKicker: "কফি",
+    slideCoffeeTitle: "চারা ও পুষ্টি",
+    slideJuteKicker: "তন্তু ফসল",
+    slideJuteTitle: "উর্বর সবুজ চাষ",
+    slidePomegranateKicker: "ফসলের ঋতু",
+    slidePomegranateTitle: "উন্নত কৃষি",
     dashboardReadingsLabel: "ফর্মে দেওয়া মাটি ও আবহাওয়ার মান",
     dashboardInputEmpty: "এগুলো ফর্মের ইনপুটের preview—সেন্সর থেকে আসা live data নয়।",
     dashboardInputNote: "ফর্মে {count}/৭টি মান দেওয়া হয়েছে; prediction পেতে নিচে submit করুন।",
@@ -333,7 +356,30 @@ const translations = {
     dashboardTitle: "Field monitoring",
     dashboardSubtitleText: "An instant preview of the soil and climate values you enter.",
     dashboardJump: "Enter readings",
-    fieldSceneLabel: "Photorealistic isometric forest plot; move the pointer to tilt it slightly",
+    fieldSceneLabel: "Agricultural landscape slideshow",
+    agriculturePrev: "Previous agricultural scene",
+    agricultureNext: "Next agricultural scene",
+    agriculturePause: "Pause slideshow",
+    agriculturePlay: "Play slideshow",
+    agricultureIndicators: "Select agricultural scene",
+    slideRiceAlt: "Green rice fields in Bangladesh",
+    slideMaizeAlt: "Healthy maize field",
+    slideMangoAlt: "Mango orchard",
+    slideCoffeeAlt: "Green coffee plants",
+    slideJuteAlt: "Jute or fiber crop field",
+    slidePomegranateAlt: "Fruit trees and orchard",
+    slideRiceKicker: "Rice fields",
+    slideRiceTitle: "Green rice fields",
+    slideMaizeKicker: "Maize",
+    slideMaizeTitle: "Healthy crop fields",
+    slideMangoKicker: "Orchard",
+    slideMangoTitle: "Thriving fruit trees",
+    slideCoffeeKicker: "Coffee",
+    slideCoffeeTitle: "Growing plants",
+    slideJuteKicker: "Fiber crops",
+    slideJuteTitle: "Fertile green cultivation",
+    slidePomegranateKicker: "Harvest season",
+    slidePomegranateTitle: "Modern cultivation",
     dashboardReadingsLabel: "Soil and climate values entered in the form",
     dashboardInputEmpty: "This is a form preview—not live data from field sensors.",
     dashboardInputNote: "{count} of 7 values entered; submit below to request a prediction.",
@@ -553,7 +599,7 @@ let heroPreload = null;
 let heroSlideRequestId = 0;
 let assistantPredictionState = { active: false, inputs: {} };
 let chatRequestPending = false;
-let sidebarCollapsed = true;
+let sidebarCollapsed = false;
 let predictionRequestController = null;
 let predictionRequestId = 0;
 let deferredInstallPrompt = null;
@@ -898,8 +944,8 @@ function setLanguage(nextLanguage) {
   language = nextLanguage;
   document.documentElement.lang = language;
   document.title = language === "bn"
-    ? "AgroWise AI — ফসলের পরামর্শ"
-    : "AgroWise AI — Crop Recommendation";
+    ? "AgroWise AI 2.0 — Grow Beyond Possibilities"
+    : "AgroWise AI 2.0 — Crop Recommendation";
   $$("[data-i18n]").forEach((element) => {
     const translated = t(element.dataset.i18n);
     if (translated !== undefined) element.innerHTML = translated;
@@ -1298,19 +1344,36 @@ function cancelPredictionRequest() {
   $("span:first-child", button).textContent = t("submitButton");
 }
 
+function normalizeNumericString(rawValue) {
+  const normalized = String(rawValue ?? "")
+    .trim()
+    .replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/,/g, ".");
+  if (!normalized) return null;
+  if (!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return Number.NaN;
+  const value = Number(normalized);
+  return Number.isFinite(value) ? value : Number.NaN;
+}
+
 function validateForm() {
   let valid = true;
   const values = {};
   $$(".field", $("#recommendation-form")).forEach((field) => {
     const input = $("input", field);
-    const value = input.value.trim();
+    const value = normalizeNumericString(input.value);
     const error = $(".field-error", field);
     let message = "";
-    if (!value) {
+    if (!input.value.trim()) {
       message = t("fieldRequired");
-    } else if (!Number.isFinite(input.valueAsNumber)) {
+    } else if (!Number.isFinite(value)) {
       message = t("fieldNumber");
-    } else if (!input.checkValidity()) {
+    } else if (
+      (input.name === "temperature" && (value < -30 || value > 60)) ||
+      (input.name === "humidity" && (value < 0 || value > 100)) ||
+      (input.name === "ph" && (value < 0 || value > 14)) ||
+      (["N", "P", "K", "rainfall"].includes(input.name) && value < 0)
+    ) {
       message = t("fieldRange");
     }
     field.classList.toggle("invalid", Boolean(message));
@@ -1318,7 +1381,7 @@ function validateForm() {
     if (message) {
       valid = false;
     } else {
-      values[input.name] = input.valueAsNumber;
+      values[input.name] = value;
     }
   });
   return valid ? values : null;
@@ -1382,9 +1445,10 @@ function updateDashboardReadouts(values = null) {
   const locale = language === "bn" ? "bn-BD" : "en-US";
   let providedCount = 0;
   featureNames.forEach((feature) => {
+    const input = $(`input[name="${feature}"]`);
     const rawValue = values
       ? values[feature]
-      : $(`input[name="${feature}"]`)?.valueAsNumber;
+      : normalizeNumericString(input?.value);
     const value = rawValue === null || rawValue === undefined || rawValue === ""
       ? Number.NaN
       : Number(rawValue);
@@ -1409,8 +1473,9 @@ function updateDashboardReadouts(values = null) {
   }
   featureNames.forEach((feature) => {
     const meter = $(`[data-dashboard-meter="${feature}"]`);
+    const input = $(`input[name="${feature}"]`);
     meter?.classList.toggle("is-filled", Number.isFinite(
-      values ? Number(values[feature]) : $(`input[name="${feature}"]`)?.valueAsNumber,
+      values ? Number(values[feature]) : normalizeNumericString(input?.value),
     ));
   });
 }
@@ -1425,7 +1490,7 @@ function renderInputSummary(values) {
     ph: t("soilPh"),
     rainfall: t("rainfall"),
   };
-  const units = { N: "kg/ha", P: "kg/ha", K: "kg/ha", temperature: "°C", humidity: "%", ph: "pH", rainfall: "mm" };
+  const units = { N: "N", P: "P", K: "K", temperature: "°C", humidity: "%", ph: "pH", rainfall: "mm" };
   $("#result-input-summary").innerHTML = `
     <b>${t("inputSummary")}</b>
     <div>${featureNames.map((feature) => `
@@ -1452,7 +1517,7 @@ function renderSoilAnalysis(values) {
     ph: t("soilPh"),
     rainfall: t("rainfall"),
   };
-  const units = { N: "kg/ha", P: "kg/ha", K: "kg/ha", temperature: "°C", humidity: "%", ph: "pH", rainfall: "mm" };
+  const units = { N: "N", P: "P", K: "K", temperature: "°C", humidity: "%", ph: "pH", rainfall: "mm" };
   grid.innerHTML = featureNames.map((feature) => {
     const value = Number(values[feature]);
     const range = modelInfo?.feature_ranges?.[feature];
@@ -1570,21 +1635,74 @@ function setActiveSidebarLink(activeLink) {
 
 function setupFieldScene() {
   const scene = $("#field-scene");
-  if (!scene || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const resetTilt = () => {
-    scene.style.setProperty("--field-tilt-x", "0deg");
-    scene.style.setProperty("--field-tilt-y", "0deg");
+  if (!scene) return;
+  const slides = $$(".agriculture-slide", scene);
+  if (!slides.length) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0;
+  let timer = null;
+  let paused = reducedMotion.matches;
+  let touchStart = null;
+
+  const showSlide = (nextIndex) => {
+    index = (nextIndex + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === index));
+    $$(".agriculture-slide-indicators button", scene).forEach((button, buttonIndex) => {
+      const active = buttonIndex === index;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-current", active ? "true" : "false");
+    });
   };
-  scene.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    const bounds = scene.getBoundingClientRect();
-    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
-    scene.style.setProperty("--field-tilt-x", `${vertical * -3}deg`);
-    scene.style.setProperty("--field-tilt-y", `${horizontal * 4}deg`);
+  const stop = () => {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  };
+  const start = () => {
+    stop();
+    if (paused || document.hidden || reducedMotion.matches) return;
+    timer = window.setInterval(() => showSlide(index + 1), 5000);
+  };
+  const pauseButton = $(".agriculture-slide-pause", scene);
+  const syncPause = () => {
+    pauseButton.textContent = paused ? "▶" : "Ⅱ";
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    pauseButton.setAttribute("aria-label", t(paused ? "agriculturePlay" : "agriculturePause"));
+  };
+  pauseButton.addEventListener("click", () => {
+    paused = !paused;
+    syncPause();
+    paused ? stop() : start();
   });
-  scene.addEventListener("pointerleave", resetTilt);
-  scene.addEventListener("pointercancel", resetTilt);
+  $(".agriculture-slide-prev", scene).addEventListener("click", () => { showSlide(index - 1); start(); });
+  $(".agriculture-slide-next", scene).addEventListener("click", () => { showSlide(index + 1); start(); });
+  $$(".agriculture-slide-indicators button", scene).forEach((button) => {
+    button.addEventListener("click", () => { showSlide(Number(button.dataset.agricultureJump)); start(); });
+  });
+  scene.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") touchStart = event.clientX;
+  });
+  scene.addEventListener("pointerup", (event) => {
+    if (touchStart === null) return;
+    const delta = event.clientX - touchStart;
+    touchStart = null;
+    if (Math.abs(delta) >= 40) { showSlide(index + (delta < 0 ? 1 : -1)); start(); }
+  });
+  scene.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showSlide(index - 1);
+    if (event.key === "ArrowRight") showSlide(index + 1);
+  });
+  scene.tabIndex = 0;
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  reducedMotion.addEventListener("change", (event) => {
+    paused = event.matches;
+    syncPause();
+    event.matches ? stop() : start();
+  });
+  syncPause();
+  $$(".agriculture-slide img", scene).slice(1).forEach((image) => {
+    if (!image.src) image.src = image.getAttribute("src");
+  });
+  start();
 }
 
 function setupInteractions() {
