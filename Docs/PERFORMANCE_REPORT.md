@@ -19,7 +19,7 @@ The post-change local process import plus initial model load took 9.1 s in this 
 
 - First Render `/api/health`: approximately **43.3 s**, consistent with a sleeping free instance waking.
 - Fifteen warm `/api/predict` requests: **102.5 ms median**, **495.4 ms p95**.
-- There is no post-change production measurement in this report yet. The above values must not be presented as the new production latency.
+- The new frontend is live on Vercel and GitHub Pages. Render still serves a healthy API and returns the expected sample prediction, but its `/api/health` response did not include the new `Cache-Control: no-store` or `Server-Timing` headers. The backend deployment is therefore unconfirmed and there is no post-change production measurement in this report. The baseline above must not be presented as the new production latency.
 
 ## Frontend assets and loading
 
@@ -47,4 +47,4 @@ The original browser audit observed about 1.33 MB encoded for five hero/carousel
 - `node --check` passed for `frontend/assets/app.js` and `frontend/service-worker.js`; the manifest parses as JSON; `git diff --check` passed.
 - Pylance reported no diagnostics for `app.py` or `tests/test_app.py`.
 - Local browser checks covered 360–1920 px widths, system light/dark switching, manual theme override, sample prediction, carousel load failure, offline fallback, and API-cache exclusion.
-- No physical-device install test, Lighthouse run, Render resource telemetry, or post-deployment latency result is claimed here.
+- No physical-device install test, Lighthouse run, Render resource telemetry, or post-change backend latency result is claimed here.

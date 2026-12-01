@@ -26,6 +26,8 @@ The free Render service is deployed at <https://agrowise-ai-api.onrender.com>. I
 
 API responses are marked `no-store` and include an application `Server-Timing` measurement. Oversized JSON receives a structured 413 response. Prediction and chat POSTs have a best-effort process-local limit of 120 requests/minute per remote address and endpoint (`API_RATE_LIMIT_PER_MINUTE`); it is not distributed across workers and should not be treated as an edge security control.
 
+After pushing a backend change, verify that the Render service is deployed from the new commit. The live `/api/health` response should include `Cache-Control: no-store` and `Server-Timing`; a successful health response alone can still come from the previous running revision. If Render does not start a deployment automatically, open the `agrowise-ai-api` service in Render and use **Manual Deploy → Deploy latest commit**, then verify `/api/health` and a sample `/api/predict`.
+
 ## Local development
 
 From the repository root, create a Python 3.13 environment and install the pinned packages:
@@ -49,6 +51,7 @@ python -m pytest -q
 - **Browser reports a CORS error:** verify that `ALLOWED_ORIGINS` contains the exact deployed frontend origin, without a trailing slash, then redeploy the API.
 - **Pages still shows the previous site:** check that the latest workflow run completed successfully and that Pages is configured to deploy with GitHub Actions.
 - **The service is waking up:** free services can sleep when idle. Wait for the health check to respond, then retry the prediction.
+- **The backend still returns the old API response:** verify the Render service's latest deployment commit and deploy status. If it is not deploying from the pushed commit, trigger a manual deploy from the Render service dashboard.
 - **The installed app still shows an older shell:** reconnect, open the site, and use the update notice when it appears. If it remains stale, remove the old site data/service worker and reopen the deployed site.
 - **Offline mode does not predict:** this is intentional. The worker never caches the model API; reconnect before submitting predictions or chat messages.
 - **Prediction reports an input error:** check all seven exact field names and use finite numbers. Negative nutrient/rainfall readings, temperatures outside -30–60 °C, humidity outside 0–100%, and pH outside 0–14 are rejected.
