@@ -31,7 +31,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">মূল কনটেন্টে যান</a>
-  <div class="app-shell" id="app-shell">
+  <div class="app-shell sidebar-collapsed" id="app-shell">
     <aside class="app-sidebar" id="app-sidebar" aria-hidden="true">
       <a class="brand sidebar-brand" href="#home" aria-label="AgroWise AI home">
         <span class="brand-mark" aria-hidden="true">
@@ -63,7 +63,7 @@
     <div class="workspace">
   <header class="site-header">
     <div class="header-inner">
-      <button class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="app-sidebar" aria-label="Collapse sidebar" data-i18n-aria="sidebarCollapse">
+      <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar" aria-label="Expand sidebar" data-i18n-aria="sidebarExpand">
         <span aria-hidden="true">⇤</span><span class="sr-only" data-i18n="sidebarCollapse">Collapse sidebar</span>
       </button>
       <a class="brand" href="#home" aria-label="AgroWise AI home">
@@ -98,7 +98,7 @@
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="home">
+    <section class="hero section-wrap" id="legacy-hero" hidden>
       <div class="hero-copy">
         <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">তথ্য-নির্ভর কৃষি · ২২টি ফসল</span></span>
         <h1 data-i18n="heroTitle">আপনার জমির জন্য<br><em>সঠিক ফসল</em> বেছে নিন</h1>
@@ -168,7 +168,7 @@
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Project facts">
+    <section class="trust-strip" aria-label="Project facts" hidden>
       <div class="trust-inner">
         <div><span class="trust-icon">◉</span><span><b>99.55%</b><small data-i18n="accuracyLabel">পরীক্ষার নির্ভুলতা</small></span></div>
         <span class="trust-divider"></span>
@@ -182,7 +182,7 @@
       </div>
     </section>
 
-    <section class="section-wrap field-dashboard" aria-label="AgroWise field dashboard" data-i18n-aria="dashboardSectionLabel">
+    <section class="section-wrap field-dashboard" id="home" aria-label="AgroWise field dashboard" data-i18n-aria="dashboardSectionLabel">
       <div class="field-dashboard-main">
         <div class="dashboard-panel-heading">
           <div>
@@ -193,52 +193,9 @@
           <a class="dashboard-jump" href="#recommend"><span aria-hidden="true">⌖</span><span data-i18n="dashboardJump">পরিমাপ দিন</span></a>
         </div>
 
-        <div class="field-scene" id="field-scene" role="img" aria-label="Isometric crop field illustration; move the pointer to tilt" data-i18n-aria="fieldSceneLabel">
+        <div class="field-scene" id="field-scene" role="img" aria-label="Photorealistic isometric forest plot; move the pointer to tilt" data-i18n-aria="fieldSceneLabel">
           <div class="field-scene-halo"></div>
-          <svg class="field-scene-art" viewBox="0 0 640 370" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="field-top" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#b9d88d"/>
-                <stop offset=".56" stop-color="#84b85f"/>
-                <stop offset="1" stop-color="#4f9144"/>
-              </linearGradient>
-              <linearGradient id="field-side-left" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#92704a"/>
-                <stop offset="1" stop-color="#604932"/>
-              </linearGradient>
-              <linearGradient id="field-side-right" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#765c3e"/>
-                <stop offset="1" stop-color="#493b2c"/>
-              </linearGradient>
-              <filter id="field-shadow" x="-25%" y="-25%" width="150%" height="170%">
-                <feGaussianBlur stdDeviation="10"/>
-              </filter>
-              <symbol id="field-crop-cluster" viewBox="0 0 48 78">
-                <path d="M24 70C23 50 22 32 24 11M24 63C16 50 10 43 7 28M25 57C32 45 38 38 42 23" fill="none" stroke="#28623a" stroke-linecap="round" stroke-width="3"/>
-                <path d="M24 45C13 42 8 35 7 28c10 0 17 4 20 12M25 37c5-11 12-15 19-14-1 9-7 16-18 20M24 55C13 54 7 49 4 42c9-1 17 2 22 9M25 48c7-8 14-10 21-7-3 8-9 13-21 15" fill="#4f8d47"/>
-                <path d="M24 45C17 39 13 34 8 29M26 40c5-7 10-12 16-15M24 56c-7-6-12-10-18-13M26 55c7-7 12-10 18-12" fill="none" stroke="#9bcf6c" stroke-linecap="round" stroke-width="1.5"/>
-                <path d="M24 69v5m-8-4 8 4 8-4" fill="none" stroke="#d4b37b" stroke-linecap="round" stroke-width="1.5"/>
-              </symbol>
-            </defs>
-            <ellipse cx="320" cy="320" rx="220" ry="25" fill="#203d26" opacity=".17" filter="url(#field-shadow)"/>
-            <path d="m320 292 205-103v34L320 331 115 223v-34Z" fill="url(#field-side-left)"/>
-            <path d="m320 292 205-103v34L320 331Z" fill="url(#field-side-right)"/>
-            <path d="m320 53 205 103-205 103L115 156Z" fill="url(#field-top)" stroke="#eff8df" stroke-width="2"/>
-            <path d="m160 179 160 80 160-80M205 134l160 80 90-45M250 98l160 80 45-23M160 179l90-45m-45 67 90-45m-45 67 90-45m-45 67 90-45" fill="none" stroke="#d7edb5" stroke-opacity=".46" stroke-width="2"/>
-            <path d="m160 179 160 80 160-80" fill="none" stroke="#f4f8e5" stroke-opacity=".72" stroke-width="2"/>
-            <g opacity=".95">
-              <use href="#field-crop-cluster" x="188" y="115" width="38" height="62"/>
-              <use href="#field-crop-cluster" x="244" y="143" width="42" height="68"/>
-              <use href="#field-crop-cluster" x="302" y="172" width="46" height="75"/>
-              <use href="#field-crop-cluster" x="365" y="143" width="42" height="68"/>
-              <use href="#field-crop-cluster" x="422" y="115" width="38" height="62"/>
-              <use href="#field-crop-cluster" x="244" y="88" width="36" height="58" opacity=".84"/>
-              <use href="#field-crop-cluster" x="365" y="88" width="36" height="58" opacity=".84"/>
-            </g>
-            <path d="m115 156 205-103 205 103" fill="none" stroke="#e9f4d7" stroke-opacity=".85" stroke-width="2"/>
-            <circle cx="320" cy="53" r="5" fill="#fff" opacity=".9"/>
-          </svg>
-          <div class="field-scene-label"><span class="field-scene-dot"></span><span data-i18n="fieldSceneCaption">ইন্টার‌্যাকটিভ আইসোমেট্রিক ফিল্ড</span></div>
+          <img class="field-scene-art" src="./assets/greenhouse-field-reference.png" alt="" aria-hidden="true" decoding="async">
         </div>
 
         <div class="dashboard-readouts" id="dashboard-readouts" aria-label="Current form readings" data-i18n-aria="dashboardReadingsLabel">
@@ -250,34 +207,50 @@
           <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">pH</span><b data-i18n="soilPh">মাটির pH</b></div><strong data-dashboard-value="ph">—</strong><small>pH</small></article>
           <article class="dashboard-readout"><div class="readout-label"><span aria-hidden="true">R</span><b data-i18n="rainfall">বৃষ্টিপাত</b></div><strong data-dashboard-value="rainfall">—</strong><small>mm</small></article>
         </div>
-        <p class="dashboard-input-note" id="dashboard-input-note" data-i18n="dashboardInputEmpty">এগুলো ফর্মের ইনপুটের preview—সেন্সর থেকে আসা live data নয়।</p>
       </div>
 
       <aside class="field-dashboard-aside">
         <article class="dashboard-status-card">
           <div class="dashboard-card-heading"><span data-i18n="dashboardModelTitle">মডেল স্ট্যাটাস</span><span class="dashboard-status-orbit" aria-hidden="true">✦</span></div>
           <p data-i18n="dashboardModelIntro">প্রশিক্ষিত Random Forest দিয়ে ২২টি ফসলের শ্রেণি বিশ্লেষণ।</p>
-          <div class="dashboard-health-row">
-            <span class="dashboard-health-icon" aria-hidden="true">◉</span>
-            <span><small data-i18n="dashboardConnection">মডেল সংযোগ</small><b id="overview-model-status" data-i18n="checkingStatus">API যাচাই হচ্ছে</b></span>
-            <span class="dashboard-health-check" aria-hidden="true">✓</span>
-          </div>
-          <div class="dashboard-model-counts">
-            <div><b>22</b><span data-i18n="classesFact">ফসলের শ্রেণি</span></div>
-            <div><b>7</b><span data-i18n="featuresFact">ইনপুট বৈশিষ্ট্য</span></div>
+          <div class="dashboard-health-list">
+            <div class="dashboard-health-row">
+              <span class="dashboard-health-icon" aria-hidden="true">◉</span>
+              <span><small data-i18n="dashboardConnection">মডেল সংযোগ</small><b id="overview-model-status" data-i18n="checkingStatus">API যাচাই হচ্ছে</b></span>
+              <span class="service-dot" id="overview-model-dot" aria-hidden="true"></span>
+            </div>
+            <div class="dashboard-health-row">
+              <span class="dashboard-health-icon" aria-hidden="true">♧</span>
+              <span><small data-i18n="dashboardModelType">মডেল</small><b>Random Forest</b></span>
+              <span class="dashboard-health-check" aria-hidden="true">22</span>
+            </div>
+            <div class="dashboard-health-row">
+              <span class="dashboard-health-icon" aria-hidden="true">⌁</span>
+              <span><small data-i18n="dashboardFeatureCount">ইনপুট বৈশিষ্ট্য</small><b data-i18n="dashboardFeatureDetail">মাটি ও আবহাওয়া</b></span>
+              <span class="dashboard-health-check" aria-hidden="true">7</span>
+            </div>
           </div>
           <a class="dashboard-details-link" href="#insights"><span data-i18n="modelDetails">মডেলের তথ্য</span><span aria-hidden="true">↗</span></a>
         </article>
 
         <article class="dashboard-flow-card">
           <div class="dashboard-flow-heading"><span class="flow-icon" aria-hidden="true">⌁</span><div><h3 data-i18n="dashboardFlowTitle">সিদ্ধান্তের ধাপ</h3><p data-i18n="dashboardFlowIntro">প্রতিটি মানের যাত্রা</p></div></div>
-          <ol class="dashboard-flow-list">
-            <li><span>01</span><div><b data-i18n="stepInputTitle">পরিমাপ লিখুন</b><small data-i18n="dashboardFlowInput">মাটি ও আবহাওয়ার ৭টি মান</small></div></li>
-            <li><span>02</span><div><b data-i18n="stepModelTitle">মডেল চালান</b><small data-i18n="dashboardFlowModel">বিদ্যমান Random Forest বিশ্লেষণ</small></div></li>
-            <li><span>03</span><div><b data-i18n="stepResultTitle">ফল যাচাই করুন</b><small data-i18n="dashboardFlowResult">ফসলের vote share ও সীমা</small></div></li>
-          </ol>
-          <p class="dashboard-honesty-note" data-i18n="dashboardSensorNote">এটি sensor dashboard নয়—শুধু আপনার দেওয়া মান দেখায়।</p>
-          <a class="button button-dashboard" href="#recommend"><span data-i18n="dashboardJump">পরিমাপ দিন</span><span aria-hidden="true">↗</span></a>
+          <div class="dashboard-meter-chart" id="dashboard-meter-chart" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="0 of 7 values entered" aria-label="Input completeness" data-i18n-aria="dashboardFlowTitle">
+            <div class="dashboard-input-bars" aria-hidden="true">
+              <span data-dashboard-meter="N"><i></i><small>N</small></span>
+              <span data-dashboard-meter="P"><i></i><small>P</small></span>
+              <span data-dashboard-meter="K"><i></i><small>K</small></span>
+              <span data-dashboard-meter="temperature"><i></i><small>T</small></span>
+              <span data-dashboard-meter="humidity"><i></i><small>H</small></span>
+              <span data-dashboard-meter="ph"><i></i><small>pH</small></span>
+              <span data-dashboard-meter="rainfall"><i></i><small>R</small></span>
+            </div>
+          </div>
+          <p class="dashboard-input-note" id="dashboard-input-note" data-i18n="dashboardInputEmpty">এগুলো ফর্মের ইনপুটের preview—সেন্সর থেকে আসা live data নয়।</p>
+          <div class="dashboard-activity-list">
+            <a class="dashboard-activity-row" href="#recommend"><span>01</span><b data-i18n="stepInputTitle">পরিমাপ লিখুন</b><span aria-hidden="true">↗</span></a>
+            <a class="dashboard-activity-row" href="#insights"><span>02</span><b data-i18n="modelDetails">মডেলের তথ্য</b><span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </aside>
     </section>

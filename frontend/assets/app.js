@@ -8,7 +8,7 @@ const translations = {
     skip: "মূল কনটেন্টে যান",
     brandTag: "স্মার্ট কৃষির সহায়ক",
     workspaceLabel: "ওয়ার্কস্পেস",
-    dashboardLabel: "কৃষি ড্যাশবোর্ড",
+    dashboardLabel: "গ্রীনহাউস পর্যবেক্ষণ",
     dashboardSubtitle: "Right Crop. Better Decisions.",
     navHome: "ওভারভিউ",
     navRecommend: "ফসলের পরামর্শ",
@@ -93,19 +93,21 @@ const translations = {
     fieldCardText: "মডেল-ভিত্তিক শিক্ষামূলক পরামর্শ",
     dashboardSectionLabel: "AgroWise কৃষি পর্যবেক্ষণ ড্যাশবোর্ড",
     dashboardEyebrow: "AGROWISE FIELD MONITOR",
-    dashboardTitle: "আপনার ক্ষেত, এক নজরে",
+    dashboardTitle: "ক্ষেত পর্যবেক্ষণ",
     dashboardSubtitleText: "আপনার দেওয়া মাটি ও আবহাওয়ার মানের তাৎক্ষণিক preview।",
     dashboardJump: "পরিমাপ দিন",
-    fieldSceneLabel: "আইসোমেট্রিক ফসলের ক্ষেতের ইলাস্ট্রেশন; pointer নাড়ালে হালকা কাত হবে",
-    fieldSceneCaption: "ইন্টার‌্যাকটিভ আইসোমেট্রিক ক্ষেত",
+    fieldSceneLabel: "রেফারেন্সের মতো বাস্তবধর্মী আইসোমেট্রিক বন-ক্ষেত; pointer নাড়ালে হালকা কাত হবে",
     dashboardReadingsLabel: "ফর্মে দেওয়া মাটি ও আবহাওয়ার মান",
     dashboardInputEmpty: "এগুলো ফর্মের ইনপুটের preview—সেন্সর থেকে আসা live data নয়।",
     dashboardInputNote: "ফর্মে {count}/৭টি মান দেওয়া হয়েছে; prediction পেতে নিচে submit করুন।",
     dashboardModelTitle: "মডেলের অবস্থা",
-    dashboardModelIntro: "প্রশিক্ষিত Random Forest ২২টি ফসলের শ্রেণি বিশ্লেষণ করে।",
+    dashboardModelIntro: "মডেল ও সংযোগের যাচাইকৃত অবস্থা।",
     dashboardConnection: "API সংযোগ",
-    dashboardFlowTitle: "সিদ্ধান্তের ধাপ",
-    dashboardFlowIntro: "ইনপুট থেকে পরামর্শ",
+    dashboardModelType: "মডেল",
+    dashboardFeatureCount: "ইনপুট বৈশিষ্ট্য",
+    dashboardFeatureDetail: "মাটি ও আবহাওয়া",
+    dashboardFlowTitle: "ইনপুট পর্যবেক্ষণ",
+    dashboardFlowIntro: "আপনার দেওয়া মানের অগ্রগতি",
     dashboardFlowInput: "মাটি ও আবহাওয়ার ৭টি মান",
     dashboardFlowModel: "সংরক্ষিত Random Forest মডেল",
     dashboardFlowResult: "ফসলের পূর্বাভাস ও vote share",
@@ -243,7 +245,7 @@ const translations = {
     skip: "Skip to main content",
     brandTag: "A helper for smarter farming",
     workspaceLabel: "WORKSPACE",
-    dashboardLabel: "Agriculture dashboard",
+    dashboardLabel: "Greenhouse monitoring",
     dashboardSubtitle: "Right Crop. Better Decisions.",
     navHome: "Overview",
     navRecommend: "Recommendation",
@@ -328,19 +330,21 @@ const translations = {
     fieldCardText: "An educational, model-based recommendation",
     dashboardSectionLabel: "AgroWise field monitoring dashboard",
     dashboardEyebrow: "AGROWISE FIELD MONITOR",
-    dashboardTitle: "Your field at a glance",
+    dashboardTitle: "Field monitoring",
     dashboardSubtitleText: "An instant preview of the soil and climate values you enter.",
     dashboardJump: "Enter readings",
-    fieldSceneLabel: "Isometric crop-field illustration; move the pointer to tilt it slightly",
-    fieldSceneCaption: "Interactive isometric field",
+    fieldSceneLabel: "Photorealistic isometric forest plot; move the pointer to tilt it slightly",
     dashboardReadingsLabel: "Soil and climate values entered in the form",
     dashboardInputEmpty: "This is a form preview—not live data from field sensors.",
     dashboardInputNote: "{count} of 7 values entered; submit below to request a prediction.",
     dashboardModelTitle: "Model status",
-    dashboardModelIntro: "The trained Random Forest evaluates 22 crop classes.",
+    dashboardModelIntro: "Verified status for the model and API connection.",
     dashboardConnection: "API connection",
-    dashboardFlowTitle: "Decision flow",
-    dashboardFlowIntro: "From inputs to recommendation",
+    dashboardModelType: "Model",
+    dashboardFeatureCount: "Input features",
+    dashboardFeatureDetail: "Soil and climate",
+    dashboardFlowTitle: "Input overview",
+    dashboardFlowIntro: "Progress of your submitted values",
     dashboardFlowInput: "Seven soil and climate values",
     dashboardFlowModel: "Saved Random Forest model",
     dashboardFlowResult: "Crop prediction and vote share",
@@ -549,7 +553,7 @@ let heroPreload = null;
 let heroSlideRequestId = 0;
 let assistantPredictionState = { active: false, inputs: {} };
 let chatRequestPending = false;
-let sidebarCollapsed = false;
+let sidebarCollapsed = true;
 let predictionRequestController = null;
 let predictionRequestId = 0;
 let deferredInstallPrompt = null;
@@ -704,7 +708,7 @@ function startHeroAutoplay() {
 
 function setupHeroCarousel() {
   const photo = $("#hero-carousel");
-  if (!photo) return;
+  if (!photo || photo.closest(".hero")?.hidden) return;
   renderHeroSlideContent();
   preloadNextHeroImage();
   $("#hero-carousel-prev").addEventListener("click", () => changeHeroSlide(heroSlideIndex - 1));
@@ -1058,6 +1062,7 @@ function updateHealthLabel(state = apiHealthState) {
   const sidebarDot = $("#sidebar-service-dot");
   const sidebarLabel = $("#sidebar-service-label");
   const overviewStatus = $("#overview-model-status");
+  const overviewDot = $("#overview-model-dot");
   const textKey = state === true
     ? "onlineStatus"
     : state === false
@@ -1071,6 +1076,7 @@ function updateHealthLabel(state = apiHealthState) {
   sidebarDot.className = `service-dot ${dotClass}`.trim();
   sidebarLabel.textContent = t(textKey);
   overviewStatus.textContent = t(textKey);
+  overviewDot.className = `service-dot ${dotClass}`.trim();
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
@@ -1391,11 +1397,22 @@ function updateDashboardReadouts(values = null) {
     }
   });
   const note = $("#dashboard-input-note");
+  const chart = $("#dashboard-meter-chart");
   if (note) {
     note.textContent = providedCount
       ? t("dashboardInputNote").replace("{count}", providedCount.toLocaleString(locale))
       : t("dashboardInputEmpty");
   }
+  if (chart) {
+    chart.setAttribute("aria-valuenow", String(providedCount));
+    chart.setAttribute("aria-valuetext", note.textContent);
+  }
+  featureNames.forEach((feature) => {
+    const meter = $(`[data-dashboard-meter="${feature}"]`);
+    meter?.classList.toggle("is-filled", Number.isFinite(
+      values ? Number(values[feature]) : $(`input[name="${feature}"]`)?.valueAsNumber,
+    ));
+  });
 }
 
 function renderInputSummary(values) {
