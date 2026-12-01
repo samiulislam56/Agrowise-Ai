@@ -91,6 +91,25 @@ const translations = {
     modelDetails: "মডেলের তথ্য",
     fieldCardTitle: "জমির তথ্য, স্পষ্ট সিদ্ধান্ত",
     fieldCardText: "মডেল-ভিত্তিক শিক্ষামূলক পরামর্শ",
+    dashboardSectionLabel: "AgroWise কৃষি পর্যবেক্ষণ ড্যাশবোর্ড",
+    dashboardEyebrow: "AGROWISE FIELD MONITOR",
+    dashboardTitle: "আপনার ক্ষেত, এক নজরে",
+    dashboardSubtitleText: "আপনার দেওয়া মাটি ও আবহাওয়ার মানের তাৎক্ষণিক preview।",
+    dashboardJump: "পরিমাপ দিন",
+    fieldSceneLabel: "আইসোমেট্রিক ফসলের ক্ষেতের ইলাস্ট্রেশন; pointer নাড়ালে হালকা কাত হবে",
+    fieldSceneCaption: "ইন্টার‌্যাকটিভ আইসোমেট্রিক ক্ষেত",
+    dashboardReadingsLabel: "ফর্মে দেওয়া মাটি ও আবহাওয়ার মান",
+    dashboardInputEmpty: "এগুলো ফর্মের ইনপুটের preview—সেন্সর থেকে আসা live data নয়।",
+    dashboardInputNote: "ফর্মে {count}/৭টি মান দেওয়া হয়েছে; prediction পেতে নিচে submit করুন।",
+    dashboardModelTitle: "মডেলের অবস্থা",
+    dashboardModelIntro: "প্রশিক্ষিত Random Forest ২২টি ফসলের শ্রেণি বিশ্লেষণ করে।",
+    dashboardConnection: "API সংযোগ",
+    dashboardFlowTitle: "সিদ্ধান্তের ধাপ",
+    dashboardFlowIntro: "ইনপুট থেকে পরামর্শ",
+    dashboardFlowInput: "মাটি ও আবহাওয়ার ৭টি মান",
+    dashboardFlowModel: "সংরক্ষিত Random Forest মডেল",
+    dashboardFlowResult: "ফসলের পূর্বাভাস ও vote share",
+    dashboardSensorNote: "কোনো sensor data নয়—সব মান আপনি ফর্মে দেন।",
     soilEyebrow: "আপনার জমির পরিমাপ",
     soilTitle: "মাটি ও জলবায়ু বিশ্লেষণ",
     soilIntro: "সর্বশেষ সফল পূর্বাভাসে পাঠানো মান এবং মডেলের পর্যবেক্ষিত প্রশিক্ষণ-সীমা।",
@@ -133,7 +152,7 @@ const translations = {
     trainingRecords: "প্রশিক্ষণ রেকর্ড",
     checkingStatus: "API যাচাই হচ্ছে",
     serviceFact: "লাইভ মডেল সংযোগ",
-    recommendEyebrow: "আপনার জমির তথ্য",
+    recommendEyebrow: "জমির পরিমাপ · ৭টি মান",
     recommendTitle: "ফসলের পরামর্শ নিন",
     recommendIntro: "সাতটি মান দিন—মডেলটি তার প্রশিক্ষিত ফসলগুলোর মধ্যে মিল খুঁজবে।",
     modelBadge: "Random Forest · ২২ শ্রেণি",
@@ -307,6 +326,25 @@ const translations = {
     modelDetails: "Model details",
     fieldCardTitle: "Field data. Clearer decisions.",
     fieldCardText: "An educational, model-based recommendation",
+    dashboardSectionLabel: "AgroWise field monitoring dashboard",
+    dashboardEyebrow: "AGROWISE FIELD MONITOR",
+    dashboardTitle: "Your field at a glance",
+    dashboardSubtitleText: "An instant preview of the soil and climate values you enter.",
+    dashboardJump: "Enter readings",
+    fieldSceneLabel: "Isometric crop-field illustration; move the pointer to tilt it slightly",
+    fieldSceneCaption: "Interactive isometric field",
+    dashboardReadingsLabel: "Soil and climate values entered in the form",
+    dashboardInputEmpty: "This is a form preview—not live data from field sensors.",
+    dashboardInputNote: "{count} of 7 values entered; submit below to request a prediction.",
+    dashboardModelTitle: "Model status",
+    dashboardModelIntro: "The trained Random Forest evaluates 22 crop classes.",
+    dashboardConnection: "API connection",
+    dashboardFlowTitle: "Decision flow",
+    dashboardFlowIntro: "From inputs to recommendation",
+    dashboardFlowInput: "Seven soil and climate values",
+    dashboardFlowModel: "Saved Random Forest model",
+    dashboardFlowResult: "Crop prediction and vote share",
+    dashboardSensorNote: "No sensor feed is connected; values come from your form.",
     soilEyebrow: "YOUR FIELD MEASUREMENTS",
     soilTitle: "Soil & climate analysis",
     soilIntro: "Values from your latest successful prediction, compared with the model's observed training ranges.",
@@ -349,7 +387,7 @@ const translations = {
     trainingRecords: "training records",
     checkingStatus: "Checking API",
     serviceFact: "Live model connection",
-    recommendEyebrow: "Your field data",
+    recommendEyebrow: "FIELD READINGS · 7 values",
     recommendTitle: "Get a crop recommendation",
     recommendIntro: "Enter all seven values. The model compares them with its trained crop classes.",
     modelBadge: "Random Forest · 22 classes",
@@ -893,6 +931,7 @@ function setLanguage(nextLanguage) {
   renderImportance();
   updateHealthLabel();
   renderSoilAnalysis(lastPrediction?.inputs || null);
+  updateDashboardReadouts();
   if (lastPrediction) showPrediction(lastPrediction);
 }
 
@@ -1281,6 +1320,7 @@ function validateForm() {
 
 function showPrediction(body) {
   lastPrediction = body;
+  updateDashboardReadouts(body.inputs || null);
   const crop = crops.find((item) => item.slug === body.predicted_crop);
   $("#result-placeholder").hidden = true;
   $("#result-content").hidden = false;
@@ -1330,6 +1370,32 @@ function showPrediction(body) {
     warningBox.textContent = "";
   }
   renderSoilAnalysis(body.inputs || null);
+}
+
+function updateDashboardReadouts(values = null) {
+  const locale = language === "bn" ? "bn-BD" : "en-US";
+  let providedCount = 0;
+  featureNames.forEach((feature) => {
+    const rawValue = values
+      ? values[feature]
+      : $(`input[name="${feature}"]`)?.valueAsNumber;
+    const value = rawValue === null || rawValue === undefined || rawValue === ""
+      ? Number.NaN
+      : Number(rawValue);
+    const output = $(`[data-dashboard-value="${feature}"]`);
+    if (Number.isFinite(value)) {
+      providedCount += 1;
+      output.textContent = value.toLocaleString(locale, { maximumFractionDigits: 2 });
+    } else {
+      output.textContent = "—";
+    }
+  });
+  const note = $("#dashboard-input-note");
+  if (note) {
+    note.textContent = providedCount
+      ? t("dashboardInputNote").replace("{count}", providedCount.toLocaleString(locale))
+      : t("dashboardInputEmpty");
+  }
 }
 
 function renderInputSummary(values) {
@@ -1485,8 +1551,28 @@ function setActiveSidebarLink(activeLink) {
   });
 }
 
+function setupFieldScene() {
+  const scene = $("#field-scene");
+  if (!scene || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const resetTilt = () => {
+    scene.style.setProperty("--field-tilt-x", "0deg");
+    scene.style.setProperty("--field-tilt-y", "0deg");
+  };
+  scene.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    const bounds = scene.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+    scene.style.setProperty("--field-tilt-x", `${vertical * -3}deg`);
+    scene.style.setProperty("--field-tilt-y", `${horizontal * 4}deg`);
+  });
+  scene.addEventListener("pointerleave", resetTilt);
+  scene.addEventListener("pointercancel", resetTilt);
+}
+
 function setupInteractions() {
   setupHeroCarousel();
+  setupFieldScene();
   if ("IntersectionObserver" in window) {
     cropImageObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -1529,6 +1615,7 @@ function setupInteractions() {
       $(".field-error", field).textContent = "";
     });
     clearPrediction();
+    updateDashboardReadouts();
     setFormMessage("");
   });
   $$(".sidebar-link[href]").forEach((link) => {
@@ -1604,6 +1691,7 @@ function loadExampleProfile(profileName) {
     input.closest(".field").classList.remove("invalid");
     $(".field-error", input.closest(".field")).textContent = "";
   });
+  updateDashboardReadouts();
   clearPrediction();
   setFormMessage("");
 }
@@ -1613,6 +1701,7 @@ $$(".field input").forEach((input) => {
     cancelPredictionRequest();
     input.closest(".field").classList.remove("invalid");
     $(".field-error", input.closest(".field")).textContent = "";
+    updateDashboardReadouts();
     clearPrediction();
   });
 });

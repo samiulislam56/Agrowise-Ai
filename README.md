@@ -11,7 +11,7 @@ The recommendation is an educational model prediction, not agronomic advice or a
 
 ## What is included
 
-- Responsive bilingual dashboard with a five-scene carousel, seed-to-sprout illustration, swipe and keyboard controls, responsive/collapsible navigation, soil-range analysis, crop explorer, and model metrics in [`frontend/`](frontend/)
+- Responsive bilingual dashboard with a five-scene carousel, an interactive isometric field preview with live readouts of the seven entered values, seed-to-sprout illustration, swipe and keyboard controls, responsive/collapsible navigation, soil-range analysis, crop explorer, and model metrics in [`frontend/`](frontend/)
 - System-aware light/dark theme, persistent theme choice, mobile bottom navigation, back-to-top control, and installable PWA with an offline shell. Offline pages never claim to make predictions; the live model API is still required.
 - A bilingual, backend-enforced, rule-based assistant that answers verified project questions and guides seven-field predictions through the same trained model; it is not a generative LLM and chat history is not stored
 - Flask JSON API in [`app.py`](app.py), loading the existing [`Model/crop_model.joblib`](Model/crop_model.joblib) without retraining

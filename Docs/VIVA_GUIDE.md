@@ -56,6 +56,7 @@ Feature importance describes how the fitted model uses features. It does not sho
 
 - The responsive dashboard includes collapsible desktop and mobile navigation for Overview, Recommendation, Soil Analysis, Crop Explorer, Model Performance, How It Works, About Project, and the assistant.
 - The five-scene hero carousel combines four locally sourced crop photos with an original inline seed-to-sprout illustration. It supports indicators, progress, pause/resume, keyboard controls, touch swipe, and reduced-motion preferences.
+- The overview uses an original isometric field illustration and responsive metric tiles that mirror the seven values entered in the prediction form. They are form previews, not live field sensors; the scene's pointer tilt is disabled for reduced-motion preferences.
 - The default System theme follows OS light/dark preference; Light and Dark can also be selected. A relative-scope PWA worker supports app-shell/offline viewing and never caches API requests, so prediction and chat remain online-only.
 - Crop images are resized to a 900 px maximum dimension, re-encoded as JPEG derivatives, and loaded near the viewport. The total crop-image bytes fell from 5,222,777 to 2,807,567; see [`PERFORMANCE_REPORT.md`](PERFORMANCE_REPORT.md) for measurements and limits.
 - Soil analysis is empty until a successful model response arrives. It then displays the submitted seven values against observed training ranges; the visualization does not label values as agronomically deficient or suitable.
