@@ -608,7 +608,7 @@ const exampleProfiles = {
   coffee: { N: 110, P: 45, K: 35, temperature: 26.5, humidity: 55, ph: 6.3, rainfall: 155 },
 };
 const featureNames = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"];
-const heroSlideSlugs = ["maize", "seedling", "coffee", "rice", "mango"];
+const heroSlideSlugs = ["seedling", "maize", "coffee", "rice", "mango"];
 const heroSlideText = {
   maize: { kicker: "heroFarmlandKicker", title: "heroFarmlandTitle", alt: "heroFarmlandAlt" },
   seedling: { kicker: "heroSeedlingKicker", title: "heroSeedlingName", alt: "heroSeedlingAlt" },
