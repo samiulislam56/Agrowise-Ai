@@ -638,6 +638,7 @@ let chatRequestPending = false;
 let sidebarCollapsed = false;
 let predictionRequestController = null;
 let predictionRequestId = 0;
+const predictionResponseCache = new Map();
 let deferredInstallPrompt = null;
 let waitingServiceWorker = null;
 let serviceWorkerReloading = false;
@@ -1262,7 +1263,7 @@ async function checkHealth() {
       const response = await fetchWithTimeout(
         `${API_BASE}/api/health`,
         { cache: "no-store" },
-        60000,
+        15000,
       );
       const health = await response.json();
       if (response.ok && health.model_ready === true) {
@@ -1651,6 +1652,16 @@ async function submitRecommendation(event) {
   const requestId = ++predictionRequestId;
   const controller = new AbortController();
   predictionRequestController = controller;
+  const cacheKey = JSON.stringify(Object.keys(values).sort().map((name) => [name, values[name]]));
+  const cachedBody = predictionResponseCache.get(cacheKey);
+  if (cachedBody) {
+    showPrediction(cachedBody);
+    if (cachedBody.warnings?.length) {
+      setFormMessage(t("warningOutside") + cachedBody.warnings.map((warning) => warning.feature).join(", "));
+    }
+    predictionRequestController = null;
+    return;
+  }
   button.disabled = true;
   $("span:first-child", button).textContent = t("calculating");
   let responseStatus = 0;
@@ -1661,7 +1672,7 @@ async function submitRecommendation(event) {
       cache: "no-store",
       signal: controller.signal,
       body: JSON.stringify(values),
-    }, 60000);
+    }, 15000);
     responseStatus = response.status;
     if (requestId !== predictionRequestId) return;
     if (response.status === 404) {
@@ -1689,6 +1700,11 @@ async function submitRecommendation(event) {
         }
       }
       throw new Error(body.message || t("submitError"));
+    }
+    predictionResponseCache.delete(cacheKey);
+    predictionResponseCache.set(cacheKey, body);
+    if (predictionResponseCache.size > 30) {
+      predictionResponseCache.delete(predictionResponseCache.keys().next().value);
     }
     showPrediction(body);
     if (body.warnings?.length) {
